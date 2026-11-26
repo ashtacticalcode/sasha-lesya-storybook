@@ -557,8 +557,8 @@ function artPerson({ coat, scarf, trousers, hair, hat = null, dress = false, mil
   return makeSprite(pts, paint, { pxPerUnit: 54, seed });
 }
 
-// Hand-cut papercraft KIA Sorento SUV parked near the houses (sculpted roofline, silver C-pillar shark-fin, tiger-nose grille, LED lights)
-function artKiaSorento(seed = 65) {
+// Hand-cut papercraft KIA Sorento SUV parked near the houses (or driving with Sasha inside cabin when withDriver: true)
+function artKiaSorento(seed = 65, { withDriver = false } = {}) {
   const body = '#465466', bodyLight = '#66778c', cladding = '#272c34', glass = '#243042', glassShine = '#8ca6bf';
   const [pts, paint] = P2.drawnPiece((cx, ink) => {
     // Lower SUV body & muscular bumper sill (facing right: nose at +x, rear at -x)
@@ -575,9 +575,27 @@ function artKiaSorento(seed = 65) {
     // Sunlit upper shoulder crease highlight
     cx.fillStyle = ink(bodyLight, 'print');
     D.poly(cx, [[-1.66, 0.96], [1.56, 0.96], [1.64, 1.05], [-1.62, 1.07]]);
-    // Cabin greenhouse windows + signature KIA Sorento silver C-pillar shark-fin accent
+    // Cabin greenhouse windows
     cx.fillStyle = ink(glass, 'print');
     D.poly(cx, [[-1.44, 1.12], [-1.30, 1.54], [0.16, 1.54], [0.70, 1.12]]);
+    if (withDriver) {
+      // Military Sasha visible behind the wheel inside front window
+      cx.fillStyle = ink('#5b6847', 'print');
+      D.rect(cx, -0.14, 1.12, 0.26, 0.16, 0.06);
+      cx.fillStyle = ink('#f3dac0', 'print');
+      D.ell(cx, -0.01, 1.33, 0.10, 0.11);
+      cx.fillStyle = ink('#261510', 'print');
+      D.ell(cx, 0.04, 1.34, 0.02, 0.025);
+      cx.fillStyle = ink('#5b6847', 'print');
+      D.rect(cx, -0.13, 1.40, 0.24, 0.10, 0.04);
+      cx.fillStyle = ink('#3c4731', 'print');
+      D.rect(cx, -0.11, 1.38, 0.30, 0.045, 0.02);
+      // Steering wheel rim & hand holding wheel
+      cx.fillStyle = ink('#2b3340', 'print');
+      D.rect(cx, 0.14, 1.13, 0.05, 0.17, 0.02);
+      cx.fillStyle = ink('#f3dac0', 'print');
+      D.ell(cx, 0.13, 1.24, 0.04, 0.04);
+    }
     cx.fillStyle = ink(glassShine, 'print');
     D.poly(cx, [[-0.45, 1.16], [-0.25, 1.50], [-0.08, 1.50], [-0.28, 1.16]]);
     D.poly(cx, [[0.10, 1.16], [0.30, 1.50], [0.46, 1.50], [0.26, 1.16]]);
@@ -612,8 +630,121 @@ function artKiaSorento(seed = 65) {
       cx.fillStyle = ink('#c8d2de', 'print'); D.ell(cx, wx, 0.36, 0.23, 0.21);
       cx.fillStyle = ink('#3b4350', 'print'); D.ell(cx, wx, 0.36, 0.09, 0.09);
     }
-  }, { w: 3.8, h: 1.82, name: 'kia_sorento' });
+  }, { w: 3.8, h: 1.82, name: withDriver ? 'kia_driving' : 'kia_sorento' });
   return makeSprite(pts, paint, { pxPerUnit: 52, seed, glow: true });
+}
+
+// Countryside golden wheat & blooming sunflowers tussock (overlaps cleanly as one cut-paper silhouette)
+function artWheatSunflowers(seed = 66) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#4e6d4b');
+    D.rect(cx, -1.28, 0, 2.56, 0.36, 0.14);
+    D.ell(cx, -0.70, 0.30, 0.62, 0.26);
+    D.ell(cx, 0.70, 0.30, 0.62, 0.26);
+    D.ell(cx, 0, 0.36, 0.72, 0.30);
+    // Wheat stems & golden ears
+    const stems = [-1.05, -0.78, -0.50, -0.22, 0.05, 0.32, 0.58, 0.85, 1.12];
+    for (let i = 0; i < stems.length; i++) {
+      const sx = stems[i], sh = 0.78 + (i % 3) * 0.22;
+      cx.fillStyle = ink('#6d8347');
+      D.rect(cx, sx - 0.045, 0.18, 0.09, sh, 0.03);
+      cx.fillStyle = ink(i % 2 === 0 ? '#d6a84f' : '#ecc86e');
+      D.ell(cx, sx, 0.26 + sh, 0.12, 0.22);
+    }
+    // Cheerful Ukrainian sunflowers overlapping stems & foliage
+    for (const [fx, fy, fr] of [[-0.82, 0.76, 0.25], [-0.14, 0.94, 0.28], [0.54, 0.80, 0.26], [1.06, 0.62, 0.22]]) {
+      cx.fillStyle = ink('#55774a');
+      D.rect(cx, fx - 0.055, 0.12, 0.11, fy - 0.12, 0.03);
+      cx.fillStyle = ink('#f7c948');
+      D.ell(cx, fx, fy, fr, fr);
+      cx.fillStyle = ink('#4a2f22', 'print');
+      D.ell(cx, fx, fy, fr * 0.48, fr * 0.48);
+    }
+  }, { w: 3.0, h: 1.55, name: 'wheat_sunflowers' });
+  return makeSprite(pts, paint, { pxPerUnit: 46, seed });
+}
+
+// Rustic countryside wooden windmill
+function artWindmill(seed = 67) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#8b6043');
+    D.poly(cx, [[-0.78, 0], [0.78, 0], [0.52, 2.38], [-0.52, 2.38]]);
+    cx.fillStyle = ink('#5c4352');
+    D.poly(cx, [[-0.62, 2.34], [0.62, 2.34], [0, 3.12]]);
+    cx.fillStyle = ink('#4a3428', 'print');
+    D.rect(cx, -0.22, 0, 0.44, 0.72, 0.08);
+    cx.fillStyle = ink('#ffd97d', 'print');
+    D.ell(cx, 0, 1.55, 0.17, 0.17);
+    // 4 overlapping cream-wood sails anchored on center hub
+    cx.fillStyle = ink('#e5d3b7');
+    D.ell(cx, 0, 2.35, 0.22, 0.22);
+    for (const ang of [0.62, 2.19, 3.76, 5.33]) {
+      const dx = Math.cos(ang), dy = Math.sin(ang);
+      const px = -dy * 0.14, py = dx * 0.14;
+      D.poly(cx, [
+        [-px * 0.6, 2.35 - py * 0.6],
+        [px * 0.6, 2.35 + py * 0.6],
+        [dx * 1.15 + px, 2.35 + dy * 1.15 + py],
+        [dx * 1.15 - px, 2.35 + dy * 1.15 - py],
+      ]);
+    }
+    cx.fillStyle = ink('#6d4631', 'print');
+    D.ell(cx, 0, 2.35, 0.12, 0.12);
+  }, { w: 2.5, h: 3.6, name: 'windmill' });
+  return makeSprite(pts, paint, { pxPerUnit: 42, seed, glow: true });
+}
+
+// Compact evening town row with church/town spire & glowing amber windows
+function artTownRow(seed = 68) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    // Ground sill tying all 3 town buildings continuously
+    cx.fillStyle = ink('#7b6e6d');
+    D.rect(cx, -2.36, 0, 4.72, 0.34, 0.04);
+    // Left cream house
+    cx.fillStyle = ink('#dfcab0'); D.rect(cx, -2.35, 0.22, 1.65, 1.85, 0.05);
+    cx.fillStyle = ink('#5e4960'); D.poly(cx, [[-2.45, 2.02], [-0.65, 2.02], [-1.55, 2.95]]);
+    // Right slate house
+    cx.fillStyle = ink('#8795a6'); D.rect(cx, 0.70, 0.22, 1.65, 1.92, 0.05);
+    cx.fillStyle = ink('#445363'); D.poly(cx, [[0.65, 2.10], [2.45, 2.10], [1.55, 3.00]]);
+    // Center terracotta facade + slender evening town clock spire
+    cx.fillStyle = ink('#c6887e'); D.rect(cx, -0.82, 0.22, 1.64, 2.22, 0.05);
+    cx.fillStyle = ink('#733f47'); D.poly(cx, [[-0.90, 2.40], [0.90, 2.40], [0, 3.45]]);
+    cx.fillStyle = ink('#f2d8a8', 'print'); D.ell(cx, 0, 2.66, 0.16, 0.16);
+    // Glowing amber cottage windows across all 3 facades
+    for (const [wx, wy, ww, wh] of [
+      [-2.05, 0.72, 0.34, 0.44], [-1.38, 0.72, 0.34, 0.44], [-2.05, 1.38, 0.34, 0.40], [-1.38, 1.38, 0.34, 0.40],
+      [-0.50, 0.85, 0.34, 0.46], [0.16, 0.85, 0.34, 0.46], [-0.50, 1.56, 0.34, 0.42], [0.16, 1.56, 0.34, 0.42],
+      [1.02, 0.76, 0.34, 0.44], [1.70, 0.76, 0.34, 0.44], [1.02, 1.42, 0.34, 0.40], [1.70, 1.42, 0.34, 0.40],
+    ]) {
+      cx.fillStyle = ink('#2b1e23', 'print'); D.rect(cx, wx - 0.04, wy - 0.04, ww + 0.08, wh + 0.08, 0.02);
+      cx.fillStyle = ink('#ffcf6e', 'print'); D.rect(cx, wx, wy, ww, wh, 0.02);
+    }
+  }, { w: 5.0, h: 3.6, name: 'town_row' });
+  return makeSprite(pts, paint, { pxPerUnit: 40, seed, glow: true });
+}
+
+// Text-free rustic arrow signpost pointing right with a cut-paper crimson heart emblem
+function artHomeSign(seed = 69) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#6d4b36'); D.rect(cx, -0.10, 0, 0.20, 1.88, 0.04);
+    cx.fillStyle = ink('#f0dec0'); D.poly(cx, [[-0.46, 1.32], [0.34, 1.32], [0.68, 1.54], [0.34, 1.76], [-0.46, 1.76]]);
+    cx.fillStyle = ink('#c64658', 'print');
+    D.ell(cx, -0.05, 1.58, 0.08, 0.08);
+    D.ell(cx, 0.06, 1.58, 0.08, 0.08);
+    D.poly(cx, [[-0.12, 1.55], [0.13, 1.55], [0.005, 1.40]]);
+  }, { w: 1.4, h: 2.0, name: 'home_sign' });
+  return makeSprite(pts, paint, { pxPerUnit: 48, seed });
+}
+
+// Golden rolled hay bale in countryside wheat fields
+function artHayBale(seed = 70) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#4c6544'); D.rect(cx, -0.58, 0, 1.16, 0.16, 0.06);
+    cx.fillStyle = ink('#d6a952'); D.ell(cx, 0, 0.46, 0.56, 0.42);
+    cx.fillStyle = ink('#b68638', 'print'); D.ell(cx, 0, 0.46, 0.36, 0.27);
+    cx.fillStyle = ink('#ebd086', 'print'); D.ell(cx, 0, 0.46, 0.18, 0.14);
+  }, { w: 1.45, h: 0.92, name: 'hay_bale' });
+  return makeSprite(pts, paint, { pxPerUnit: 48, seed });
 }
 
 function artHeartLayer(w, h, baseH, col, accent, glowCenter, seed) {
@@ -667,6 +798,13 @@ const SPR = {
   bench: artBench(51),
   milasha: artMilasha(61),
   kia: artKiaSorento(65),
+  kiaDriving: artKiaSorento(66, { withDriver: true }),
+  wheatA: artWheatSunflowers(67),
+  wheatB: artWheatSunflowers(68),
+  windmill: artWindmill(69),
+  townRow: artTownRow(70),
+  homeSign: artHomeSign(75),
+  hayBale: artHayBale(76),
   sasha: artPerson({ hair: '#3b2421', military: true, seed: 71, scale: 1.05 }),
   lesya: artPerson({ coat: '#a84558', scarf: '#f0ca78', hair: '#693424', hat: '#f0dec0', dress: true, trimCol: '#f6e7cf', seed: 72, scale: 0.98 }),
   son1: artPerson({ coat: '#4c768d', scarf: '#f0cf7b', trousers: '#2e3445', hair: '#4a2b20', hat: '#d6784f', seed: 73, scale: 0.69 }),
@@ -937,18 +1075,179 @@ function makePortraitSpread(mode, seed) {
   return c;
 }
 
+// Journey spread backdrop for Page 1: twilight sky, rolling golden wheat fields, winding highway & evening towns
+function makeJourneySpread(seed) {
+  const W = 880, H = 1200;
+  const c = mk(W, H), x = c.getContext('2d'), r = P2.rng(seed);
+  const creaseY = H * 0.46;
+
+  // 1. Upper Half: Dusk Sky transitioning to Warm Sunset Apricot over fields & distant towns
+  const sky = x.createLinearGradient(0, 0, 0, creaseY + 20);
+  sky.addColorStop(0, '#1e1a36');
+  sky.addColorStop(0.50, '#3e2f56');
+  sky.addColorStop(0.82, '#7e4f64');
+  sky.addColorStop(1, '#cf8762');
+  x.fillStyle = sky; x.fillRect(0, 0, W, creaseY + 12);
+
+  const moonX = W * 0.22, moonY = H * 0.11;
+  const ma = x.createRadialGradient(moonX, moonY, 8, moonX, moonY, 155);
+  ma.addColorStop(0, 'rgba(255, 238, 178, 0.45)');
+  ma.addColorStop(0.5, 'rgba(255, 214, 142, 0.15)');
+  ma.addColorStop(1, 'rgba(255, 214, 142, 0)');
+  x.fillStyle = ma; x.fillRect(moonX - 160, moonY - 160, 320, 320);
+
+  for (let i = 0; i < 42; i++) {
+    const sx = r() * W, sy = 24 + r() * (creaseY - 130), sr = 1.2 + r() * 2.3;
+    x.fillStyle = `rgba(255, 240, 200, ${0.40 + r() * 0.55})`;
+    x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill();
+  }
+  for (let i = 0; i < 7; i++) {
+    const sx = 60 + r() * (W - 120), sy = 40 + r() * (creaseY * 0.58), sr = 6 + r() * 5;
+    x.fillStyle = 'rgba(255, 232, 172, 0.86)';
+    x.beginPath();
+    x.moveTo(sx, sy - sr); x.lineTo(sx + sr * 0.25, sy - sr * 0.25);
+    x.lineTo(sx + sr, sy); x.lineTo(sx + sr * 0.25, sy + sr * 0.25);
+    x.lineTo(sx, sy + sr); x.lineTo(sx - sr * 0.25, sy + sr * 0.25);
+    x.lineTo(sx - sr, sy); x.lineTo(sx - sr * 0.25, sy - sr * 0.25);
+    x.closePath(); x.fill();
+  }
+  drawCrescentMoon(x, moonX, moonY, 34);
+
+  const drawHill = (pts, col, litRim) => {
+    x.fillStyle = col;
+    x.beginPath(); x.moveTo(0, creaseY + 10);
+    for (const [hx, hy] of pts) x.lineTo(hx, hy);
+    x.lineTo(W, creaseY + 10); x.closePath(); x.fill();
+    x.strokeStyle = litRim; x.lineWidth = 2; x.beginPath();
+    for (let i = 0; i < pts.length; i++) (i ? x.lineTo : x.moveTo).call(x, pts[i][0], pts[i][1]);
+    x.stroke();
+  };
+  drawHill([[0, creaseY - 120], [160, creaseY - 155], [360, creaseY - 115], [560, creaseY - 158], [760, creaseY - 112], [880, creaseY - 135]], '#48385c', 'rgba(232,196,178,0.22)');
+  drawHill([[0, creaseY - 68], [150, creaseY - 96], [340, creaseY - 58], [520, creaseY - 88], [710, creaseY - 52], [880, creaseY - 78]], '#8a684a', 'rgba(246,216,158,0.28)');
+
+  for (const [bx, bw, bh] of [[240, 48, 52], [298, 54, 64], [362, 46, 48], [670, 56, 62], [738, 62, 74]]) {
+    x.fillStyle = '#2d223b';
+    x.fillRect(bx, creaseY - bh, bw, bh + 6);
+    x.beginPath(); x.moveTo(bx - 5, creaseY - bh); x.lineTo(bx + bw / 2, creaseY - bh - 22); x.lineTo(bx + bw + 5, creaseY - bh); x.fill();
+    x.fillStyle = '#ffd57b';
+    x.fillRect(bx + bw * 0.25, creaseY - bh * 0.70, 8, 11);
+    x.fillRect(bx + bw * 0.58, creaseY - bh * 0.70, 8, 11);
+  }
+
+  // 2. Lower Half: Golden Wheat Fields (Left) -> Evening Meadows (Right) & Winding Highway Home
+  x.save();
+  x.beginPath(); x.rect(0, creaseY, W, H - creaseY); x.clip();
+  const grd = x.createLinearGradient(0, creaseY, W, H);
+  grd.addColorStop(0, '#726356'); grd.addColorStop(0.55, '#625663'); grd.addColorStop(1, '#544a5e');
+  x.fillStyle = grd; x.fillRect(0, creaseY, W, H - creaseY);
+
+  // Golden wheat field patches on left & foreground
+  x.fillStyle = P2.rgba('#b98e48', 0.82);
+  x.beginPath(); x.roundRect(-30, creaseY + 35, 420, 275, 52); x.fill();
+  x.fillStyle = P2.rgba('#a3783b', 0.78);
+  x.beginPath(); x.roundRect(-20, H - 250, 390, 270, 56); x.fill();
+  x.strokeStyle = 'rgba(242, 206, 128, 0.25)'; x.lineWidth = 4;
+  for (let i = 0; i < 6; i++) {
+    x.beginPath();
+    x.moveTo(10, creaseY + 85 + i * 34);
+    x.quadraticCurveTo(180, creaseY + 65 + i * 34, 360, creaseY + 95 + i * 34);
+    x.stroke();
+  }
+
+  // Green evening meadow patches leading toward home on right
+  x.fillStyle = P2.rgba(C.garden, 0.80);
+  x.beginPath(); x.roundRect(500, creaseY + 45, 410, 270, 48); x.fill();
+  x.beginPath(); x.roundRect(505, H - 245, 395, 265, 56); x.fill();
+  x.strokeStyle = 'rgba(227, 213, 194, 0.36)'; x.lineWidth = 4;
+  x.beginPath(); x.roundRect(-20, H - 250, 390, 270, 56); x.stroke();
+  x.beginPath(); x.roundRect(505, H - 245, 395, 265, 56); x.stroke();
+
+  // Winding Twilight Highway & Front Country Fork
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  const drawRoad = (w, col, dashed = false) => {
+    x.save();
+    x.strokeStyle = col; x.lineWidth = w;
+    if (dashed) x.setLineDash([28, 22]);
+    x.beginPath();
+    x.moveTo(-40, creaseY + 335);
+    x.bezierCurveTo(260, creaseY + 265, 600, creaseY + 285, W + 40, creaseY + 245);
+    x.stroke();
+    x.restore();
+  };
+  drawRoad(215, C.sidewalk);
+  drawRoad(170, '#535061');
+  drawRoad(8, '#f5d888', true);
+
+  // Subtle foreground country lane meeting the highway
+  x.strokeStyle = C.sidewalk; x.lineWidth = 148;
+  x.beginPath(); x.moveTo(W * 0.48, creaseY + 305); x.quadraticCurveTo(W * 0.45, H - 140, W * 0.48, H + 25); x.stroke();
+  x.strokeStyle = '#d4c6b4'; x.lineWidth = 108;
+  x.beginPath(); x.moveTo(W * 0.48, creaseY + 305); x.quadraticCurveTo(W * 0.45, H - 140, W * 0.48, H + 25); x.stroke();
+
+  // Warm road light pools near lamps and home cottage
+  for (const [px, py] of [[210, creaseY + 275], [460, creaseY + 265], [730, creaseY + 235], [430, H - 145]]) {
+    const gr = x.createRadialGradient(px, py, 12, px, py, 185);
+    gr.addColorStop(0, 'rgba(255, 214, 120, 0.36)');
+    gr.addColorStop(0.55, 'rgba(255, 192, 100, 0.13)');
+    gr.addColorStop(1, 'rgba(255, 192, 100, 0)');
+    x.fillStyle = gr; x.fillRect(px - 190, py - 190, 380, 380);
+  }
+  x.restore();
+
+  const crease = x.createLinearGradient(0, creaseY - 26, 0, creaseY + 26);
+  crease.addColorStop(0, 'rgba(22, 12, 30, 0)');
+  crease.addColorStop(0.5, 'rgba(16, 8, 24, 0.42)');
+  crease.addColorStop(1, 'rgba(22, 12, 30, 0)');
+  x.fillStyle = crease; x.fillRect(0, creaseY - 26, W, 52);
+
+  x.strokeStyle = 'rgba(233, 200, 124, 0.36)';
+  x.lineWidth = 2;
+  x.strokeRect(18, 18, W - 36, H - 36);
+
+  x.globalCompositeOperation = 'multiply';
+  x.fillStyle = x.createPattern(sheet, 'repeat');
+  x.fillRect(0, 0, W, H);
+  return c;
+}
+
 const SPREAD_GROUNDS = {
-  1: makePortraitSpread(1, 201),
-  2: makePortraitSpread(2, 202),
-  3: makePortraitSpread(3, 203),
-  4: makePortraitSpread(3, 204),
+  1: makeJourneySpread(200),
+  2: makePortraitSpread(1, 201),
+  3: makePortraitSpread(2, 202),
+  4: makePortraitSpread(3, 203),
+  5: makePortraitSpread(3, 204),
 };
 
-// ---- Storyboard Pages Definition (Purely Visual Cover + 4 Rich Dense Evening Pop-Up Pages) ----------------------
+// ---- Storyboard Pages Definition (Purely Visual Cover + 5 Rich Dense Evening Pop-Up Pages) ----------------------
 const PAGES = [
   { id: 0, kind: 'cover', items: [], garlands: [] },
   {
     id: 1,
+    garlands: [[1.9, 3.0, 5.2, 3.2]],
+    items: [
+      { id: 'tree0a', spr: SPR.treeB, x: -5.6, z: -4.2, sway: 0.7, delay: 0.16 },
+      { id: 'windmill1', spr: SPR.windmill, x: -4.4, z: -3.2, sway: 0.18, delay: 0.24, glows: [[-4.4, 2.3, 0.9]] },
+      { id: 'town1', spr: SPR.townRow, x: -0.3, z: -3.4, sway: 0.04, delay: 0.30, glows: [[-1.6, 1.5, 1.3], [-0.3, 2.1, 1.4], [1.0, 1.5, 1.3]] },
+      { id: 'tree0b', spr: SPR.treeA, x: 2.3, z: -3.9, sway: 0.7, delay: 0.22 },
+      { id: 'home1', spr: SPR.houseA, x: 4.4, z: -2.9, sway: 0.05, delay: 0.36, smoke: [3.4, 4.8, -2.9], glows: [[4.9, 1.3, 1.5], [3.8, 2.2, 1.3], [4.9, 2.2, 1.3]] },
+      { id: 'hay1', spr: SPR.hayBale, x: -3.4, z: -1.7, sway: 0.05, delay: 0.42 },
+      { id: 'wheat1m', spr: SPR.wheatA, x: -5.1, z: -1.3, sway: 0.45, delay: 0.46 },
+      { id: 'lamp0a', spr: SPR.lamp, x: -2.4, z: -1.5, sway: 0.1, delay: 0.48, glows: [[-2.4, 3.0, 2.2]] },
+      { id: 'lamp0b', spr: SPR.lamp, x: 2.1, z: -1.5, sway: 0.1, delay: 0.54, glows: [[2.1, 3.0, 2.2]] },
+      { id: 'lamp0c', spr: SPR.lamp, x: 5.2, z: -0.5, sway: 0.1, delay: 0.58, glows: [[5.2, 3.0, 2.1]] },
+      { id: 'homeSign1', spr: SPR.homeSign, x: 3.1, z: -0.4, sway: 0.06, delay: 0.62 },
+      { id: 'bush0b', spr: SPR.bushB, x: 5.5, z: 0.5, sway: 0.45, delay: 0.64 },
+      { id: 'kiaDrive1', spr: SPR.kiaDriving, x: -4.2, z: 1.05, sway: 0.03, delay: 0.72, role: 'kia_drive', relGlows: [[1.75, 0.85, 2.1], [2.75, 0.55, 2.5]] },
+      { id: 'wheat1a', spr: SPR.wheatB, x: -4.7, z: 2.35, sway: 0.45, delay: 0.78 },
+      { id: 'wheat1b', spr: SPR.wheatA, x: -2.4, z: 3.1, sway: 0.45, delay: 0.82 },
+      { id: 'bol0a', spr: SPR.bollard, x: -1.0, z: 3.35, sway: 0.04, delay: 0.86, glows: [[-1.0, 1.05, 1.1]] },
+      { id: 'bol0b', spr: SPR.bollard, x: 1.5, z: 3.35, sway: 0.04, delay: 0.90, glows: [[1.5, 1.05, 1.1]] },
+      { id: 'wheat1c', spr: SPR.wheatB, x: 3.3, z: 2.95, sway: 0.45, delay: 0.94 },
+      { id: 'flw0d', spr: SPR.flowersA, x: 5.0, z: 1.95, sway: 0.2, delay: 0.96 },
+    ],
+  },
+  {
+    id: 2,
     garlands: [[-4.8, 3.3, 4.9, 3.0]],
     items: [
       { id: 'tree1a', spr: SPR.treeB, x: -5.4, z: -4.2, sway: 0.7, delay: 0.18 },
@@ -976,7 +1275,7 @@ const PAGES = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     garlands: [[-5.1, 3.4, 0.0, 3.0], [0.0, 3.0, 5.1, 3.4]],
     items: [
       { id: 'tree2a', spr: SPR.treeA, x: -5.5, z: -4.2, sway: 0.7, delay: 0.18 },
@@ -1006,7 +1305,7 @@ const PAGES = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     garlands: [[-5.0, 3.2, -1.8, 3.5], [1.8, 3.5, 5.0, 3.2]],
     items: [
       { id: 'tree3a', spr: SPR.treeB, x: -5.5, z: -4.3, sway: 0.7, delay: 0.18 },
@@ -1039,7 +1338,7 @@ const PAGES = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     garlands: [[-5.0, 3.2, -1.7, 3.5], [1.7, 3.5, 5.0, 3.2]],
     items: [
       { id: 'tree4a', spr: SPR.treeA, x: -5.5, z: -4.3, sway: 0.7, delay: 0.18 },
@@ -1076,7 +1375,7 @@ const PAGES = [
 const sound = new PaperSound({ volume: 0.95 });
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => sound.unlock());
 
-let currentPage = Math.max(0, Math.min(4, Number(Q_.get('page')) || 0));
+let currentPage = Math.max(0, Math.min(PAGES.length - 1, Number(Q_.get('page')) || 0));
 let targetPage = currentPage;
 let turnPhase = 0;
 let openState = true;
@@ -1199,7 +1498,7 @@ function step(dt) {
   }
 
   if (autoPlay && turnPhase === 0) {
-    const waitLimit = currentPage === 0 ? 4.0 : currentPage === 3 ? 8.0 : 7.0;
+    const waitLimit = currentPage === 0 ? 4.0 : currentPage === 4 ? 8.0 : 7.0;
     if (pageTime >= waitLimit && currentPage < PAGES.length - 1) goToPage(currentPage + 1);
   }
 
@@ -1215,7 +1514,14 @@ function step(dt) {
     p.spring.step(dt);
 
     const moveT = Math.max(0, pageTime - (p.delay ?? 0.5) - 0.5);
-    if (p.role === 'sasha_walk') {
+    if (p.role === 'kia_drive') {
+      const k = Math.min(1, moveT / 4.8);
+      const ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      p.x = -4.2 + ease * 5.8;
+      p.z = 1.05 - Math.sin(ease * Math.PI) * 0.28;
+      p.y = Math.abs(Math.sin(moveT * 11)) * 0.045 * (k < 0.99 ? 1 : 0);
+      p.flip = 1;
+    } else if (p.role === 'sasha_walk') {
       const k = Math.min(1, moveT / 4.0);
       p.x = -4.3 + k * 3.4;
       p.y = Math.abs(Math.sin(moveT * 6.5)) * 0.14 * (k < 0.99 ? 1 : 0);
@@ -1389,22 +1695,36 @@ function renderLightingAndGarlands(bookX, bookY, bookW, bookH, S, proj) {
     }
   }
 
-  // Additive golden glow halos around every popped-up lamp lantern, cottage window, bistro candle, and heart center
+  // Additive golden glow halos around every popped-up lamp lantern, cottage window, bistro candle, moving car headlight, and heart center
   g.save();
   g.beginPath(); g.roundRect(bookX, bookY, bookW, bookH, 6); g.clip();
   g.globalCompositeOperation = 'lighter';
   for (const p of activePieces) {
-    if (!p.glows || p.spring.p < 0.72) continue;
+    if ((!p.glows && !p.relGlows) || p.spring.p < 0.72) continue;
     const strength = Math.min(1, (p.spring.p - 0.72) / 0.28);
-    for (const [gx, gy, grUnit] of p.glows) {
-      const [px, py, k] = proj(gx, gy, p.z);
-      const R = grUnit * S * k * (0.94 + 0.06 * Math.sin(globalTime * 2.2 + gx));
-      const gr = g.createRadialGradient(px, py, 1, px, py, R);
-      gr.addColorStop(0, `rgba(255, 218, 126, ${(0.34 * strength).toFixed(3)})`);
-      gr.addColorStop(0.45, `rgba(255, 184, 86, ${(0.14 * strength).toFixed(3)})`);
-      gr.addColorStop(1, 'rgba(255, 184, 86, 0)');
-      g.fillStyle = gr;
-      g.fillRect(px - R, py - R, R * 2, R * 2);
+    if (p.glows) {
+      for (const [gx, gy, grUnit] of p.glows) {
+        const [px, py, k] = proj(gx, gy, p.z);
+        const R = grUnit * S * k * (0.94 + 0.06 * Math.sin(globalTime * 2.2 + gx));
+        const gr = g.createRadialGradient(px, py, 1, px, py, R);
+        gr.addColorStop(0, `rgba(255, 218, 126, ${(0.34 * strength).toFixed(3)})`);
+        gr.addColorStop(0.45, `rgba(255, 184, 86, ${(0.14 * strength).toFixed(3)})`);
+        gr.addColorStop(1, 'rgba(255, 184, 86, 0)');
+        g.fillStyle = gr;
+        g.fillRect(px - R, py - R, R * 2, R * 2);
+      }
+    }
+    if (p.relGlows) {
+      for (const [dx, dy, grUnit] of p.relGlows) {
+        const [px, py, k] = proj(p.x + dx * p.flip, p.y + dy, p.z);
+        const R = grUnit * S * k * (0.94 + 0.06 * Math.sin(globalTime * 2.2 + p.x));
+        const gr = g.createRadialGradient(px, py, 1, px, py, R);
+        gr.addColorStop(0, `rgba(255, 232, 152, ${(0.38 * strength).toFixed(3)})`);
+        gr.addColorStop(0.45, `rgba(255, 198, 108, ${(0.16 * strength).toFixed(3)})`);
+        gr.addColorStop(1, 'rgba(255, 198, 108, 0)');
+        g.fillStyle = gr;
+        g.fillRect(px - R, py - R, R * 2, R * 2);
+      }
     }
   }
   g.restore();
@@ -1529,7 +1849,7 @@ function render() {
   g.drawImage(FG_RIGHT, bookX + bookW - fgW * 0.88 - swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
 
   // Fireflies & Warm Additive Bloom Sparkles
-  const fireflyCount = currentPage >= 3 ? 18 : 11;
+  const fireflyCount = currentPage >= 4 ? 18 : 11;
   g.globalCompositeOperation = 'lighter';
   for (let i = 0; i < fireflyCount; i++) {
     const fx = bookX + bookW * (0.10 + ((i * 0.23 + 0.05) % 0.80)) + Math.sin(globalTime * 0.9 + i * 2.1) * 20;
@@ -1544,7 +1864,7 @@ function render() {
   g.restore();
 
   // Flying Paper Balloons drifting up over every page
-  drawBalloons(globalTime, { x: bookX, y: bookY - bookH * 0.06, w: bookW, h: bookH * 1.04 }, currentPage >= 3 ? 10 : 7, bookW / 600);
+  drawBalloons(globalTime, { x: bookX, y: bookY - bookH * 0.06, w: bookW, h: bookH * 1.04 }, currentPage >= 4 ? 10 : 7, bookW / 600);
 
   // Vertical-fold turning leaf transition overlay
   if (turnPhase > 0) {
