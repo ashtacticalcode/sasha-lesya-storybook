@@ -747,6 +747,136 @@ function artHayBale(seed = 70) {
   return makeSprite(pts, paint, { pxPerUnit: 48, seed });
 }
 
+// Helmeted soldier trainee in olive pixel-camo, vest & carbine silhouette
+function artSoldier({ seed = 77, scale = 1.02 } = {}) {
+  const camoBase = '#566343', camoDark = '#3b4630', camoTan = '#8e8868', vestCol = '#404b33', skin = '#f2d7bc';
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink(camoBase);
+    D.rect(cx, -0.23 * scale, 0.20 * scale, 0.20 * scale, 0.72 * scale, 0.05 * scale);
+    D.rect(cx, 0.03 * scale, 0.20 * scale, 0.20 * scale, 0.72 * scale, 0.05 * scale);
+    cx.fillStyle = ink(camoDark, 'print');
+    D.rect(cx, -0.21 * scale, 0.44 * scale, 0.10 * scale, 0.14 * scale, 0.02 * scale);
+    D.rect(cx, 0.08 * scale, 0.54 * scale, 0.10 * scale, 0.14 * scale, 0.02 * scale);
+    cx.fillStyle = ink('#322921');
+    D.rect(cx, -0.25 * scale, 0, 0.23 * scale, 0.24 * scale, 0.05 * scale);
+    D.rect(cx, 0.02 * scale, 0, 0.23 * scale, 0.24 * scale, 0.05 * scale);
+
+    cx.fillStyle = ink(camoBase);
+    D.rect(cx, -0.37 * scale, 0.80 * scale, 0.74 * scale, 1.12 * scale, 0.16 * scale);
+    D.rect(cx, -0.51 * scale, 1.10 * scale, 0.18 * scale, 0.70 * scale, 0.07 * scale);
+    D.rect(cx, 0.33 * scale, 1.10 * scale, 0.18 * scale, 0.70 * scale, 0.07 * scale);
+    cx.fillStyle = ink(camoTan, 'print');
+    D.rect(cx, -0.49 * scale, 1.24 * scale, 0.11 * scale, 0.14 * scale, 0.02 * scale);
+    D.rect(cx, 0.36 * scale, 1.44 * scale, 0.11 * scale, 0.14 * scale, 0.02 * scale);
+    cx.fillStyle = ink(vestCol, 'print');
+    D.rect(cx, -0.28 * scale, 1.04 * scale, 0.56 * scale, 0.78 * scale, 0.08 * scale);
+    cx.fillStyle = ink('#515d41', 'print');
+    D.rect(cx, -0.22 * scale, 1.12 * scale, 0.19 * scale, 0.20 * scale, 0.03 * scale);
+    cx.fillStyle = ink('#2b6cb8', 'print'); D.rect(cx, -0.47 * scale, 1.62 * scale, 0.11 * scale, 0.05 * scale, 0.01 * scale);
+    cx.fillStyle = ink('#f0c846', 'print'); D.rect(cx, -0.47 * scale, 1.57 * scale, 0.11 * scale, 0.05 * scale, 0.01 * scale);
+
+    // Compact carbine held across chest + gloved hands
+    cx.fillStyle = ink('#282a30', 'print');
+    D.poly(cx, [[-0.44 * scale, 1.14 * scale], [0.46 * scale, 1.38 * scale], [0.49 * scale, 1.48 * scale], [-0.41 * scale, 1.24 * scale]]);
+    D.rect(cx, 0.34 * scale, 1.41 * scale, 0.30 * scale, 0.06 * scale, 0.02 * scale);
+    cx.fillStyle = ink(skin);
+    D.ell(cx, -0.18 * scale, 1.22 * scale, 0.075 * scale, 0.075 * scale);
+    D.ell(cx, 0.20 * scale, 1.34 * scale, 0.075 * scale, 0.075 * scale);
+
+    // Head + rounded ballistic helmet + goggle strap
+    cx.fillStyle = ink(skin); D.ell(cx, 0, 2.20 * scale, 0.31 * scale, 0.32 * scale);
+    cx.fillStyle = ink('#261510', 'print');
+    D.ell(cx, -0.10 * scale, 2.18 * scale, 0.035 * scale, 0.042 * scale);
+    D.ell(cx, 0.10 * scale, 2.18 * scale, 0.035 * scale, 0.042 * scale);
+    cx.fillStyle = ink('#424d35'); D.ell(cx, 0, 2.42 * scale, 0.38 * scale, 0.26 * scale);
+    cx.fillStyle = ink('#2a3126', 'print'); D.rect(cx, -0.35 * scale, 2.34 * scale, 0.70 * scale, 0.10 * scale, 0.03 * scale);
+    cx.fillStyle = ink('#68745a', 'print'); D.rect(cx, -0.18 * scale, 2.35 * scale, 0.36 * scale, 0.08 * scale, 0.02 * scale);
+  }, { w: 1.55 * scale, h: 3.0 * scale, name: 'soldier' });
+  return makeSprite(pts, paint, { pxPerUnit: 54, seed });
+}
+
+// Olive military field command tent with glowing lantern doorway & antenna mast
+function artCommandTent(seed = 78) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#3e4833');
+    D.rect(cx, 1.22, 1.35, 0.09, 1.25, 0.03);
+    cx.fillStyle = ink('#d85d55', 'print');
+    D.poly(cx, [[1.29, 2.55], [1.72, 2.40], [1.29, 2.25]]);
+    cx.fillStyle = ink('#525e43');
+    D.poly(cx, [[-1.85, 0], [1.85, 0], [1.65, 1.45], [0, 2.32], [-1.65, 1.45]]);
+    cx.fillStyle = ink('#3e4833', 'print');
+    D.poly(cx, [[-1.92, 1.38], [0, 2.38], [1.92, 1.38], [1.78, 1.26], [0, 2.18], [-1.78, 1.26]]);
+    cx.fillStyle = ink('#2a2422', 'print');
+    D.poly(cx, [[-0.55, 0], [0.55, 0], [0.32, 1.42], [-0.32, 1.42]]);
+    cx.fillStyle = ink('#ffcf6e', 'print');
+    D.poly(cx, [[-0.36, 0.08], [0.36, 0.08], [0.22, 1.22], [-0.22, 1.22]]);
+  }, { w: 4.1, h: 2.7, name: 'tent' });
+  return makeSprite(pts, paint, { pxPerUnit: 42, seed, glow: true });
+}
+
+// Tactical burlap sandbag barricade (overlapping sacks on solid base)
+function artSandbags(seed = 79) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#6d5c46'); D.rect(cx, -1.06, 0, 2.12, 0.24, 0.06);
+    for (const [bx, by, rx, ry, col] of [
+      [-0.72, 0.22, 0.40, 0.19, '#a99472'], [0, 0.22, 0.42, 0.19, '#8b7657'], [0.72, 0.22, 0.40, 0.19, '#a99472'],
+      [-0.40, 0.48, 0.40, 0.18, '#9a8464'], [0.40, 0.48, 0.40, 0.18, '#b49f7b'],
+      [0, 0.72, 0.38, 0.17, '#a99472'],
+    ]) {
+      cx.fillStyle = ink(col); D.ell(cx, bx, by, rx, ry);
+    }
+  }, { w: 2.4, h: 1.0, name: 'sandbags' });
+  return makeSprite(pts, paint, { pxPerUnit: 48, seed });
+}
+
+// Firing-range bullseye target post
+function artTargetStand(seed = 85) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#6d4c37');
+    D.rect(cx, -0.34, 0, 0.14, 1.38, 0.03);
+    D.rect(cx, 0.20, 0, 0.14, 1.38, 0.03);
+    D.rect(cx, -0.44, 0.95, 0.88, 0.16, 0.03);
+    cx.fillStyle = ink('#efe2cd'); D.ell(cx, 0, 1.52, 0.54, 0.54);
+    cx.fillStyle = ink('#c64658', 'print'); D.ell(cx, 0, 1.52, 0.37, 0.37);
+    cx.fillStyle = ink('#efe2cd', 'print'); D.ell(cx, 0, 1.52, 0.21, 0.21);
+    cx.fillStyle = ink('#362229', 'print'); D.ell(cx, 0, 1.52, 0.09, 0.09);
+  }, { w: 1.35, h: 2.15, name: 'target' });
+  return makeSprite(pts, paint, { pxPerUnit: 48, seed });
+}
+
+// Dramatic layered cut-paper explosion burst + billowing smoke plume
+function artExplosion(seed = 86) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    // Solid crater mound at y=0 & rising smoky plumes overlapping starburst
+    cx.fillStyle = ink('#48424e');
+    D.rect(cx, -1.02, 0, 2.04, 0.34, 0.12);
+    D.ell(cx, -0.48, 1.48, 0.56, 0.48);
+    D.ell(cx, 0.52, 1.62, 0.52, 0.46);
+    D.ell(cx, 0.02, 2.05, 0.64, 0.56);
+    D.ell(cx, -0.22, 2.58, 0.44, 0.38);
+    D.ell(cx, 0.30, 2.52, 0.38, 0.34);
+    cx.fillStyle = ink('#67606e', 'print');
+    D.ell(cx, -0.34, 1.82, 0.42, 0.36);
+    D.ell(cx, 0.36, 1.92, 0.40, 0.34);
+    D.ell(cx, 0.0, 2.28, 0.46, 0.38);
+    // Jagged crimson-orange starburst flame crown
+    cx.fillStyle = ink('#c9442e');
+    D.poly(cx, [
+      [-1.18, 0.36], [-0.92, 0.88], [-1.24, 1.24], [-0.66, 1.34], [-0.52, 1.92],
+      [0, 1.56], [0.56, 1.94], [0.68, 1.32], [1.26, 1.20], [0.90, 0.84], [1.16, 0.34],
+    ]);
+    cx.fillStyle = ink('#f08432');
+    D.poly(cx, [
+      [-0.86, 0.34], [-0.66, 0.82], [-0.88, 1.12], [-0.42, 1.18], [-0.28, 1.62],
+      [0, 1.30], [0.32, 1.64], [0.44, 1.16], [0.90, 1.08], [0.64, 0.78], [0.84, 0.32],
+    ]);
+    cx.fillStyle = ink('#ffe37a', 'print');
+    D.ell(cx, 0, 0.86, 0.48, 0.44);
+    D.ell(cx, 0, 1.14, 0.24, 0.26);
+  }, { w: 2.9, h: 3.2, name: 'explosion' });
+  return makeSprite(pts, paint, { pxPerUnit: 46, seed, glow: true });
+}
+
 function artHeartLayer(w, h, baseH, col, accent, glowCenter, seed) {
   // Sweep smoothly from bottom-left flank (-0.84*PI) up left lobe, over top cleft, down right lobe to bottom-right flank (+0.84*PI), anchored flat to y=0
   const pts = [[-w * 0.08, 0]];
@@ -805,10 +935,17 @@ const SPR = {
   townRow: artTownRow(70),
   homeSign: artHomeSign(75),
   hayBale: artHayBale(76),
+  soldierA: artSoldier({ seed: 77, scale: 1.02 }),
+  soldierB: artSoldier({ seed: 78, scale: 0.99 }),
+  tent: artCommandTent(87),
+  sandbags: artSandbags(88),
+  target: artTargetStand(89),
+  boomA: artExplosion(90),
+  boomB: artExplosion(91),
   sasha: artPerson({ hair: '#3b2421', military: true, seed: 71, scale: 1.05 }),
   lesya: artPerson({ coat: '#a84558', scarf: '#f0ca78', hair: '#693424', hat: '#f0dec0', dress: true, trimCol: '#f6e7cf', seed: 72, scale: 0.98 }),
-  son1: artPerson({ coat: '#4c768d', scarf: '#f0cf7b', trousers: '#2e3445', hair: '#4a2b20', hat: '#d6784f', seed: 73, scale: 0.69 }),
-  son2: artPerson({ coat: '#5e825a', scarf: '#e99d8b', trousers: '#2d333d', hair: '#6b3b27', hat: '#ebd59b', seed: 74, scale: 0.62 }),
+  son1: artPerson({ coat: '#466c82', scarf: '#e9cc84', trousers: '#2c3242', hair: '#4a2b20', seed: 73, scale: 1.01 }),
+  son2: artPerson({ coat: '#547353', scarf: '#e6b89c', trousers: '#2b313b', hair: '#5d3524', seed: 74, scale: 0.97 }),
   heart: [
     artHeartLayer(5.6, 5.2, 0.35, C.heartDeep, '#b64a5b', false, 81),
     artHeartLayer(4.6, 4.3, 0.52, C.heartMid, '#eba1a1', false, 82),
@@ -886,6 +1023,65 @@ function drawBalloons(time, bookBox, count = 8, refScale = 1) {
     g.strokeStyle = '#2b1922';
     g.lineWidth = 1.5;
     g.beginPath(); g.ellipse(0, 0, 14, 17, 0, 0, Math.PI * 2); g.stroke();
+    g.restore();
+  }
+}
+
+// Patrolling cut-paper quadcopter/FPV drones sweeping overhead on Page 1
+function drawDrones(time, bookBox, count = 5, refScale = 1) {
+  for (let i = 0; i < count; i++) {
+    const ph = i * 1.45;
+    const speed = 0.22 + (i % 3) * 0.08;
+    const sweep = (0.14 + ((i * 0.21 + 0.08) % 0.72)) + Math.sin(time * speed + ph) * 0.14;
+    const dx = Math.cos(time * speed + ph) * speed;
+    const x = bookBox.x + bookBox.w * sweep;
+    const y = bookBox.y + bookBox.h * (0.16 + (i % 3) * 0.14) + Math.sin(time * 2.1 + ph) * 10;
+    const tilt = Math.max(-0.26, Math.min(0.26, dx * 0.85));
+    const sc = refScale * (0.78 + (i % 3) * 0.16);
+
+    g.save();
+    g.translate(x, y);
+    g.rotate(tilt);
+    g.scale(sc, sc);
+
+    // Subtle downward recon searchlight cone
+    const cone = g.createLinearGradient(0, 8, 0, 95);
+    cone.addColorStop(0, 'rgba(255, 224, 150, 0.26)');
+    cone.addColorStop(1, 'rgba(130, 190, 240, 0)');
+    g.fillStyle = cone;
+    g.beginPath(); g.moveTo(-4, 8); g.lineTo(-34, 95); g.lineTo(34, 95); g.lineTo(4, 8); g.closePath(); g.fill();
+
+    // Soft cast drop shadow
+    g.fillStyle = 'rgba(16, 10, 24, 0.28)';
+    g.beginPath(); g.ellipse(3, 5, 22, 6, 0, 0, Math.PI * 2); g.fill();
+
+    // Dark quadcopter arms & rotor motors
+    g.strokeStyle = '#2b303a';
+    g.lineWidth = 3.2;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(-22, -4); g.lineTo(22, -4);
+    g.moveTo(-18, -4); g.lineTo(-14, 7);
+    g.moveTo(18, -4); g.lineTo(14, 7);
+    g.stroke();
+
+    // Fast-spinning translucent blurred paper rotor discs
+    const spin = 0.7 + 0.3 * Math.sin(time * 26 + i);
+    for (const rx of [-22, 22]) {
+      g.fillStyle = `rgba(235, 242, 250, ${(0.55 * spin).toFixed(2)})`;
+      g.beginPath(); g.ellipse(rx, -7, 13, 3.2, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#3a414e';
+      g.beginPath(); g.arc(rx, -5, 2.8, 0, Math.PI * 2); g.fill();
+    }
+
+    // Quadcopter chassis + camera gimbal + nav LED
+    g.fillStyle = '#343b48';
+    g.beginPath(); g.roundRect(-11, -7, 22, 10, 4); g.fill();
+    g.strokeStyle = '#181b22'; g.lineWidth = 1.2; g.stroke();
+    g.fillStyle = '#1d222b';
+    g.beginPath(); g.arc(0, 5, 4.2, 0, Math.PI * 2); g.fill();
+    g.fillStyle = Math.sin(time * 7 + i * 2) > 0 ? '#76f28a' : '#ff6b57';
+    g.beginPath(); g.arc(-6, -1, 1.8, 0, Math.PI * 2); g.fill();
     g.restore();
   }
 }
@@ -1210,19 +1406,167 @@ function makeJourneySpread(seed) {
   return c;
 }
 
+// Training range spread backdrop for Page 1: fiery dusk sky, range watchtower, earth tracks & crater light pools
+function makeTrainingSpread(seed) {
+  const W = 880, H = 1200;
+  const c = mk(W, H), x = c.getContext('2d'), r = P2.rng(seed);
+  const creaseY = H * 0.46;
+
+  // 1. Upper Half: Fiery Dusk Sky + Stars + Crescent Moon + Smoky Silhouette Hills & Watchtower
+  const sky = x.createLinearGradient(0, 0, 0, creaseY + 20);
+  sky.addColorStop(0, '#1b1b2e');
+  sky.addColorStop(0.48, '#382e46');
+  sky.addColorStop(0.80, '#744a4c');
+  sky.addColorStop(1, '#bf6f4b');
+  x.fillStyle = sky; x.fillRect(0, 0, W, creaseY + 12);
+
+  // Warm distant training-blast glow haze along the right-center horizon
+  const hGlow = x.createRadialGradient(W * 0.64, creaseY - 24, 14, W * 0.64, creaseY - 24, 240);
+  hGlow.addColorStop(0, 'rgba(255, 194, 96, 0.34)');
+  hGlow.addColorStop(0.55, 'rgba(232, 118, 66, 0.14)');
+  hGlow.addColorStop(1, 'rgba(232, 118, 66, 0)');
+  x.fillStyle = hGlow; x.fillRect(W * 0.35, creaseY - 270, 500, 280);
+
+  const moonX = W * 0.20, moonY = H * 0.11;
+  const ma = x.createRadialGradient(moonX, moonY, 8, moonX, moonY, 145);
+  ma.addColorStop(0, 'rgba(255, 238, 178, 0.42)');
+  ma.addColorStop(0.5, 'rgba(255, 214, 142, 0.14)');
+  ma.addColorStop(1, 'rgba(255, 214, 142, 0)');
+  x.fillStyle = ma; x.fillRect(moonX - 150, moonY - 150, 300, 300);
+
+  for (let i = 0; i < 36; i++) {
+    const sx = r() * W, sy = 24 + r() * (creaseY - 130), sr = 1.1 + r() * 2.1;
+    x.fillStyle = `rgba(255, 238, 198, ${0.38 + r() * 0.5})`;
+    x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill();
+  }
+  drawCrescentMoon(x, moonX, moonY, 32);
+
+  const drawHill = (pts, col, litRim) => {
+    x.fillStyle = col;
+    x.beginPath(); x.moveTo(0, creaseY + 10);
+    for (const [hx, hy] of pts) x.lineTo(hx, hy);
+    x.lineTo(W, creaseY + 10); x.closePath(); x.fill();
+    x.strokeStyle = litRim; x.lineWidth = 2; x.beginPath();
+    for (let i = 0; i < pts.length; i++) (i ? x.lineTo : x.moveTo).call(x, pts[i][0], pts[i][1]);
+    x.stroke();
+  };
+  drawHill([[0, creaseY - 115], [160, creaseY - 148], [360, creaseY - 108], [560, creaseY - 150], [740, creaseY - 102], [880, creaseY - 128]], '#3d3544', 'rgba(242,190,148,0.22)');
+  drawHill([[0, creaseY - 62], [180, creaseY - 82], [380, creaseY - 48], [620, creaseY - 76], [880, creaseY - 54]], '#4c4146', 'rgba(242,190,148,0.25)');
+
+  // Distant pine ridge silhouettes & range observation watchtower
+  x.fillStyle = '#2d2633';
+  for (let px = 30; px < W; px += 44) {
+    if (px > 380 && px < 560) continue;
+    const ph = 28 + (px % 3) * 10;
+    x.beginPath(); x.moveTo(px - 14, creaseY + 2); x.lineTo(px, creaseY - ph); x.lineTo(px + 14, creaseY + 2); x.fill();
+  }
+  x.fillRect(390, creaseY - 82, 8, 86);
+  x.fillRect(422, creaseY - 82, 8, 86);
+  x.fillRect(382, creaseY - 96, 56, 22);
+  x.beginPath(); x.moveTo(376, creaseY - 96); x.lineTo(410, creaseY - 118); x.lineTo(444, creaseY - 96); x.fill();
+  x.fillStyle = '#ffd57b'; x.fillRect(394, creaseY - 90, 32, 9);
+
+  // 2. Lower Half: Rugged Olive-Earth Tactical Training Ground & Range Dirt Track
+  x.save();
+  x.beginPath(); x.rect(0, creaseY, W, H - creaseY); x.clip();
+  const grd = x.createLinearGradient(0, creaseY, 0, H);
+  grd.addColorStop(0, '#595849'); grd.addColorStop(1, '#4a473b');
+  x.fillStyle = grd; x.fillRect(0, creaseY, W, H - creaseY);
+
+  // Subtle range berm patches & craters
+  x.fillStyle = 'rgba(56, 52, 42, 0.55)';
+  x.beginPath(); x.roundRect(-20, creaseY + 24, 340, 220, 44); x.fill();
+  x.beginPath(); x.roundRect(540, creaseY + 28, 360, 230, 44); x.fill();
+  x.beginPath(); x.roundRect(22, H - 235, 315, 255, 58); x.fill();
+  x.beginPath(); x.roundRect(545, H - 235, 315, 255, 58); x.fill();
+
+  for (const [cx, cy, rx, ry] of [[490, creaseY + 125, 42, 16], [680, creaseY + 110, 48, 18]]) {
+    x.fillStyle = 'rgba(42, 34, 30, 0.52)';
+    x.beginPath(); x.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); x.fill();
+  }
+
+  // Curved tactical earth training ground & dirt road
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  const drawDirt = (w, col) => {
+    x.strokeStyle = col; x.lineWidth = w;
+    x.beginPath();
+    x.moveTo(-40, creaseY + 340);
+    x.bezierCurveTo(260, creaseY + 245, 620, creaseY + 245, W + 40, creaseY + 335);
+    x.stroke();
+    x.beginPath();
+    x.moveTo(W * 0.50, creaseY + 265);
+    x.bezierCurveTo(W * 0.46, H - 220, W * 0.54, H - 110, W * 0.49, H + 20);
+    x.stroke();
+  };
+  drawDirt(205, '#8c7a62');
+  drawDirt(152, '#786852');
+
+  // Warm orange-amber light pools under blasts & field lamp
+  for (const [px, py, col] of [[340, creaseY + 215, 'rgba(255, 214, 120, 0.34)'], [520, creaseY + 140, 'rgba(255, 168, 86, 0.40)'], [710, creaseY + 125, 'rgba(255, 168, 86, 0.38)']]) {
+    const gr = x.createRadialGradient(px, py, 10, px, py, 185);
+    gr.addColorStop(0, col);
+    gr.addColorStop(1, 'rgba(255, 168, 86, 0)');
+    x.fillStyle = gr; x.fillRect(px - 190, py - 190, 380, 380);
+  }
+  x.restore();
+
+  const crease = x.createLinearGradient(0, creaseY - 26, 0, creaseY + 26);
+  crease.addColorStop(0, 'rgba(22, 12, 30, 0)');
+  crease.addColorStop(0.5, 'rgba(16, 8, 24, 0.42)');
+  crease.addColorStop(1, 'rgba(22, 12, 30, 0)');
+  x.fillStyle = crease; x.fillRect(0, creaseY - 26, W, 52);
+
+  x.strokeStyle = 'rgba(233, 200, 124, 0.36)';
+  x.lineWidth = 2;
+  x.strokeRect(18, 18, W - 36, H - 36);
+
+  x.globalCompositeOperation = 'multiply';
+  x.fillStyle = x.createPattern(sheet, 'repeat');
+  x.fillRect(0, 0, W, H);
+  return c;
+}
+
 const SPREAD_GROUNDS = {
-  1: makeJourneySpread(200),
-  2: makePortraitSpread(1, 201),
-  3: makePortraitSpread(2, 202),
-  4: makePortraitSpread(3, 203),
-  5: makePortraitSpread(3, 204),
+  1: makeTrainingSpread(199),
+  2: makeJourneySpread(200),
+  3: makePortraitSpread(1, 201),
+  4: makePortraitSpread(2, 202),
+  5: makePortraitSpread(3, 203),
+  6: makePortraitSpread(3, 204),
 };
 
-// ---- Storyboard Pages Definition (Purely Visual Cover + 5 Rich Dense Evening Pop-Up Pages) ----------------------
+// ---- Storyboard Pages Definition (Purely Visual Cover + 6 Rich Evening Pop-Up Pages) ----------------------------
 const PAGES = [
   { id: 0, kind: 'cover', items: [], garlands: [] },
   {
     id: 1,
+    kind: 'training',
+    garlands: [],
+    items: [
+      { id: 'treeT1', spr: SPR.treeA, x: -5.6, z: -4.2, sway: 0.65, delay: 0.16 },
+      { id: 'treeT2', spr: SPR.treeB, x: 5.5, z: -4.1, sway: 0.65, delay: 0.20 },
+      { id: 'tent1', spr: SPR.tent, x: -3.7, z: -2.9, sway: 0.04, delay: 0.28, glows: [[-3.7, 1.05, 1.5]] },
+      { id: 'boom1', spr: SPR.boomA, x: 1.0, z: -2.85, sway: 0.12, delay: 0.36, smoke: [1.0, 2.8, -2.85], glows: [[1.0, 1.4, 2.8]], role: 'boom_pulse' },
+      { id: 'boom2', spr: SPR.boomB, x: 4.3, z: -3.15, sway: 0.12, delay: 0.44, smoke: [4.3, 2.8, -3.15], glows: [[4.3, 1.4, 2.6]], role: 'boom_pulse' },
+      { id: 'target1', spr: SPR.target, x: 2.75, z: -1.75, sway: 0.05, delay: 0.48 },
+      { id: 'target2', spr: SPR.target, x: 5.1, z: -1.25, sway: 0.05, delay: 0.52 },
+      { id: 'kiaT1', spr: SPR.kia, x: -4.2, z: -1.45, sway: 0.03, delay: 0.42, glows: [[-2.65, 0.85, 1.6]] },
+      { id: 'lampT1', spr: SPR.lamp, x: -1.5, z: -1.55, sway: 0.08, delay: 0.50, glows: [[-1.5, 3.0, 2.2]] },
+      { id: 'sand1', spr: SPR.sandbags, x: -4.6, z: 0.35, sway: 0.02, delay: 0.56 },
+      { id: 'sand2', spr: SPR.sandbags, x: 0.5, z: -0.55, sway: 0.02, delay: 0.58 },
+      { id: 'sand3', spr: SPR.sandbags, x: 4.5, z: 0.35, sway: 0.02, delay: 0.60 },
+      { id: 'sashaTrain', spr: SPR.sasha, x: -2.6, z: 1.45, sway: 0.12, delay: 0.72, role: 'sasha_instruct' },
+      { id: 'sold1', spr: SPR.soldierA, x: 0.25, z: 1.38, flip: -1, sway: 0.12, delay: 0.82, role: 'soldier_drill' },
+      { id: 'sold2', spr: SPR.soldierB, x: 1.95, z: 1.62, flip: -1, sway: 0.12, delay: 0.90, role: 'soldier_drill' },
+      { id: 'sold3', spr: SPR.soldierA, x: 3.60, z: 1.32, flip: -1, sway: 0.12, delay: 0.98, role: 'soldier_drill' },
+      { id: 'sandFgL', spr: SPR.sandbags, x: -4.1, z: 2.85, sway: 0.02, delay: 0.86 },
+      { id: 'sandFgR', spr: SPR.sandbags, x: 4.1, z: 2.85, sway: 0.02, delay: 0.90 },
+      { id: 'bolT1', spr: SPR.bollard, x: -1.6, z: 3.35, sway: 0.04, delay: 0.94, glows: [[-1.6, 1.05, 1.1]] },
+      { id: 'bolT2', spr: SPR.bollard, x: 1.6, z: 3.35, sway: 0.04, delay: 0.96, glows: [[1.6, 1.05, 1.1]] },
+    ],
+  },
+  {
+    id: 2,
     garlands: [[1.9, 3.0, 5.2, 3.2]],
     items: [
       { id: 'tree0a', spr: SPR.treeB, x: -5.6, z: -4.2, sway: 0.7, delay: 0.16 },
@@ -1247,7 +1591,7 @@ const PAGES = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     garlands: [[-4.8, 3.3, 4.9, 3.0]],
     items: [
       { id: 'tree1a', spr: SPR.treeB, x: -5.4, z: -4.2, sway: 0.7, delay: 0.18 },
@@ -1275,7 +1619,7 @@ const PAGES = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     garlands: [[-5.1, 3.4, 0.0, 3.0], [0.0, 3.0, 5.1, 3.4]],
     items: [
       { id: 'tree2a', spr: SPR.treeA, x: -5.5, z: -4.2, sway: 0.7, delay: 0.18 },
@@ -1305,7 +1649,7 @@ const PAGES = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     garlands: [[-5.0, 3.2, -1.8, 3.5], [1.8, 3.5, 5.0, 3.2]],
     items: [
       { id: 'tree3a', spr: SPR.treeB, x: -5.5, z: -4.3, sway: 0.7, delay: 0.18 },
@@ -1338,7 +1682,7 @@ const PAGES = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     garlands: [[-5.0, 3.2, -1.7, 3.5], [1.7, 3.5, 5.0, 3.2]],
     items: [
       { id: 'tree4a', spr: SPR.treeA, x: -5.5, z: -4.3, sway: 0.7, delay: 0.18 },
@@ -1362,11 +1706,11 @@ const PAGES = [
       { id: 'bol4d', spr: SPR.bollard, x: 1.6, z: 3.4, sway: 0.04, delay: 0.88, glows: [[1.6, 1.05, 1.1]] },
       { id: 'bush4a', spr: SPR.bushA, x: -5.4, z: 0.5, sway: 0.45, delay: 0.66 },
       { id: 'bush4b', spr: SPR.bushB, x: 5.4, z: 0.6, sway: 0.45, delay: 0.70 },
-      { id: 'sasha4', spr: SPR.sasha, x: -2.05, z: 1.35, sway: 0.12, delay: 0.88 },
-      { id: 'son1', spr: SPR.son1, x: -0.72, z: 1.80, sway: 0.15, delay: 1.28, role: 'kid_hop1' },
-      { id: 'son2', spr: SPR.son2, x: 0.62, z: 1.85, sway: 0.15, delay: 1.42, role: 'kid_hop2', flip: -1 },
-      { id: 'lesya4', spr: SPR.lesya, x: 2.00, z: 1.35, sway: 0.12, delay: 0.96, flip: -1 },
-      { id: 'milasha4', spr: SPR.milasha, x: 3.25, z: 1.95, sway: 0.12, delay: 1.12, role: 'milasha_hop' },
+      { id: 'sasha4', spr: SPR.sasha, x: -2.75, z: 1.38, sway: 0.12, delay: 0.88 },
+      { id: 'son1', spr: SPR.son1, x: -0.95, z: 1.48, sway: 0.12, delay: 1.15 },
+      { id: 'son2', spr: SPR.son2, x: 0.85, z: 1.48, sway: 0.12, delay: 1.25, flip: -1 },
+      { id: 'lesya4', spr: SPR.lesya, x: 2.60, z: 1.38, sway: 0.12, delay: 0.96, flip: -1 },
+      { id: 'milasha4', spr: SPR.milasha, x: 3.90, z: 1.95, sway: 0.12, delay: 1.12, role: 'milasha_hop' },
     ],
   },
 ];
@@ -1498,7 +1842,7 @@ function step(dt) {
   }
 
   if (autoPlay && turnPhase === 0) {
-    const waitLimit = currentPage === 0 ? 4.0 : currentPage === 4 ? 8.0 : 7.0;
+    const waitLimit = currentPage === 0 ? 4.0 : currentPage === 5 ? 8.0 : 7.0;
     if (pageTime >= waitLimit && currentPage < PAGES.length - 1) goToPage(currentPage + 1);
   }
 
@@ -1514,7 +1858,14 @@ function step(dt) {
     p.spring.step(dt);
 
     const moveT = Math.max(0, pageTime - (p.delay ?? 0.5) - 0.5);
-    if (p.role === 'kia_drive') {
+    if (p.role === 'sasha_instruct') {
+      p.y = Math.max(0, Math.sin(pageTime * 3.0)) * 0.05;
+      p.flip = 1;
+    } else if (p.role === 'soldier_drill') {
+      p.y = Math.abs(Math.sin(pageTime * 3.2 + p.idNum)) * 0.08;
+    } else if (p.role === 'boom_pulse') {
+      p.y = Math.max(0, Math.sin(pageTime * 5.5 + p.baseX)) * 0.12;
+    } else if (p.role === 'kia_drive') {
       const k = Math.min(1, moveT / 4.8);
       const ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       p.x = -4.2 + ease * 5.8;
@@ -1848,23 +2199,36 @@ function render() {
   g.drawImage(FG_LEFT, bookX - fgW * 0.12 + swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
   g.drawImage(FG_RIGHT, bookX + bookW - fgW * 0.88 - swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
 
-  // Fireflies & Warm Additive Bloom Sparkles
-  const fireflyCount = currentPage >= 4 ? 18 : 11;
+  // Training embers & Drones on Page 1 vs Fireflies & Paper Balloons on Pages 2..6
   g.globalCompositeOperation = 'lighter';
-  for (let i = 0; i < fireflyCount; i++) {
-    const fx = bookX + bookW * (0.10 + ((i * 0.23 + 0.05) % 0.80)) + Math.sin(globalTime * 0.9 + i * 2.1) * 20;
-    const fy = bookY + bookH * (0.18 + ((i * 0.31 + 0.08) % 0.65)) + Math.cos(globalTime * 1.2 + i * 1.7) * 14;
-    const pulse = 0.4 + 0.6 * Math.max(0, Math.sin(globalTime * 2.4 + i * 1.5));
-    const R = (11 * (bookW / 800)) * (0.7 + 0.4 * pulse);
-    const fr = g.createRadialGradient(fx, fy, 1, fx, fy, R);
-    fr.addColorStop(0, `rgba(255, 240, 170, ${(0.85 * pulse).toFixed(3)})`);
-    fr.addColorStop(1, 'rgba(255, 210, 110, 0)');
-    g.fillStyle = fr; g.beginPath(); g.arc(fx, fy, R, 0, Math.PI * 2); g.fill();
+  if (currentPage === 1) {
+    for (let i = 0; i < 16; i++) {
+      const ex = bookX + bookW * (0.14 + ((i * 0.19 + 0.06) % 0.72)) + Math.sin(globalTime * 1.4 + i) * 14;
+      const ey = bookY + bookH * (0.52 - ((globalTime * 0.10 + i * 0.17) % 0.42));
+      const pulse = 0.45 + 0.55 * Math.max(0, Math.sin(globalTime * 3.2 + i * 1.3));
+      const R = (9 * (bookW / 800)) * (0.7 + 0.4 * pulse);
+      const fr = g.createRadialGradient(ex, ey, 1, ex, ey, R);
+      fr.addColorStop(0, `rgba(255, 165, 80, ${(0.88 * pulse).toFixed(3)})`);
+      fr.addColorStop(1, 'rgba(255, 110, 40, 0)');
+      g.fillStyle = fr; g.beginPath(); g.arc(ex, ey, R, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+    drawDrones(globalTime, { x: bookX, y: bookY, w: bookW, h: bookH * 0.56 }, 5, bookW / 600);
+  } else {
+    const fireflyCount = currentPage >= 5 ? 18 : 11;
+    for (let i = 0; i < fireflyCount; i++) {
+      const fx = bookX + bookW * (0.10 + ((i * 0.23 + 0.05) % 0.80)) + Math.sin(globalTime * 0.9 + i * 2.1) * 20;
+      const fy = bookY + bookH * (0.18 + ((i * 0.31 + 0.08) % 0.65)) + Math.cos(globalTime * 1.2 + i * 1.7) * 14;
+      const pulse = 0.4 + 0.6 * Math.max(0, Math.sin(globalTime * 2.4 + i * 1.5));
+      const R = (11 * (bookW / 800)) * (0.7 + 0.4 * pulse);
+      const fr = g.createRadialGradient(fx, fy, 1, fx, fy, R);
+      fr.addColorStop(0, `rgba(255, 240, 170, ${(0.85 * pulse).toFixed(3)})`);
+      fr.addColorStop(1, 'rgba(255, 210, 110, 0)');
+      g.fillStyle = fr; g.beginPath(); g.arc(fx, fy, R, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+    drawBalloons(globalTime, { x: bookX, y: bookY - bookH * 0.06, w: bookW, h: bookH * 1.04 }, currentPage >= 5 ? 10 : 7, bookW / 600);
   }
-  g.restore();
-
-  // Flying Paper Balloons drifting up over every page
-  drawBalloons(globalTime, { x: bookX, y: bookY - bookH * 0.06, w: bookW, h: bookH * 1.04 }, currentPage >= 4 ? 10 : 7, bookW / 600);
 
   // Vertical-fold turning leaf transition overlay
   if (turnPhase > 0) {
