@@ -1160,7 +1160,7 @@ function artFeastTable(seed = 100) {
 }
 
 // Celebratory family/friend guest raising a golden toast glass
-function artGuest({ coat, scarf, hair, dress = false, seed = 101, scale = 0.98 } = {}) {
+function artGuest({ coat, scarf, hair, dress = false, mustache = false, seed = 101, scale = 0.98 } = {}) {
   const skin = '#f2d7bc';
   const [pts, paint] = P2.drawnPiece((cx, ink) => {
     if (dress) {
@@ -1206,6 +1206,11 @@ function artGuest({ coat, scarf, hair, dress = false, seed = 101, scale = 0.98 }
     D.ell(cx, -0.17 * scale, 2.13 * scale, 0.048 * scale, 0.028 * scale);
     D.ell(cx, 0.17 * scale, 2.13 * scale, 0.048 * scale, 0.028 * scale);
     cx.fillStyle = ink('#8d4133', 'print'); D.rect(cx, -0.06 * scale, 2.05 * scale, 0.12 * scale, 0.026 * scale, 0.012 * scale);
+    if (mustache) {
+      cx.fillStyle = ink(hair, 'print');
+      D.ell(cx, -0.085 * scale, 2.09 * scale, 0.11 * scale, 0.044 * scale, -0.25);
+      D.ell(cx, 0.085 * scale, 2.09 * scale, 0.11 * scale, 0.044 * scale, 0.25);
+    }
   }, { w: 1.65 * scale, h: 3.05 * scale, name: 'guest' });
   return makeSprite(pts, paint, { pxPerUnit: 52, seed });
 }
@@ -1288,7 +1293,7 @@ const SPR = {
   son2: artPerson({ coat: '#547353', scarf: '#e6b89c', trousers: '#2b313b', hair: '#5d3524', seed: 74, scale: 0.97 }),
   mama: artMama(99, 0.94),
   feastTable: artFeastTable(100),
-  guestA: artGuest({ coat: '#c4834b', scarf: '#f2e0be', hair: '#452b21', dress: false, seed: 101, scale: 1.01 }),
+  guestA: artGuest({ coat: '#c4834b', scarf: '#f2e0be', hair: '#452b21', dress: false, mustache: true, seed: 101, scale: 1.01 }),
   guestB: artGuest({ coat: '#4c7b7e', scarf: '#f3d284', hair: '#5a3222', dress: true, seed: 102, scale: 0.96 }),
   guestC: artGuest({ coat: '#8a3e4d', scarf: '#eed8b6', hair: '#382520', dress: false, seed: 103, scale: 1.00 }),
   guestD: artGuest({ coat: '#8c628a', scarf: '#f4d992', hair: '#6b3e28', dress: true, seed: 104, scale: 0.95 }),
