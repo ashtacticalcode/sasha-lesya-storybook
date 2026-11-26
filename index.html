@@ -2,41 +2,170 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Саша + Леся — Паперовий Сторібук</title>
 <link rel="icon" href="data:,">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #1e1724; font-family: Georgia, 'Times New Roman', serif; }
-  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+  :root {
+    --target-size: 28px;
+    --ink: #362229;
+    --paper: rgba(246, 236, 218, 0.94);
+    --paper-solid: #fff7ea;
+    --rim: #96725a;
+    --gold: #c99446;
+  }
+  @media (pointer: coarse) {
+    :root { --target-size: 44px; }
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: #1b1422;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  canvas {
+    display: block; width: 100%; height: 100%;
+    touch-action: pan-y; cursor: pointer;
+  }
+
   .hud {
-    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
-    display: flex; align-items: center; gap: 10px; z-index: 10;
-    background: rgba(246, 236, 218, 0.94); color: #362229;
-    padding: 7px 14px; border-radius: 999px;
-    border: 2px solid #96725a; box-shadow: 0 6px 22px rgba(10, 5, 18, 0.45);
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 6px calc(10px + env(safe-area-inset-right, 0px)) 6px calc(10px + env(safe-area-inset-left, 0px));
+    border-radius: 999px;
+    border: 2px solid var(--rim);
+    box-shadow: 0 8px 24px rgba(10, 5, 18, 0.48), inset 0 0 0 1px rgba(201, 148, 70, 0.35);
     user-select: none;
+    max-width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
   }
+
   .hud button {
-    appearance: none; border: 1.5px solid #8a644e; background: #fff7ea; color: #3a2228;
-    font: 600 14px/1 Georgia, serif; padding: 7px 13px; border-radius: 999px;
-    cursor: pointer; white-space: nowrap; transition: transform .12s ease, background .15s ease;
+    appearance: none;
+    min-width: var(--target-size);
+    min-height: var(--target-size);
+    padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #8a644e;
+    background: var(--paper-solid);
+    color: var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform .12s ease, background .15s ease, border-color .15s ease;
   }
-  .hud button:hover { background: #fdebd2; transform: translateY(-1px); }
-  .hud button:active { transform: translateY(0); }
-  .hud button.active { background: #9d3a4b; color: #fff6e8; border-color: #6b222e; }
-  .hud .label { font-size: 14px; font-weight: 700; min-width: 118px; text-align: center; letter-spacing: .02em; }
+  .hud button:hover { background: #ffefd6; transform: translateY(-1px); }
+  .hud button:active { transform: scale(0.95); }
+  .hud button:focus-visible { outline: 2.5px solid #e9c87c; outline-offset: 2px; }
+  .hud button svg { width: 17px; height: 17px; display: block; pointer-events: none; }
+
+  .hud button.active {
+    background: #8f3947;
+    color: #fff5e2;
+    border-color: #6b2430;
+  }
+  #autoBtn:not(.active) .icon-pause { display: none; }
+  #autoBtn.active .icon-play { display: none; }
+  #foldBtn.folded { background: #e8d9c3; border-color: #7c5844; }
+
+  .dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 2px;
+  }
+  .hud button.dot {
+    border-color: transparent;
+    background: transparent;
+    padding: 0;
+  }
+  .hud button.dot:hover { background: rgba(143, 57, 71, 0.12); transform: none; }
+  .hud button.dot .pip {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(88, 52, 60, 0.34);
+    border: 1.5px solid rgba(88, 52, 60, 0.45);
+    display: block;
+  }
+  .hud button.dot.active .pip {
+    width: 12px;
+    height: 12px;
+    background: #b64354;
+    border-color: #4c1a24;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px rgba(233, 200, 124, 0.6);
+  }
+  .hud button.dot[data-page="0"] .pip {
+    border-radius: 3px;
+    transform: rotate(45deg);
+  }
+  .hud button.dot[data-page="0"].active .pip {
+    transform: rotate(45deg) scale(1.1);
+  }
+
+  .sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(138, 100, 78, 0.35);
+    margin: 0 2px;
+  }
 </style>
 <script type="importmap">{ "imports": { "papercraft/": "./" } }</script>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div class="hud" id="hud">
-  <button id="prevBtn" title="Попередня сторінка (←)">← Назад</button>
-  <span class="label" id="pageLabel">Обкладинка</span>
-  <button id="nextBtn" title="Наступна сторінка (→)">Далі →</button>
-  <button id="autoBtn" title="Автоматичне гортання">▶ Авто</button>
-  <button id="foldBtn" title="Скласти / розкласти сторінку">Скласти</button>
-</div>
+<canvas id="c" aria-label="Інтерактивний паперовий сторібук"></canvas>
+
+<nav class="hud" id="hud" aria-label="Керування сторінками сторібука">
+  <button id="prevBtn" type="button" aria-label="Попередня сторінка">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  </button>
+
+  <div class="dots" id="dots" role="group" aria-label="Сторінки книги">
+    <button class="dot active" type="button" data-page="0" aria-label="Обкладинка" aria-current="page"><span class="pip" aria-hidden="true"></span></button>
+    <button class="dot" type="button" data-page="1" aria-label="Перша сторінка"><span class="pip" aria-hidden="true"></span></button>
+    <button class="dot" type="button" data-page="2" aria-label="Друга сторінка"><span class="pip" aria-hidden="true"></span></button>
+    <button class="dot" type="button" data-page="3" aria-label="Третя сторінка"><span class="pip" aria-hidden="true"></span></button>
+    <button class="dot" type="button" data-page="4" aria-label="Четверта сторінка"><span class="pip" aria-hidden="true"></span></button>
+  </div>
+
+  <button id="nextBtn" type="button" aria-label="Наступна сторінка">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  </button>
+
+  <span class="sep" aria-hidden="true"></span>
+
+  <button id="autoBtn" type="button" class="active" aria-label="Автоперегортання сторінок" aria-pressed="true">
+    <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="7 5 19 12 7 19" />
+    </svg>
+    <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="5" width="4" height="14" rx="1" />
+      <rect x="14" y="5" width="4" height="14" rx="1" />
+    </svg>
+  </button>
+
+  <button id="foldBtn" type="button" aria-label="Скласти або розкласти паперові фігури" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 6.5C2 5.4 2.9 4.5 4 4.5h5.5A2.5 2.5 0 0 1 12 7v12.5a2 2 0 0 0-2-2H4a2 2 0 0 1-2-2V6.5z" />
+      <path d="M22 6.5c0-1.1-.9-2-2-2h-5.5A2.5 2.5 0 0 0 12 7v12.5a2 2 0 0 1 2-2h6a2 2 0 0 0 2-2V6.5z" />
+    </svg>
+  </button>
+</nav>
+
 <script type="module" src="./storybook.js"></script>
 </body>
 </html>

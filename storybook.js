@@ -1,5 +1,5 @@
 // evening-storybook-2d / storybook.js
-// Interactive Canvas 2D Pop-Up Storybook: Cover ("Саша + Леся") + 4 Evening Pop-Up Spreads + Flying Paper Balloons.
+// Purely Visual Portrait Canvas 2D Pop-Up Storybook: Tactile Cover + 4 Rich Evening Pop-Up Pages.
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { FlapSpring, windSway } from 'papercraft/lib/paper-motion.js';
 import { PaperSound } from 'papercraft/lib/paper-sound.js';
@@ -32,33 +32,32 @@ resize();
 
 // ---- Palette, Paper Stock & Light --------------------------------------------------------------------------------
 const C = {
-  desk: '#1f1826',
-  cover: '#5b2838',
-  coverRim: '#3e1824',
+  desk: '#18111f',
+  cover: '#5e2739',
+  coverRim: '#3a1421',
   coverGold: '#e9c87c',
-  pageCream: '#efe3cf',
-  pageEvening: '#7b6f84',
-  cobble: '#cfc3b2',
-  sidewalk: '#e3d6c4',
-  garden: '#5c6d59',
-  wallCream: '#e4cfb4',
-  wallRose: '#c89184',
-  wallSlate: '#8f9ba9',
-  roofPlum: '#57475e',
-  roofWine: '#7a4449',
+  pageCream: '#efe2cd',
+  cobble: '#cfc1ae',
+  sidewalk: '#e3d5c2',
+  garden: '#4f6250',
+  wallCream: '#e8d3b7',
+  wallRose: '#cd8e83',
+  wallSlate: '#8c99a8',
+  roofPlum: '#54435c',
+  roofWine: '#7a3f46',
   wood: '#7d5036',
-  iron: '#362b35',
-  leafA: '#546e59',
-  leafB: '#6a7c58',
-  leafC: '#b37a4c',
+  iron: '#322632',
+  leafA: '#4e6b54',
+  leafB: '#6a7e56',
+  leafC: '#b77b4b',
   trunk: '#5b3c2d',
-  window: '#ffcb6b',
-  shadow: '#2b1b3d',
+  window: '#ffcf6e',
+  shadow: '#231433',
   kraft: '#c8a882',
-  heartDeep: '#8f2d3c',
-  heartMid: '#c44959',
-  heartLight: '#e57f7f',
-  heartGold: '#f6dca8',
+  heartDeep: '#8c2838',
+  heartMid: '#c64658',
+  heartLight: '#e87d80',
+  heartGold: '#f7dca4',
 };
 
 const PITCH_DEG = 38;
@@ -71,31 +70,33 @@ const D = P2.draw2;
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; };
 
 // ---- Print & Sprite Builders (Paper Cuts with Lit Edge + Soft Twilight Shadow) -----------------------------------
-function makeSprite(pts, paint, { pxPerUnit = 38, seed = 1, glow = false } = {}) {
+function makeSprite(pts, paint, { pxPerUnit = 42, seed = 1, glow = false } = {}) {
   const pr = P2.printCard(pts, {
     pxPerUnit, sheet, seed,
     paint: (P) => {
       paint(P);
       P.draw((gg) => {
-        const gr = gg.createLinearGradient(0, P.box.y0, 0, P.box.y0 + 0.35);
-        gr.addColorStop(0, 'rgba(42,20,32,0.18)');
-        gr.addColorStop(1, 'rgba(42,20,32,0)');
+        const gr = gg.createLinearGradient(0, P.box.y0, 0, P.box.y0 + 0.34);
+        gr.addColorStop(0, 'rgba(38,18,28,0.20)');
+        gr.addColorStop(1, 'rgba(38,18,28,0)');
         gg.fillStyle = gr;
-        gg.fillRect(P.box.x0 - 1, P.box.y0 - 1, P.box.w + 2, 1.2);
+        gg.fillRect(P.box.x0 - 1, P.box.y0 - 1, P.box.w + 2, 1.1);
       });
-      P.rim({ width: 0.075, skip: (x0, y0, x1, y1) => Math.abs(y0 - P.box.y0) < 1e-5 && Math.abs(y1 - P.box.y0) < 1e-5 });
+      P.rim({ width: 0.072, skip: (x0, y0, x1, y1) => Math.abs(y0 - P.box.y0) < 1e-5 && Math.abs(y1 - P.box.y0) < 1e-5 });
     },
   });
   const q = pr.pxPerUnit, box = pr.box, pad = 4;
   const img = mk(pr.canvas.width + 2 * pad, pr.canvas.height + 2 * pad);
-  { const c = img.getContext('2d'); c.filter = glow ? 'saturate(1.22) contrast(1.06)' : 'saturate(1.18) contrast(1.06)'; c.drawImage(pr.canvas, pad, pad); }
-
+  {
+    const c = img.getContext('2d');
+    c.filter = glow ? 'saturate(1.24) contrast(1.07)' : 'saturate(1.18) contrast(1.06)';
+    c.drawImage(pr.canvas, pad, pad);
+  }
   const tint = (src, col) => {
     const c = mk(src.width, src.height), xx = c.getContext('2d');
     xx.drawImage(src, 0, 0); xx.globalCompositeOperation = 'source-in'; xx.fillStyle = col; xx.fillRect(0, 0, c.width, c.height);
     return c;
   };
-  const dark = tint(img, '#231429');
   const back = tint(img, P2.mix(pr.mean || C.kraft, C.kraft, 0.65));
   {
     const xx = back.getContext('2d');
@@ -109,61 +110,79 @@ function makeSprite(pts, paint, { pxPerUnit = 38, seed = 1, glow = false } = {})
     xx.filter = `blur(${sb}px)`; xx.drawImage(pr.canvas, sp, sp, pr.canvas.width / 2, pr.canvas.height / 2);
     xx.filter = 'none'; xx.globalCompositeOperation = 'source-in'; xx.fillStyle = C.shadow; xx.fillRect(0, 0, shadowImg.width, shadowImg.height);
   }
-  return { box, q, pad, img, dark, back, shadow: shadowImg, sp };
+  return { box, q, pad, img, back, shadow: shadowImg, sp };
 }
 
-// ---- Reusable Evening Town & Character Artwork (2D Collage Cuts) -------------------------------------------------
+// ---- Reusable Evening Town, Architecture, Lighting & Character Collage Artwork ----------------------------------
 const rnd = P2.rng(707);
 const mound = (w, h, lobes = 7, depth = 0.18) => P2.roughen(P2.shape.mound(rnd, { w, h, lobes, depth }), rnd);
 
-function artHouse({ w = 5.4, wallH = 3.2, roofH = 2.2, wall = C.wallCream, roof = C.roofPlum, cafe = false, seed = 10 } = {}) {
+function artHouse({ w = 4.6, wallH = 3.0, roofH = 2.0, wall = C.wallCream, roof = C.roofPlum, cafe = false, seed = 10 } = {}) {
   const pts = [[-w / 2, 0], [w / 2, 0], [w / 2, wallH], [w / 2 + 0.28, wallH], [0, wallH + roofH], [-w / 2 - 0.28, wallH], [-w / 2, wallH]];
   const paint = (P) => {
     const { box, g: gg } = P;
-    P.gradient(P2.shade(wall, 0.08), P2.shade(wall, -0.12), 0.5); P.felt(0.75);
-    // Stone base
-    P.layer((cx) => { cx.fillStyle = '#92837e'; cx.fillRect(box.x0 - 0.1, box.y0, box.w + 0.2, wallH * 0.22); }, '#92837e', { lip: 0.6 });
-    // Roof triangle + scallops
+    P.gradient(P2.shade(wall, 0.09), P2.shade(wall, -0.14), 0.5); P.felt(0.75);
+    // Cobble base trim
+    P.layer((cx) => { cx.fillStyle = '#8b7d79'; cx.fillRect(box.x0 - 0.1, box.y0, box.w + 0.2, wallH * 0.22); }, '#8b7d79', { lip: 0.6 });
+    // Roof & brick chimney
     P.layer((cx) => {
       cx.fillStyle = roof;
       D.poly(cx, [[-w / 2 - 0.3, wallH], [w / 2 + 0.3, wallH], [0, wallH + roofH + 0.1]]);
-      cx.fillStyle = '#7e3f3b';
+      cx.fillStyle = '#85403b';
       cx.fillRect(-w * 0.28, wallH + roofH * 0.48, w * 0.14, roofH * 0.56);
     }, roof, { lip: 0.7 });
-    P.marks('scallop', { color: P2.shade(roof, -0.35), alpha: 0.5, size: 0.16, region: { ...box, y0: wallH } });
-    // Door
+    P.marks('scallop', { color: P2.shade(roof, -0.35), alpha: 0.52, size: 0.16, region: { ...box, y0: wallH } });
+    // Arched door + golden brass handle + tiny hanging lamp beside door
     P.layer((cx) => {
-      cx.fillStyle = cafe ? '#6c383d' : '#4d3b46';
-      D.rect(cx, -w * 0.28, 0, w * 0.2, wallH * 0.44, 0.05);
-      D.ell(cx, -w * 0.18, wallH * 0.44, w * 0.1, wallH * 0.14);
-    }, '#4d3b46', { lip: 0.5 });
-    // Glowing amber windows
-    for (const [wx, wy, ww, wh] of [[w * 0.12, wallH * 0.28, w * 0.22, wallH * 0.28], [-w * 0.24, wallH * 0.6, w * 0.2, wallH * 0.24], [w * 0.12, wallH * 0.6, w * 0.2, wallH * 0.24]]) {
-      P.layer((cx) => { cx.fillStyle = '#2d1f22'; D.rect(cx, wx - 0.06, wy - 0.06, ww + 0.12, wh + 0.12, 0.04); }, '#2d1f22', { lip: 0.5 });
+      cx.fillStyle = cafe ? '#6e363c' : '#4a3843';
+      D.rect(cx, -w * 0.29, 0, w * 0.20, wallH * 0.44, 0.05);
+      D.ell(cx, -w * 0.19, wallH * 0.44, w * 0.10, wallH * 0.14);
+      cx.fillStyle = '#f2c96b'; D.ell(cx, -w * 0.12, wallH * 0.22, 0.04, 0.04);
+    }, '#4a3843', { lip: 0.5 });
+    // Warm glowing cottage / cafe windows + flower boxes
+    const wins = [
+      [w * 0.10, wallH * 0.27, w * 0.22, wallH * 0.27],
+      [-w * 0.26, wallH * 0.59, w * 0.19, wallH * 0.24],
+      [w * 0.10, wallH * 0.59, w * 0.19, wallH * 0.24],
+    ];
+    for (const [wx, wy, ww, wh] of wins) {
+      P.layer((cx) => { cx.fillStyle = '#2d1f24'; D.rect(cx, wx - 0.06, wy - 0.06, ww + 0.12, wh + 0.12, 0.04); }, '#2d1f24', { lip: 0.5 });
       P.draw(() => {
         gg.fillStyle = C.window; D.rect(gg, wx, wy, ww, wh, 0.03);
-        gg.fillStyle = '#fff5d8'; D.ell(gg, wx + ww * 0.5, wy + wh * 0.32, ww * 0.12, wh * 0.14);
-        gg.fillStyle = '#2d1f22'; gg.fillRect(wx + ww * 0.47, wy, ww * 0.06, wh); gg.fillRect(wx, wy + wh * 0.47, ww, wh * 0.06);
+        gg.fillStyle = '#fff6dc'; D.ell(gg, wx + ww * 0.5, wy + wh * 0.34, ww * 0.16, wh * 0.16);
+        gg.fillStyle = '#2d1f24'; gg.fillRect(wx + ww * 0.47, wy, ww * 0.06, wh); gg.fillRect(wx, wy + wh * 0.47, ww, wh * 0.06);
       });
+      // Window flower box
+      P.layer((cx) => {
+        cx.fillStyle = '#734532'; D.rect(cx, wx - 0.05, wy - 0.15, ww + 0.1, 0.11, 0.03);
+        cx.fillStyle = '#4e734e'; D.ell(cx, wx + ww * 0.5, wy - 0.03, ww * 0.55, 0.09);
+        cx.fillStyle = '#ec9088';
+        D.ell(cx, wx + ww * 0.25, wy - 0.02, 0.06, 0.06);
+        D.ell(cx, wx + ww * 0.55, wy, 0.06, 0.06);
+        D.ell(cx, wx + ww * 0.8, wy - 0.03, 0.05, 0.05);
+      }, '#734532', { lip: 0.4 });
     }
+    // Attic gable round window
+    P.layer((cx) => { cx.fillStyle = '#2d1f24'; D.ell(cx, 0, wallH + roofH * 0.42, 0.28, 0.28); }, '#2d1f24', { lip: 0.5 });
+    P.draw(() => { gg.fillStyle = '#ffdf88'; D.ell(gg, 0, wallH + roofH * 0.42, 0.21, 0.21); });
     if (cafe) {
       P.layer((cx) => {
-        cx.fillStyle = '#8b3e46'; D.rect(cx, -w * 0.4, wallH * 0.46, w * 0.8, wallH * 0.14, 0.04);
-        cx.fillStyle = '#f2e2c8';
-        for (let i = 0; i < 6; i += 2) cx.fillRect(-w * 0.37 + i * w * 0.13, wallH * 0.46, w * 0.065, wallH * 0.14);
-      }, '#8b3e46', { lip: 0.6 });
+        cx.fillStyle = '#8b3a44'; D.rect(cx, -w * 0.42, wallH * 0.46, w * 0.84, wallH * 0.14, 0.04);
+        cx.fillStyle = '#f5e6cc';
+        for (let i = 0; i < 6; i += 2) cx.fillRect(-w * 0.39 + i * w * 0.135, wallH * 0.46, w * 0.068, wallH * 0.14);
+      }, '#8b3a44', { lip: 0.6 });
     }
     P.innerShade('#23161e', { alpha: 0.34, blurPx: 9 });
   };
-  return makeSprite(pts, paint, { pxPerUnit: 38, seed, glow: true });
+  return makeSprite(pts, paint, { pxPerUnit: 40, seed, glow: true });
 }
 
-function artTree(seed = 20, leaf = C.leafA) {
-  const h = 6.2, w = 4.6;
+function artTree(seed = 20, leaf = C.leafA, { fairyLights = true } = {}) {
+  const h = 5.6, w = 4.1;
   const pts = P2.roughen(P2.shape.radial(P2.rng(seed), { cx: 0, cy: h * 0.62, rx: w * 0.5, ry: h * 0.38, lobes: 8, depth: 0.19, stalk: { w: w * 0.18, base: 0 } }), P2.rng(seed + 1)).map(([x, y]) => [x, y < 0.03 ? 0 : y]);
   const r = P2.rng(seed + 2);
   const paint = (P) => {
-    const { box } = P;
+    const { box, g: gg } = P;
     P.gradient(P2.shade(leaf, 0.12), P2.shade(leaf, -0.18), 0.5); P.felt(0.75);
     P.layer((cx) => {
       cx.fillStyle = C.trunk;
@@ -176,44 +195,179 @@ function artTree(seed = 20, leaf = C.leafA) {
       cx.fillStyle = acc;
       for (let i = 0; i < 14; i++) P2.fillLeaf(cx, (r() - 0.5) * box.w * 0.65, box.y0 + box.h * (0.38 + r() * 0.5), box.w * 0.13, r() * 6.28, 0.45);
     }, acc, { lip: 0.6 });
+    if (fairyLights) {
+      P.draw(() => {
+        for (let i = 0; i < 7; i++) {
+          gg.fillStyle = i % 2 === 0 ? '#ffe594' : '#ffcb74';
+          D.ell(gg, (r() - 0.5) * box.w * 0.58, box.y0 + box.h * (0.45 + r() * 0.42), 0.08, 0.08);
+        }
+      });
+    }
     P.innerShade('#1f1a24', { alpha: 0.34, blurPx: 9 });
   };
-  return makeSprite(pts, paint, { pxPerUnit: 36, seed });
+  return makeSprite(pts, paint, { pxPerUnit: 38, seed, glow: fairyLights });
 }
 
-function artBush(seed = 30, col = C.leafB) {
-  const w = 3.8, pts = mound(w, w * 0.44, 6, 0.18);
+function artBush(seed = 30, col = C.leafB, w = 3.2) {
+  const pts = mound(w, w * 0.46, 6, 0.18);
   const inner = P2.mix(col, '#e7c68d', 0.42), r = P2.rng(seed);
   const paint = (P) => {
-    P.gradient(P2.shade(col, 0.12), P2.shade(col, -0.14), 0.5); P.felt(0.72);
+    P.gradient(P2.shade(col, 0.14), P2.shade(col, -0.15), 0.5); P.felt(0.72);
     P.layer((cx) => {
       cx.fillStyle = inner;
-      D.ell(cx, 0, P.box.h * 0.35, P.box.w * 0.36, P.box.h * 0.28);
+      D.ell(cx, 0, P.box.h * 0.36, P.box.w * 0.36, P.box.h * 0.28);
       cx.fillStyle = '#f2b89e';
-      for (let i = 0; i < 5; i++) D.ell(cx, (r() - 0.5) * P.box.w * 0.55, P.box.h * (0.28 + r() * 0.35), P.box.w * 0.05, P.box.w * 0.05);
+      for (let i = 0; i < 6; i++) D.ell(cx, (r() - 0.5) * P.box.w * 0.58, P.box.h * (0.28 + r() * 0.38), P.box.w * 0.055, P.box.w * 0.055);
     }, inner, { lip: 0.5 });
     P.innerShade('#1d1720', { alpha: 0.32, blurPx: 7 });
   };
-  return makeSprite(pts, paint, { pxPerUnit: 36, seed });
+  return makeSprite(pts, paint, { pxPerUnit: 38, seed });
 }
 
-function artLamp(seed = 40) {
+function artLamp(seed = 40, { double = false } = {}) {
   const pts = P2.fromDrawing((cx) => {
-    D.rect(cx, -0.22, 0, 0.44, 0.2, 0.05);
-    D.rect(cx, -0.075, 0.15, 0.15, 2.35);
-    D.rect(cx, -0.26, 2.45, 0.52, 0.60, 0.06);
-    D.poly(cx, [[-0.36, 3.02], [0, 3.38], [0.36, 3.02]]);
-  }, { w: 0.9, h: 3.5, name: 'lamp' });
+    D.rect(cx, -0.24, 0, 0.48, 0.22, 0.05);
+    D.rect(cx, -0.075, 0.16, 0.15, 2.55);
+    if (double) {
+      D.rect(cx, -0.62, 2.52, 1.24, 0.12, 0.04);
+      D.rect(cx, -0.78, 2.55, 0.42, 0.50, 0.05);
+      D.poly(cx, [[-0.86, 3.03], [-0.57, 3.34], [-0.28, 3.03]]);
+      D.rect(cx, 0.36, 2.55, 0.42, 0.50, 0.05);
+      D.poly(cx, [[0.28, 3.03], [0.57, 3.34], [0.86, 3.03]]);
+    } else {
+      D.rect(cx, -0.27, 2.65, 0.54, 0.62, 0.06);
+      D.poly(cx, [[-0.37, 3.24], [0, 3.60], [0.37, 3.24]]);
+    }
+  }, { w: double ? 1.8 : 0.95, h: 3.7, name: 'lamp' });
   const paint = (P) => {
     const { box, g: gg } = P;
     P.gradient('#493b48', C.iron, 0.4); P.felt(0.6);
     P.draw(() => {
-      gg.fillStyle = '#ffe596'; D.rect(gg, box.x0 + box.w * 0.24, box.y0 + box.h * 0.72, box.w * 0.52, box.h * 0.15, 0.03);
-      gg.fillStyle = C.iron; gg.fillRect(box.x0 + box.w * 0.47, box.y0 + box.h * 0.72, box.w * 0.06, box.h * 0.15);
+      if (double) {
+        for (const ox of [-0.57, 0.57]) {
+          gg.fillStyle = '#ffe99e'; D.rect(gg, ox - 0.15, 2.62, 0.30, 0.36, 0.03);
+          gg.fillStyle = C.iron; gg.fillRect(ox - 0.02, 2.62, 0.04, 0.36);
+        }
+      } else {
+        gg.fillStyle = '#ffe99e'; D.rect(gg, box.x0 + box.w * 0.24, 2.72, box.w * 0.52, 0.46, 0.03);
+        gg.fillStyle = C.iron; gg.fillRect(box.x0 + box.w * 0.47, 2.72, box.w * 0.06, 0.46);
+      }
     });
     P.innerShade('#1a121b', { alpha: 0.35, blurPx: 5 });
   };
   return makeSprite(pts, paint, { pxPerUnit: 46, seed, glow: true });
+}
+
+function artBollard(seed = 42) {
+  const pts = P2.fromDrawing((cx) => {
+    D.rect(cx, -0.18, 0, 0.36, 0.14, 0.04);
+    D.rect(cx, -0.10, 0.12, 0.20, 0.78, 0.04);
+    D.rect(cx, -0.15, 0.88, 0.30, 0.24, 0.04);
+    D.poly(cx, [[-0.20, 1.11], [0, 1.32], [0.20, 1.11]]);
+  }, { w: 0.52, h: 1.4, name: 'bollard' });
+  const paint = (P) => {
+    const { g: gg } = P;
+    P.gradient('#4b3d4a', C.iron, 0.45); P.felt(0.6);
+    P.draw(() => {
+      gg.fillStyle = '#ffe694'; D.rect(gg, -0.10, 0.91, 0.20, 0.18, 0.02);
+    });
+    P.innerShade('#1a121b', { alpha: 0.32, blurPx: 4 });
+  };
+  return makeSprite(pts, paint, { pxPerUnit: 52, seed, glow: true });
+}
+
+function artFence(seed = 45) {
+  const pts = P2.fromDrawing((cx) => {
+    for (const x of [-1.25, -0.65, 0, 0.65, 1.25]) D.rect(cx, x - 0.11, 0, 0.22, 0.96, 0.04);
+    D.rect(cx, -1.35, 0.26, 2.70, 0.16, 0.03);
+    D.rect(cx, -1.35, 0.64, 2.70, 0.16, 0.03);
+  }, { w: 2.8, h: 1.05, name: 'fence' });
+  const paint = (P) => {
+    P.gradient('#e6d5bd', '#c7b299', 0.5); P.felt(0.7);
+    P.layer((cx) => {
+      cx.fillStyle = '#4e6f52';
+      D.ell(cx, -0.5, 0.55, 0.28, 0.14);
+      D.ell(cx, 0.45, 0.45, 0.32, 0.16);
+    }, '#4e6f52', { lip: 0.4 });
+    P.innerShade('#2a1d19', { alpha: 0.3, blurPx: 5 });
+  };
+  return makeSprite(pts, paint, { pxPerUnit: 42, seed });
+}
+
+function artBistro(seed = 47) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    // Charming evening Parisian cafe table with terracotta cloth + two wrought-iron bistro chairs + warm candle lantern
+    cx.fillStyle = ink('#3a2a36');
+    // Left & right bistro chair frames
+    D.rect(cx, -1.18, 0, 0.11, 0.96, 0.03);
+    D.rect(cx, -0.74, 0, 0.11, 0.48, 0.03);
+    D.rect(cx, -1.18, 0.44, 0.50, 0.11, 0.04);
+    D.rect(cx, -1.16, 0.84, 0.40, 0.12, 0.04);
+    D.rect(cx, 1.07, 0, 0.11, 0.96, 0.03);
+    D.rect(cx, 0.63, 0, 0.11, 0.48, 0.03);
+    D.rect(cx, 0.68, 0.44, 0.50, 0.11, 0.04);
+    D.rect(cx, 0.76, 0.84, 0.40, 0.12, 0.04);
+    // Pedestal base & center table stem
+    D.rect(cx, -0.34, 0, 0.68, 0.13, 0.04);
+    D.rect(cx, -0.07, 0.11, 0.14, 0.92, 0.03);
+    // Draped wine-terracotta cloth & crisp cream tabletop
+    cx.fillStyle = ink('#a6424d');
+    D.poly(cx, [[-0.72, 1.06], [0.72, 1.06], [0.64, 0.68], [0.30, 0.78], [0, 0.64], [-0.30, 0.78], [-0.64, 0.68]]);
+    cx.fillStyle = ink('#f6e7ce');
+    D.rect(cx, -0.76, 0.98, 1.52, 0.15, 0.06);
+    // Warm candle lantern + teapot + two mugs
+    cx.fillStyle = ink('#3b2c32'); D.rect(cx, -0.13, 1.12, 0.26, 0.34, 0.04);
+    cx.fillStyle = ink('#ffea9e', 'print'); D.rect(cx, -0.08, 1.17, 0.16, 0.22, 0.02);
+    cx.fillStyle = ink('#688d9c', 'print'); D.rect(cx, -0.48, 1.12, 0.20, 0.19, 0.05);
+    cx.fillStyle = ink('#d8656b', 'print'); D.rect(cx, 0.28, 1.12, 0.18, 0.16, 0.04);
+  }, { w: 2.5, h: 1.58, name: 'bistro' });
+  return makeSprite(pts, paint, { pxPerUnit: 50, seed, glow: true });
+}
+
+function artRoseArch(seed = 49) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    const rw = 3.15, colH = 3.6;
+    cx.fillStyle = ink('#4c343f');
+    D.rect(cx, -rw, 0, 0.26, colH + 0.2, 0.06);
+    D.rect(cx, rw - 0.26, 0, 0.26, colH + 0.2, 0.06);
+    D.poly(cx, [
+      [-rw, colH], [-2.7, 5.1], [-1.5, 6.0], [0, 6.28], [1.5, 6.0], [2.7, 5.1], [rw, colH],
+      [rw - 0.30, colH], [2.38, 4.9], [1.32, 5.66], [0, 5.90], [-1.32, 5.66], [-2.38, 4.9], [-rw + 0.30, colH],
+    ]);
+    // Lush ivy + roses + fairy lights lining the tall wide arch
+    cx.fillStyle = ink('#4e6e52', 'print');
+    for (let i = 0; i <= 14; i++) {
+      const a = Math.PI * (i / 14);
+      D.ell(cx, -Math.cos(a) * 2.95, colH + Math.sin(a) * 2.42, 0.34, 0.26);
+    }
+    cx.fillStyle = ink('#e46b75', 'print');
+    for (let i = 1; i < 14; i += 2) {
+      const a = Math.PI * (i / 14);
+      D.ell(cx, -Math.cos(a) * 2.95, colH + Math.sin(a) * 2.42, 0.17, 0.17);
+    }
+    cx.fillStyle = ink('#ffe58c', 'print');
+    for (let i = 0; i <= 10; i++) {
+      const a = Math.PI * (i / 10);
+      D.ell(cx, -Math.cos(a) * 2.75, colH + Math.sin(a) * 2.22, 0.10, 0.10);
+    }
+  }, { w: 6.6, h: 6.6, name: 'arch' });
+  return makeSprite(pts, paint, { pxPerUnit: 40, seed, glow: true });
+}
+
+function artFlowerBed(seed = 53) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#517053');
+    D.ell(cx, -0.45, 0.24, 0.42, 0.24);
+    D.ell(cx, 0.45, 0.24, 0.42, 0.24);
+    D.ell(cx, 0, 0.36, 0.48, 0.30);
+    cx.fillStyle = ink('#a65c44'); D.rect(cx, -0.78, 0, 1.56, 0.24, 0.06);
+    const cols = ['#eb7e82', '#f4c56e', '#d689b4', '#f4b096'];
+    for (let i = 0; i < 7; i++) {
+      cx.fillStyle = ink(cols[i % cols.length], 'print');
+      D.ell(cx, -0.60 + i * 0.20, 0.34 + (i % 3) * 0.11, 0.10, 0.10);
+    }
+  }, { w: 1.7, h: 0.72, name: 'flowers' });
+  return makeSprite(pts, paint, { pxPerUnit: 50, seed });
 }
 
 function artBench(seed = 50) {
@@ -233,17 +387,14 @@ function artBench(seed = 50) {
 }
 
 function artMilasha(seed = 60) {
-  const fawn = '#dfd0b8', fawnShade = '#cbba9f', mask = '#3e3336', earPink = '#e2a39e', collar = '#b64446';
+  const fawn = '#e2d2ba', fawnShade = '#ccb99e', mask = '#3e3336', earPink = '#e2a39e', collar = '#b64446';
   const [pts, paint] = P2.drawnPiece((cx, ink) => {
-    // Compact pied French bulldog with large upright bat ears
-    cx.fillStyle = ink(fawnShade); D.rect(cx, -0.36, 0.06, 0.72, 0.56, 0.22); // compact body
-    cx.fillStyle = ink(fawn); D.rect(cx, -0.26, 0, 0.18, 0.34, 0.06); D.rect(cx, 0.08, 0, 0.18, 0.34, 0.06); // short legs
+    cx.fillStyle = ink(fawnShade); D.rect(cx, -0.36, 0.06, 0.72, 0.56, 0.22);
+    cx.fillStyle = ink(fawn); D.rect(cx, -0.26, 0, 0.18, 0.34, 0.06); D.rect(cx, 0.08, 0, 0.18, 0.34, 0.06);
     cx.fillStyle = ink(collar, 'print'); D.rect(cx, -0.24, 0.52, 0.48, 0.1, 0.04);
-    cx.fillStyle = ink('#e8c45e', 'print'); D.ell(cx, 0, 0.47, 0.05, 0.05);
-    // Big upright bat ears
+    cx.fillStyle = ink('#e8c45e', 'print'); D.ell(cx, 0, 0.47, 0.055, 0.055);
     cx.fillStyle = ink(mask); D.ell(cx, -0.22, 1.08, 0.11, 0.22, 0.16); D.ell(cx, 0.22, 1.08, 0.11, 0.22, -0.16);
     cx.fillStyle = ink(earPink, 'print'); D.ell(cx, -0.22, 1.06, 0.06, 0.14, 0.16); D.ell(cx, 0.22, 1.06, 0.06, 0.14, -0.16);
-    // Round flat-faced head + patches + dark nose
     cx.fillStyle = ink(fawn); D.ell(cx, 0, 0.80, 0.31, 0.28);
     cx.fillStyle = ink(mask, 'print'); D.ell(cx, -0.13, 0.85, 0.09, 0.085); D.ell(cx, 0.13, 0.85, 0.09, 0.085);
     cx.fillStyle = ink('#1e1518', 'print'); D.ell(cx, -0.13, 0.85, 0.04, 0.042); D.ell(cx, 0.13, 0.85, 0.04, 0.042);
@@ -251,41 +402,113 @@ function artMilasha(seed = 60) {
     cx.fillStyle = ink('#261b1e', 'print'); D.ell(cx, 0, 0.74, 0.07, 0.048);
     cx.fillStyle = ink('#e68f8b', 'print'); D.ell(cx, 0, 0.64, 0.045, 0.032);
   }, { w: 1.05, h: 1.4, name: 'milasha' });
-  return makeSprite(pts, paint, { pxPerUnit: 56, seed });
+  return makeSprite(pts, paint, { pxPerUnit: 58, seed });
 }
 
-function artPerson({ coat, scarf, trousers, hair, hat = null, seed = 70, scale = 1 } = {}) {
-  const skin = '#f2d9bc';
+// Builds both male characters (structured coat + trousers) and female characters (dress: true -> long cascading hair + flared A-line dress + waist sash + delicate boots)
+function artPerson({ coat, scarf, trousers, hair, hat = null, dress = false, trimCol = '#f3dfbe', seed = 70, scale = 1 } = {}) {
+  const skin = '#f3dac0';
   const [pts, paint] = P2.drawnPiece((cx, ink) => {
-    cx.fillStyle = ink(trousers); D.rect(cx, -0.22 * scale, 0, 0.18 * scale, 0.78 * scale, 0.05 * scale); D.rect(cx, 0.04 * scale, 0, 0.18 * scale, 0.78 * scale, 0.05 * scale);
-    cx.fillStyle = ink('#3a251d'); D.rect(cx, -0.24 * scale, 0, 0.22 * scale, 0.18 * scale, 0.05 * scale); D.rect(cx, 0.02 * scale, 0, 0.22 * scale, 0.18 * scale, 0.05 * scale);
-    cx.fillStyle = ink(coat); D.rect(cx, -0.38 * scale, 0.68 * scale, 0.76 * scale, 1.24 * scale, 0.2 * scale);
-    cx.fillStyle = ink(coat); D.rect(cx, -0.52 * scale, 1.08 * scale, 0.18 * scale, 0.62 * scale, 0.08 * scale); D.rect(cx, 0.34 * scale, 1.08 * scale, 0.18 * scale, 0.62 * scale, 0.08 * scale);
-    cx.fillStyle = ink(skin); D.ell(cx, -0.43 * scale, 1.04 * scale, 0.08 * scale, 0.08 * scale); D.ell(cx, 0.43 * scale, 1.04 * scale, 0.08 * scale, 0.08 * scale);
-    cx.fillStyle = ink(scarf); D.poly(cx, [[-0.26 * scale, 1.92 * scale], [0.26 * scale, 1.92 * scale], [0.18 * scale, 1.66 * scale], [-0.18 * scale, 1.66 * scale]]);
-    cx.fillStyle = ink(P2.shade(scarf, -0.14), 'print'); D.rect(cx, -0.05 * scale, 1.38 * scale, 0.13 * scale, 0.34 * scale, 0.04 * scale);
-    cx.fillStyle = ink(skin); D.ell(cx, 0, 2.24 * scale, 0.34 * scale, 0.35 * scale);
-    cx.fillStyle = ink(hair, 'print'); D.rect(cx, -0.28 * scale, 2.36 * scale, 0.56 * scale, 0.14 * scale, 0.06 * scale);
-    cx.fillStyle = ink('#261510', 'print'); D.ell(cx, -0.11 * scale, 2.22 * scale, 0.038 * scale, 0.046 * scale); D.ell(cx, 0.11 * scale, 2.22 * scale, 0.038 * scale, 0.046 * scale);
-    cx.fillStyle = ink('#d89378', 'print'); D.ell(cx, -0.17 * scale, 2.13 * scale, 0.05 * scale, 0.03 * scale); D.ell(cx, 0.17 * scale, 2.13 * scale, 0.05 * scale, 0.03 * scale);
-    cx.fillStyle = ink('#8d4133', 'print'); D.rect(cx, -0.06 * scale, 2.05 * scale, 0.12 * scale, 0.028 * scale, 0.014 * scale);
-    if (hat) {
-      cx.fillStyle = ink(hat); D.ell(cx, 0, 2.58 * scale, 0.38 * scale, 0.17 * scale);
-      cx.fillStyle = ink(P2.shade(hat, -0.2)); D.rect(cx, -0.34 * scale, 2.42 * scale, 0.68 * scale, 0.1 * scale, 0.04 * scale);
-      cx.fillStyle = ink(hat); D.ell(cx, 0, 2.75 * scale, 0.06 * scale, 0.05 * scale);
+    if (dress) {
+      // Back wavy hair framing shoulders & upper dress
+      cx.fillStyle = ink(P2.shade(hair, -0.08));
+      D.ell(cx, -0.26 * scale, 1.98 * scale, 0.20 * scale, 0.42 * scale, -0.15);
+      D.ell(cx, 0.26 * scale, 1.98 * scale, 0.20 * scale, 0.42 * scale, 0.15);
+      D.ell(cx, 0, 2.02 * scale, 0.40 * scale, 0.38 * scale);
+
+      // Slender legs + graceful ankle boots peeking beneath dress hem
+      cx.fillStyle = ink(skin);
+      D.rect(cx, -0.17 * scale, 0.18 * scale, 0.11 * scale, 0.56 * scale, 0.04 * scale);
+      D.rect(cx, 0.06 * scale, 0.18 * scale, 0.11 * scale, 0.56 * scale, 0.04 * scale);
+      cx.fillStyle = ink('#4c2630');
+      D.rect(cx, -0.20 * scale, 0, 0.16 * scale, 0.22 * scale, 0.05 * scale);
+      D.rect(cx, 0.04 * scale, 0, 0.16 * scale, 0.22 * scale, 0.05 * scale);
+
+      // Wide flared A-line bell dress skirt + delicate cream petticoat scallop trim + soft pleat shadows
+      cx.fillStyle = ink(trimCol);
+      D.poly(cx, [[-0.58 * scale, 0.54 * scale], [-0.46 * scale, 0.46 * scale], [-0.30 * scale, 0.54 * scale], [-0.14 * scale, 0.46 * scale], [0, 0.54 * scale], [0.14 * scale, 0.46 * scale], [0.30 * scale, 0.54 * scale], [0.46 * scale, 0.46 * scale], [0.58 * scale, 0.54 * scale], [0.48 * scale, 0.72 * scale], [-0.48 * scale, 0.72 * scale]]);
+      cx.fillStyle = ink(coat);
+      D.poly(cx, [
+        [-0.22 * scale, 1.46 * scale],
+        [0.22 * scale, 1.46 * scale],
+        [0.64 * scale, 0.55 * scale],
+        [0.42 * scale, 0.50 * scale],
+        [0, 0.52 * scale],
+        [-0.42 * scale, 0.50 * scale],
+        [-0.64 * scale, 0.55 * scale],
+      ]);
+      // Soft vertical dress folds
+      cx.fillStyle = ink(P2.shade(coat, -0.18), 'print');
+      D.poly(cx, [[-0.10 * scale, 1.42 * scale], [-0.04 * scale, 1.42 * scale], [-0.26 * scale, 0.53 * scale], [-0.34 * scale, 0.53 * scale]]);
+      D.poly(cx, [[0.04 * scale, 1.42 * scale], [0.10 * scale, 1.42 * scale], [0.34 * scale, 0.53 * scale], [0.26 * scale, 0.53 * scale]]);
+
+      // Fitted bodice + sleeves + cream lace collar + cinched waist belt with bow
+      cx.fillStyle = ink(coat);
+      D.poly(cx, [[-0.27 * scale, 1.92 * scale], [0.27 * scale, 1.92 * scale], [0.22 * scale, 1.42 * scale], [-0.22 * scale, 1.42 * scale]]);
+      D.rect(cx, -0.42 * scale, 1.24 * scale, 0.16 * scale, 0.64 * scale, 0.08 * scale);
+      D.rect(cx, 0.26 * scale, 1.24 * scale, 0.16 * scale, 0.64 * scale, 0.08 * scale);
+      cx.fillStyle = ink(skin);
+      D.ell(cx, -0.35 * scale, 1.21 * scale, 0.075 * scale, 0.075 * scale);
+      D.ell(cx, 0.35 * scale, 1.21 * scale, 0.075 * scale, 0.075 * scale);
+      // Warm cinched gold/cream ribbon belt + bow
+      cx.fillStyle = ink(scarf, 'print');
+      D.rect(cx, -0.23 * scale, 1.40 * scale, 0.46 * scale, 0.11 * scale, 0.04 * scale);
+      D.ell(cx, -0.06 * scale, 1.44 * scale, 0.07 * scale, 0.05 * scale);
+      D.ell(cx, 0.06 * scale, 1.44 * scale, 0.07 * scale, 0.05 * scale);
+      // Cream scalloped dress neckline collar
+      cx.fillStyle = ink(trimCol, 'print');
+      D.ell(cx, -0.11 * scale, 1.88 * scale, 0.13 * scale, 0.08 * scale);
+      D.ell(cx, 0.11 * scale, 1.88 * scale, 0.13 * scale, 0.08 * scale);
+
+      // Head & feminine face + framing bangs + side waves
+      cx.fillStyle = ink(skin); D.ell(cx, 0, 2.24 * scale, 0.31 * scale, 0.33 * scale);
+      cx.fillStyle = ink(hair, 'print');
+      D.ell(cx, -0.25 * scale, 2.15 * scale, 0.10 * scale, 0.28 * scale, 0.12);
+      D.ell(cx, 0.25 * scale, 2.15 * scale, 0.10 * scale, 0.28 * scale, -0.12);
+      D.ell(cx, -0.12 * scale, 2.46 * scale, 0.20 * scale, 0.12 * scale, -0.22);
+      D.ell(cx, 0.12 * scale, 2.46 * scale, 0.20 * scale, 0.12 * scale, 0.22);
+      // Expressive eyes, warm blush, berry lips
+      cx.fillStyle = ink('#261510', 'print'); D.ell(cx, -0.10 * scale, 2.22 * scale, 0.036 * scale, 0.044 * scale); D.ell(cx, 0.10 * scale, 2.22 * scale, 0.036 * scale, 0.044 * scale);
+      cx.fillStyle = ink('#e59488', 'print'); D.ell(cx, -0.17 * scale, 2.13 * scale, 0.052 * scale, 0.032 * scale); D.ell(cx, 0.17 * scale, 2.13 * scale, 0.052 * scale, 0.032 * scale);
+      cx.fillStyle = ink('#b84457', 'print'); D.ell(cx, 0, 2.05 * scale, 0.068 * scale, 0.028 * scale);
+      if (hat) {
+        cx.fillStyle = ink(hat); D.ell(cx, 0.06 * scale, 2.57 * scale, 0.36 * scale, 0.15 * scale, 0.12);
+        cx.fillStyle = ink(P2.shade(hat, -0.18)); D.rect(cx, -0.26 * scale, 2.43 * scale, 0.62 * scale, 0.09 * scale, 0.04 * scale);
+        cx.fillStyle = ink('#d85d6b', 'print'); D.ell(cx, -0.22 * scale, 2.54 * scale, 0.065 * scale, 0.065 * scale);
+      }
+    } else {
+      cx.fillStyle = ink(trousers); D.rect(cx, -0.22 * scale, 0, 0.18 * scale, 0.78 * scale, 0.05 * scale); D.rect(cx, 0.04 * scale, 0, 0.18 * scale, 0.78 * scale, 0.05 * scale);
+      cx.fillStyle = ink('#3a251d'); D.rect(cx, -0.24 * scale, 0, 0.22 * scale, 0.18 * scale, 0.05 * scale); D.rect(cx, 0.02 * scale, 0, 0.22 * scale, 0.18 * scale, 0.05 * scale);
+      cx.fillStyle = ink(coat); D.rect(cx, -0.38 * scale, 0.68 * scale, 0.76 * scale, 1.24 * scale, 0.2 * scale);
+      cx.fillStyle = ink(coat); D.rect(cx, -0.52 * scale, 1.08 * scale, 0.18 * scale, 0.62 * scale, 0.08 * scale); D.rect(cx, 0.34 * scale, 1.08 * scale, 0.18 * scale, 0.62 * scale, 0.08 * scale);
+      cx.fillStyle = ink(skin); D.ell(cx, -0.43 * scale, 1.04 * scale, 0.08 * scale, 0.08 * scale); D.ell(cx, 0.43 * scale, 1.04 * scale, 0.08 * scale, 0.08 * scale);
+      cx.fillStyle = ink(scarf); D.poly(cx, [[-0.26 * scale, 1.92 * scale], [0.26 * scale, 1.92 * scale], [0.18 * scale, 1.66 * scale], [-0.18 * scale, 1.66 * scale]]);
+      cx.fillStyle = ink(P2.shade(scarf, -0.14), 'print'); D.rect(cx, -0.05 * scale, 1.38 * scale, 0.13 * scale, 0.34 * scale, 0.04 * scale);
+      cx.fillStyle = ink(skin); D.ell(cx, 0, 2.24 * scale, 0.34 * scale, 0.35 * scale);
+      cx.fillStyle = ink(hair, 'print'); D.rect(cx, -0.28 * scale, 2.36 * scale, 0.56 * scale, 0.14 * scale, 0.06 * scale);
+      cx.fillStyle = ink('#261510', 'print'); D.ell(cx, -0.11 * scale, 2.22 * scale, 0.038 * scale, 0.046 * scale); D.ell(cx, 0.11 * scale, 2.22 * scale, 0.038 * scale, 0.046 * scale);
+      cx.fillStyle = ink('#d89378', 'print'); D.ell(cx, -0.17 * scale, 2.13 * scale, 0.05 * scale, 0.03 * scale); D.ell(cx, 0.17 * scale, 2.13 * scale, 0.05 * scale, 0.03 * scale);
+      cx.fillStyle = ink('#8d4133', 'print'); D.rect(cx, -0.06 * scale, 2.05 * scale, 0.12 * scale, 0.028 * scale, 0.014 * scale);
+      if (hat) {
+        cx.fillStyle = ink(hat); D.ell(cx, 0, 2.58 * scale, 0.38 * scale, 0.17 * scale);
+        cx.fillStyle = ink(P2.shade(hat, -0.2)); D.rect(cx, -0.34 * scale, 2.42 * scale, 0.68 * scale, 0.1 * scale, 0.04 * scale);
+        cx.fillStyle = ink(hat); D.ell(cx, 0, 2.75 * scale, 0.06 * scale, 0.05 * scale);
+      }
     }
-  }, { w: 1.4 * scale, h: 3.1 * scale, name: 'person' });
-  return makeSprite(pts, paint, { pxPerUnit: 52, seed });
+  }, { w: 1.5 * scale, h: 3.1 * scale, name: dress ? 'lesya' : 'person' });
+  return makeSprite(pts, paint, { pxPerUnit: 54, seed });
 }
 
 function artHeartLayer(w, h, baseH, col, accent, glowCenter, seed) {
-  const pts = [[-w * 0.12, 0], [w * 0.12, 0]];
-  for (let i = 1; i < 40; i++) {
-    const t = -Math.PI + (2 * Math.PI * i) / 40;
+  // Sweep smoothly from bottom-left flank (-0.84*PI) up left lobe, over top cleft, down right lobe to bottom-right flank (+0.84*PI), anchored flat to y=0
+  const pts = [[-w * 0.08, 0]];
+  for (let i = 0; i <= 40; i++) {
+    const t = -0.84 * Math.PI + (1.68 * Math.PI * i) / 40;
     const x = 16 * Math.pow(Math.sin(t), 3);
     const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
     pts.push([(x / 16) * (w / 2), baseH + ((y + 17) / 30) * (h - baseH)]);
   }
+  pts.push([w * 0.08, 0]);
   const r = P2.rng(seed);
   const paint = (P) => {
     const { box, g: gg } = P;
@@ -299,8 +522,8 @@ function artHeartLayer(w, h, baseH, col, accent, glowCenter, seed) {
       if (glowCenter) D.ell(cx, 0, box.y0 + box.h * 0.54, box.w * 0.26, box.h * 0.22);
     }, accent, { lip: 0.7 });
     P.draw(() => {
-      gg.fillStyle = P2.rgba('#fff3d6', 0.6);
-      for (let i = 0; i < 10; i++) D.ell(gg, (r() - 0.5) * box.w * 0.62, box.y0 + box.h * (0.3 + r() * 0.52), box.w * 0.02, box.w * 0.02);
+      gg.fillStyle = P2.rgba('#fff3d6', 0.65);
+      for (let i = 0; i < 12; i++) D.ell(gg, (r() - 0.5) * box.w * 0.62, box.y0 + box.h * (0.3 + r() * 0.52), box.w * 0.022, box.w * 0.022);
     });
     P.innerShade('#2a0d16', { alpha: 0.34, blurPx: 9 });
   };
@@ -309,135 +532,286 @@ function artHeartLayer(w, h, baseH, col, accent, glowCenter, seed) {
 
 // Pre-bake shared sprites once at boot
 const SPR = {
-  houseA: artHouse({ wall: C.wallCream, roof: C.roofPlum, seed: 11 }),
-  houseCafe: artHouse({ w: 5.8, wallH: 3.4, roofH: 2.3, wall: C.wallRose, roof: C.roofWine, cafe: true, seed: 12 }),
-  houseSlate: artHouse({ w: 5.2, wallH: 3.3, roofH: 2.2, wall: C.wallSlate, roof: '#425363', seed: 13 }),
-  treeA: artTree(21, C.leafA),
-  treeB: artTree(22, C.leafC),
-  bushA: artBush(31, C.leafA),
-  bushB: artBush(32, C.leafB),
-  lamp: artLamp(41),
+  houseA: artHouse({ w: 4.6, wallH: 2.9, roofH: 1.9, wall: C.wallCream, roof: C.roofPlum, seed: 11 }),
+  houseCafe: artHouse({ w: 4.9, wallH: 3.1, roofH: 2.0, wall: C.wallRose, roof: C.roofWine, cafe: true, seed: 12 }),
+  houseSlate: artHouse({ w: 4.4, wallH: 3.0, roofH: 2.0, wall: C.wallSlate, roof: '#425363', seed: 13 }),
+  treeA: artTree(21, C.leafA, { fairyLights: true }),
+  treeB: artTree(22, C.leafC, { fairyLights: true }),
+  bushA: artBush(31, C.leafA, 3.0),
+  bushB: artBush(32, C.leafB, 2.8),
+  lamp: artLamp(41, { double: false }),
+  lampDouble: artLamp(42, { double: true }),
+  bollard: artBollard(43),
+  fence: artFence(45),
+  bistro: artBistro(47),
+  arch: artRoseArch(49),
+  flowersA: artFlowerBed(53),
+  flowersB: artFlowerBed(54),
   bench: artBench(51),
   milasha: artMilasha(61),
-  sasha: artPerson({ coat: '#a66246', scarf: '#ecd8b6', trousers: '#363342', hair: '#3b2421', seed: 71, scale: 1.0 }),
-  lesya: artPerson({ coat: '#73445e', scarf: '#dfb05a', trousers: '#2d2838', hair: '#693829', hat: '#e4cfac', seed: 72, scale: 0.96 }),
-  son1: artPerson({ coat: '#4c768d', scarf: '#f0cf7b', trousers: '#2e3445', hair: '#4a2b20', hat: '#d6784f', seed: 73, scale: 0.62 }),
-  son2: artPerson({ coat: '#5e825a', scarf: '#e99d8b', trousers: '#2d333d', hair: '#6b3b27', hat: '#ebd59b', seed: 74, scale: 0.55 }),
+  sasha: artPerson({ coat: '#a66246', scarf: '#ecd8b6', trousers: '#363342', hair: '#3b2421', seed: 71, scale: 1.04 }),
+  lesya: artPerson({ coat: '#a84558', scarf: '#f0ca78', hair: '#693424', hat: '#f0dec0', dress: true, trimCol: '#f6e7cf', seed: 72, scale: 0.98 }),
+  son1: artPerson({ coat: '#4c768d', scarf: '#f0cf7b', trousers: '#2e3445', hair: '#4a2b20', hat: '#d6784f', seed: 73, scale: 0.69 }),
+  son2: artPerson({ coat: '#5e825a', scarf: '#e99d8b', trousers: '#2d333d', hair: '#6b3b27', hat: '#ebd59b', seed: 74, scale: 0.62 }),
   heart: [
-    artHeartLayer(6.8, 6.4, 0.45, C.heartDeep, '#b64a5b', false, 81),
-    artHeartLayer(5.5, 5.2, 0.68, C.heartMid, '#eba1a1', false, 82),
-    artHeartLayer(4.2, 4.0, 0.94, C.heartLight, '#f9e1bc', false, 83),
-    artHeartLayer(2.4, 2.3, 1.40, C.heartGold, '#fff3d6', true, 84),
+    artHeartLayer(5.6, 5.2, 0.35, C.heartDeep, '#b64a5b', false, 81),
+    artHeartLayer(4.6, 4.3, 0.52, C.heartMid, '#eba1a1', false, 82),
+    artHeartLayer(3.5, 3.3, 0.72, C.heartLight, '#f9e1bc', false, 83),
+    artHeartLayer(2.1, 2.0, 1.05, C.heartGold, '#fff3d6', true, 84),
   ],
 };
 
-// ---- Flying Paper Balloons (Procedural Paper Cut-Outs Floating Across Every Page) ---------------------------------
+// Baked softly blurred foreground bushes for macro tilt-shift depth along bottom book margin
+function bakeForegroundCluster(seed, col1, col2) {
+  const src = mk(340, 170), cx = src.getContext('2d'), r = P2.rng(seed);
+  cx.fillStyle = P2.shade(col1, -0.18);
+  for (let i = 0; i < 6; i++) {
+    cx.beginPath(); cx.ellipse(45 + i * 50, 130 - (i % 2) * 18, 48, 42, 0, 0, Math.PI * 2); cx.fill();
+  }
+  cx.fillStyle = col2;
+  for (let i = 0; i < 5; i++) {
+    cx.beginPath(); cx.ellipse(60 + i * 54, 145 - (i % 2) * 14, 38, 34, 0, 0, Math.PI * 2); cx.fill();
+  }
+  const flowerCols = ['#f4b59a', '#f7da8a', '#e88a92'];
+  for (let i = 0; i < 12; i++) {
+    cx.fillStyle = flowerCols[i % flowerCols.length];
+    cx.beginPath(); cx.arc(40 + r() * 260, 100 + r() * 55, 6 + r() * 4, 0, Math.PI * 2); cx.fill();
+  }
+  const out = mk(360, 190), ox = out.getContext('2d');
+  ox.filter = 'blur(4.5px)';
+  ox.drawImage(src, 10, 10);
+  return out;
+}
+const FG_LEFT = bakeForegroundCluster(901, C.leafA, '#3d5443');
+const FG_RIGHT = bakeForegroundCluster(902, C.leafB, '#4a5a42');
+
+// ---- Flying Paper Balloons (Procedural Cut-Outs Floating Across Cover & All Pages) --------------------------------
 const BALLOON_COLORS = ['#d8656b', '#e8aa5d', '#6f9ea8', '#b87aa0', '#f0cf82'];
-const balloons = Array.from({ length: 11 }, (_, i) => ({
+const balloons = Array.from({ length: 12 }, (_, i) => ({
   u: (i * 0.13 + 0.08) % 1,
-  v: 0.15 + (i % 5) * 0.15,
-  r: 14 + (i % 4) * 4,
+  r: 13 + (i % 4) * 3.8,
   col: BALLOON_COLORS[i % BALLOON_COLORS.length],
-  speed: 0.018 + (i % 3) * 0.007,
+  speed: 0.019 + (i % 3) * 0.007,
   phase: i * 1.4,
-  swayAmp: 12 + (i % 3) * 5,
+  swayAmp: 10 + (i % 3) * 5,
 }));
 
-function drawBalloons(time, bookBox, count = 8) {
+function drawBalloons(time, bookBox, count = 8, refScale = 1) {
   for (let i = 0; i < count; i++) {
     const b = balloons[i];
     const progress = (b.u + time * b.speed) % 1.15 - 0.08;
     const x = bookBox.x + bookBox.w * (0.08 + ((i * 0.17 + 0.07) % 0.84)) + Math.sin(time * 1.1 + b.phase) * b.swayAmp;
-    const y = bookBox.y + bookBox.h * (0.92 - progress * 0.85);
+    const y = bookBox.y + bookBox.h * (0.90 - progress * 0.84);
     const tilt = Math.sin(time * 1.6 + b.phase) * 0.14;
-    const sc = (cv.width / 1600) * (b.r / 16);
+    const sc = refScale * (b.r / 15);
 
     g.save();
     g.translate(x, y);
     g.rotate(tilt);
     g.scale(sc, sc);
 
-    // Paper string
-    g.strokeStyle = 'rgba(245, 232, 208, 0.65)';
+    g.strokeStyle = 'rgba(246, 232, 206, 0.7)';
     g.lineWidth = 1.6;
     g.beginPath();
     g.moveTo(0, 18);
     g.quadraticCurveTo(Math.sin(time * 2 + b.phase) * 5, 34, -2, 52);
     g.stroke();
 
-    // Soft shadow behind paper balloon
-    g.fillStyle = 'rgba(26, 14, 34, 0.25)';
-    g.beginPath();
-    g.ellipse(3, 4, 14, 17, 0, 0, Math.PI * 2);
-    g.fill();
+    g.fillStyle = 'rgba(24, 12, 32, 0.25)';
+    g.beginPath(); g.ellipse(3, 4, 14, 17, 0, 0, Math.PI * 2); g.fill();
 
-    // Cut paper balloon body + lit rim + tie knot
     g.fillStyle = b.col;
-    g.beginPath();
-    g.ellipse(0, 0, 14, 17, 0, 0, Math.PI * 2);
-    g.fill();
-    g.beginPath();
-    g.moveTo(-3, 16); g.lineTo(3, 16); g.lineTo(0, 20); g.closePath();
-    g.fill();
+    g.beginPath(); g.ellipse(0, 0, 14, 17, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(-3, 16); g.lineTo(3, 16); g.lineTo(0, 20); g.closePath(); g.fill();
 
-    // Lit paper highlight crescent on top-left
-    g.fillStyle = 'rgba(255, 244, 224, 0.35)';
-    g.beginPath();
-    g.ellipse(-4.5, -5, 4, 6.5, -0.3, 0, Math.PI * 2);
-    g.fill();
+    g.fillStyle = 'rgba(255, 245, 226, 0.42)';
+    g.beginPath(); g.ellipse(-4.5, -5, 4, 6.5, -0.3, 0, Math.PI * 2); g.fill();
 
-    // Cut outline
-    g.strokeStyle = '#2d1a22';
+    g.strokeStyle = '#2b1922';
     g.lineWidth = 1.5;
-    g.beginPath();
-    g.ellipse(0, 0, 14, 17, 0, 0, Math.PI * 2);
-    g.stroke();
+    g.beginPath(); g.ellipse(0, 0, 14, 17, 0, 0, Math.PI * 2); g.stroke();
     g.restore();
   }
 }
 
-// ---- Printed Ground Texture Per Spread ---------------------------------------------------------------------------
-function makePageGround(mode, seed) {
-  const W = 1200, H = 680;
-  const c = mk(W, H), x = c.getContext('2d'), r = P2.rng(seed);
-  x.fillStyle = C.pageEvening; x.fillRect(0, 0, W, H);
+// Helper: draw clean cut-paper crescent moon without any dark occluding circle
+function drawCrescentMoon(ctx, mx, my, r) {
+  const m = mk(r * 3, r * 3), mc = m.getContext('2d'), o = r * 1.5;
+  mc.fillStyle = '#fae4ab';
+  mc.beginPath(); mc.arc(o, o, r, 0, Math.PI * 2); mc.fill();
+  mc.globalCompositeOperation = 'destination-out';
+  mc.beginPath(); mc.arc(o + r * 0.42, o - r * 0.22, r * 0.85, 0, Math.PI * 2); mc.fill();
+  ctx.save();
+  ctx.fillStyle = 'rgba(18, 10, 28, 0.32)';
+  ctx.drawImage(m, mx - o + 4, my - o + 4);
+  ctx.drawImage(m, mx - o, my - o);
+  ctx.restore();
+}
 
-  // Twilight watercolour washes
-  for (const [n, r0, r1, a, col] of [[30, 80, 200, 0.32, '#695d74'], [50, 35, 95, 0.22, '#918394'], [120, 10, 35, 0.14, '#5a4e64']]) {
+// Helper: draw crisp smooth Bezier paper heart
+function fillSmoothHeart(ctx, cx, cy, s) {
+  ctx.beginPath();
+  ctx.moveTo(cx, cy + s * 0.72);
+  ctx.bezierCurveTo(cx - s * 1.35, cy - s * 0.1, cx - s * 0.72, cy - s * 1.15, cx, cy - s * 0.42);
+  ctx.bezierCurveTo(cx + s * 0.72, cy - s * 1.15, cx + s * 1.35, cy - s * 0.1, cx, cy + s * 0.72);
+  ctx.closePath();
+  ctx.fill();
+}
+
+// ---- Portrait Page Backdrop + Cobblestone Ground + Evening Moon & Silhouette Skyline ------------------------------
+function makePortraitSpread(mode, seed) {
+  const W = 880, H = 1200;
+  const c = mk(W, H), x = c.getContext('2d'), r = P2.rng(seed);
+  const creaseY = H * 0.46;
+
+  // 1. Upper Portrait Page Half: Velvety Twilight Dusk Sky + Stars + Crescent Moon + Cut-Paper Hills & Rooftops
+  const sky = x.createLinearGradient(0, 0, 0, creaseY + 20);
+  sky.addColorStop(0, '#1e1a36');
+  sky.addColorStop(0.52, '#3a2d54');
+  sky.addColorStop(0.84, '#6a4864');
+  sky.addColorStop(1, '#a96e6b');
+  x.fillStyle = sky; x.fillRect(0, 0, W, creaseY + 12);
+
+  // Soft golden moon aura
+  const moonX = mode === 2 ? W * 0.78 : mode === 3 ? W * 0.50 : W * 0.22;
+  const moonY = H * 0.11;
+  const ma = x.createRadialGradient(moonX, moonY, 8, moonX, moonY, 155);
+  ma.addColorStop(0, 'rgba(255, 238, 178, 0.45)');
+  ma.addColorStop(0.5, 'rgba(255, 214, 142, 0.15)');
+  ma.addColorStop(1, 'rgba(255, 214, 142, 0)');
+  x.fillStyle = ma; x.fillRect(moonX - 160, moonY - 160, 320, 320);
+
+  // Paper stars & 4-point sparkles
+  for (let i = 0; i < 46; i++) {
+    const sx = r() * W, sy = 24 + r() * (creaseY - 120), sr = 1.2 + r() * 2.4;
+    x.fillStyle = `rgba(255, 240, 200, ${0.42 + r() * 0.55})`;
+    x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill();
+  }
+  for (let i = 0; i < 8; i++) {
+    const sx = 60 + r() * (W - 120), sy = 40 + r() * (creaseY * 0.62), sr = 6 + r() * 5;
+    x.fillStyle = 'rgba(255, 232, 172, 0.88)';
+    x.beginPath();
+    x.moveTo(sx, sy - sr); x.lineTo(sx + sr * 0.25, sy - sr * 0.25);
+    x.lineTo(sx + sr, sy); x.lineTo(sx + sr * 0.25, sy + sr * 0.25);
+    x.lineTo(sx, sy + sr); x.lineTo(sx - sr * 0.25, sy + sr * 0.25);
+    x.lineTo(sx - sr, sy); x.lineTo(sx - sr * 0.25, sy - sr * 0.25);
+    x.closePath(); x.fill();
+  }
+
+  // Clean cut-paper crescent moon (destination-out cutout preserves moon halo glow behind it!)
+  drawCrescentMoon(x, moonX, moonY, 34);
+
+  // Layered silhouette paper hills & distant cozy roofs with pinpoint glowing windows along the horizon crease
+  const drawHill = (pts, col, litRim) => {
+    x.fillStyle = col;
+    x.beginPath(); x.moveTo(0, creaseY + 10);
+    for (const [hx, hy] of pts) x.lineTo(hx, hy);
+    x.lineTo(W, creaseY + 10); x.closePath(); x.fill();
+    x.strokeStyle = litRim; x.lineWidth = 2; x.beginPath();
+    for (let i = 0; i < pts.length; i++) (i ? x.lineTo : x.moveTo).call(x, pts[i][0], pts[i][1]);
+    x.stroke();
+  };
+  drawHill([[0, creaseY - 125], [140, creaseY - 155], [320, creaseY - 115], [510, creaseY - 165], [700, creaseY - 110], [880, creaseY - 140]], '#48385c', 'rgba(232,196,178,0.22)');
+  drawHill([[0, creaseY - 75], [110, creaseY - 96], [260, creaseY - 62], [440, creaseY - 102], [650, creaseY - 68], [880, creaseY - 88]], '#372b47', 'rgba(232,196,178,0.26)');
+
+  const skyBuildings = [
+    [35, 62, 54], [105, 52, 74], [168, 70, 50], [270, 56, 66], [560, 62, 68], [635, 52, 54], [705, 68, 76], [790, 58, 56],
+  ];
+  for (const [bx, bw, bh] of skyBuildings) {
+    x.fillStyle = '#2d223b';
+    x.fillRect(bx, creaseY - bh, bw, bh + 6);
+    x.beginPath(); x.moveTo(bx - 6, creaseY - bh); x.lineTo(bx + bw / 2, creaseY - bh - 26); x.lineTo(bx + bw + 6, creaseY - bh); x.fill();
+    x.fillStyle = '#ffd57b';
+    x.fillRect(bx + bw * 0.25, creaseY - bh * 0.72, 9, 12);
+    x.fillRect(bx + bw * 0.58, creaseY - bh * 0.72, 9, 12);
+    x.fillRect(bx + bw * 0.42, creaseY - bh * 0.40, 9, 12);
+  }
+
+  // 2. Lower Portrait Page Half: Rich Watercolor Cobblestone Plaza + Forefront Stone Walkway + Garden Borders
+  x.save();
+  x.beginPath(); x.rect(0, creaseY, W, H - creaseY); x.clip();
+  const grd = x.createLinearGradient(0, creaseY, 0, H);
+  grd.addColorStop(0, '#6c6074'); grd.addColorStop(1, '#584c60');
+  x.fillStyle = grd; x.fillRect(0, creaseY, W, H - creaseY);
+
+  for (const [n, r0, r1, a, col] of [[28, 70, 170, 0.26, '#5c5064'], [45, 30, 85, 0.18, '#8a7c8f'], [90, 12, 32, 0.14, '#4e4358']]) {
     for (let i = 0; i < n; i++) {
-      const px = r() * W, py = r() * H, rr = r0 + r() * (r1 - r0);
-      const gr = x.createRadialGradient(px, py, 0, px, py, rr);
-      gr.addColorStop(0, P2.rgba(col, a * 0.6)); gr.addColorStop(0.8, P2.rgba(col, a)); gr.addColorStop(1, P2.rgba(col, 0));
-      x.fillStyle = gr; x.fillRect(px - rr, py - rr, rr * 2, rr * 2);
+      const px = r() * W, py = creaseY + r() * (H - creaseY), rr = r0 + r() * (r1 - r0);
+      const gg = x.createRadialGradient(px, py, 0, px, py, rr);
+      gg.addColorStop(0, P2.rgba(col, a * 0.6)); gg.addColorStop(0.8, P2.rgba(col, a)); gg.addColorStop(1, P2.rgba(col, 0));
+      x.fillStyle = gg; x.fillRect(px - rr, py - rr, rr * 2, rr * 2);
     }
   }
 
-  // Garden patches
-  x.fillStyle = P2.rgba(C.garden, 0.65);
-  x.beginPath(); x.roundRect(70, 140, 300, 220, 36); x.fill();
-  x.beginPath(); x.roundRect(820, 160, 300, 230, 36); x.fill();
+  // Sculpted upper gardens + front park lawn edged with cream curbstones
+  x.fillStyle = P2.rgba(C.garden, 0.78);
+  x.beginPath(); x.roundRect(-20, creaseY + 45, 290, 290, 48); x.fill();
+  x.beginPath(); x.roundRect(610, creaseY + 55, 290, 290, 48); x.fill();
+  x.beginPath(); x.roundRect(24, H - 230, 325, 250, 62); x.fill();
+  x.beginPath(); x.roundRect(530, H - 230, 325, 250, 62); x.fill();
 
-  // Curved cobblestone street across the spread
+  // Front garden stone edging & cozy floral clusters in the foreground lawns so bottom third feels rich
+  x.strokeStyle = 'rgba(227, 213, 194, 0.42)'; x.lineWidth = 5;
+  x.beginPath(); x.roundRect(24, H - 230, 325, 250, 62); x.stroke();
+  x.beginPath(); x.roundRect(530, H - 230, 325, 250, 62); x.stroke();
+
+  // Winding main cobblestone plaza + welcoming foreground stone walkway leading down toward viewer
   x.lineCap = 'round'; x.lineJoin = 'round';
-  const drawLane = (w, col) => {
-    x.strokeStyle = col; x.lineWidth = w; x.beginPath();
-    if (mode === 1) { x.moveTo(140, 660); x.bezierCurveTo(360, 480, 740, 420, 1040, 120); }
-    else if (mode === 2) { x.moveTo(40, 480); x.bezierCurveTo(380, 410, 760, 410, 1160, 470); }
-    else { x.moveTo(60, 550); x.bezierCurveTo(360, 430, 820, 430, 1140, 540); }
-    x.stroke();
+  const drawLane = (w, col, foreOnly = false) => {
+    x.strokeStyle = col; x.lineWidth = w;
+    if (!foreOnly) {
+      x.beginPath();
+      if (mode === 1) { x.moveTo(80, H + 40); x.bezierCurveTo(260, creaseY + 340, 560, creaseY + 250, 740, creaseY + 10); }
+      else if (mode === 2) { x.moveTo(-40, creaseY + 330); x.bezierCurveTo(260, creaseY + 250, 620, creaseY + 250, W + 40, creaseY + 320); }
+      else { x.moveTo(-30, creaseY + 380); x.bezierCurveTo(250, creaseY + 240, 630, creaseY + 240, W + 30, creaseY + 380); }
+      x.stroke();
+    } else {
+      x.beginPath();
+      x.moveTo(W * 0.5, creaseY + 255);
+      x.bezierCurveTo(W * 0.45, H - 240, W * 0.55, H - 120, W * 0.48, H + 20);
+      x.stroke();
+    }
   };
-  drawLane(196, C.sidewalk);
-  drawLane(150, C.cobble);
-  drawLane(110, '#dad0c0');
+  drawLane(240, C.sidewalk);
+  drawLane(185, C.cobble);
+  drawLane(136, '#dcd0bf');
+  drawLane(175, C.sidewalk, true);
+  drawLane(132, '#dcd0bf', true);
 
-  // Warm lamp light pools on the cobblestones
-  const pools = mode === 1 ? [[660, 410]] : mode === 2 ? [[360, 410], [840, 410]] : [[600, 370]];
+  // Subtle hand-cut stone cobble ovals across plaza & walkway + fallen golden paper leaves
+  x.fillStyle = 'rgba(130, 114, 102, 0.25)';
+  for (let i = 0; i < 82; i++) {
+    const px = 80 + r() * (W - 160), py = creaseY + 110 + r() * (H - creaseY - 120);
+    x.beginPath(); x.ellipse(px, py, 10 + r() * 12, 4 + r() * 4, 0, 0, Math.PI * 2); x.fill();
+  }
+  for (let i = 0; i < 24; i++) {
+    x.fillStyle = i % 3 === 0 ? '#d88e56' : i % 3 === 1 ? '#e2b86c' : '#c96868';
+    x.beginPath(); x.ellipse(40 + r() * (W - 80), creaseY + 150 + r() * (H - creaseY - 160), 7, 4, r() * Math.PI, 0, Math.PI * 2); x.fill();
+  }
+
+  // Baked warm amber lamp light pools on the street & front walkway
+  const pools = mode === 1 ? [[250, creaseY + 220], [590, creaseY + 210], [440, creaseY + 350], [440, H - 140]]
+    : mode === 2 ? [[200, creaseY + 250], [440, creaseY + 220], [680, creaseY + 250], [440, H - 140]]
+      : [[210, creaseY + 240], [440, creaseY + 210], [670, creaseY + 240], [440, H - 140]];
   for (const [px, py] of pools) {
-    const gr = x.createRadialGradient(px, py, 10, px, py, 190);
-    gr.addColorStop(0, 'rgba(255, 214, 128, 0.35)');
-    gr.addColorStop(1, 'rgba(255, 214, 128, 0)');
+    const gr = x.createRadialGradient(px, py, 12, px, py, 195);
+    gr.addColorStop(0, 'rgba(255, 214, 120, 0.44)');
+    gr.addColorStop(0.55, 'rgba(255, 192, 100, 0.16)');
+    gr.addColorStop(1, 'rgba(255, 192, 100, 0)');
     x.fillStyle = gr; x.fillRect(px - 200, py - 200, 400, 400);
   }
+  x.restore();
+
+  // Horizontal center hinge crease shadow + paper rim highlight
+  const crease = x.createLinearGradient(0, creaseY - 26, 0, creaseY + 26);
+  crease.addColorStop(0, 'rgba(22, 12, 30, 0)');
+  crease.addColorStop(0.5, 'rgba(16, 8, 24, 0.42)');
+  crease.addColorStop(1, 'rgba(22, 12, 30, 0)');
+  x.fillStyle = crease; x.fillRect(0, creaseY - 26, W, 52);
+
+  x.strokeStyle = 'rgba(233, 200, 124, 0.36)';
+  x.lineWidth = 2;
+  x.strokeRect(18, 18, W - 36, H - 36);
 
   x.globalCompositeOperation = 'multiply';
   x.fillStyle = x.createPattern(sheet, 'repeat');
@@ -446,93 +820,143 @@ function makePageGround(mode, seed) {
 }
 
 const SPREAD_GROUNDS = {
-  1: makePageGround(1, 101),
-  2: makePageGround(2, 102),
-  3: makePageGround(3, 103),
-  4: makePageGround(3, 104),
+  1: makePortraitSpread(1, 201),
+  2: makePortraitSpread(2, 202),
+  3: makePortraitSpread(3, 203),
+  4: makePortraitSpread(3, 204),
 };
 
-// ---- Storyboard Pages Definition (Cover + 4 Pop-Up Pages) --------------------------------------------------------
+// ---- Storyboard Pages Definition (Purely Visual Cover + 4 Rich Dense Evening Pop-Up Pages) ----------------------
 const PAGES = [
-  { id: 0, title: 'Обкладинка', caption: 'Саша + Леся · Вечірній сторібук', kind: 'cover', items: [] },
+  { id: 0, kind: 'cover', items: [], garlands: [] },
   {
-    id: 1, title: 'Сторінка 1 / 4', caption: 'Тихий вечір: затишний будиночок і пустотлива Мілаша',
+    id: 1,
+    garlands: [[-4.8, 3.3, 4.9, 3.0]],
     items: [
-      { id: 'tree1', spr: SPR.treeB, x: -9.5, z: -4.2, sway: 0.7, delay: 0.25 },
-      { id: 'tree2', spr: SPR.treeA, x: 9.8, z: -3.8, sway: 0.7, delay: 0.35 },
-      { id: 'house1', spr: SPR.houseA, x: -3.8, z: -2.8, sway: 0.05, delay: 0.45, smoke: [-4.9, 5.2, -2.8] },
-      { id: 'bush1', spr: SPR.bushA, x: -8.0, z: -0.6, sway: 0.5, delay: 0.55 },
-      { id: 'bush2', spr: SPR.bushB, x: 7.4, z: -1.4, sway: 0.5, delay: 0.65 },
-      { id: 'lamp1', spr: SPR.lamp, x: 3.4, z: -1.6, sway: 0.1, delay: 0.75 },
-      { id: 'milasha1', spr: SPR.milasha, x: 0.6, z: 1.5, sway: 0.15, delay: 1.05, role: 'milasha_hop' },
+      { id: 'tree1a', spr: SPR.treeB, x: -5.4, z: -4.2, sway: 0.7, delay: 0.18 },
+      { id: 'tree1b', spr: SPR.treeA, x: 5.5, z: -4.0, sway: 0.7, delay: 0.24 },
+      { id: 'house1', spr: SPR.houseA, x: -2.5, z: -2.9, sway: 0.05, delay: 0.34, smoke: [-3.5, 4.8, -2.9], glows: [[-2.0, 1.3, 1.4], [-3.1, 2.2, 1.2], [-2.0, 2.2, 1.2]] },
+      { id: 'house1b', spr: SPR.houseCafe, x: 3.1, z: -3.2, sway: 0.05, delay: 0.42, smoke: [2.0, 5.0, -3.2], glows: [[3.6, 1.4, 1.4], [2.4, 2.3, 1.2], [3.6, 2.3, 1.2]] },
+      { id: 'fence1a', spr: SPR.fence, x: -5.0, z: -1.3, sway: 0.05, delay: 0.48 },
+      { id: 'lamp1a', spr: SPR.lampDouble, x: 0.3, z: -1.7, sway: 0.1, delay: 0.52, glows: [[-0.25, 2.9, 2.4], [0.85, 2.9, 2.4]] },
+      { id: 'lamp1b', spr: SPR.lamp, x: -4.6, z: -0.4, sway: 0.1, delay: 0.58, glows: [[-4.6, 3.0, 2.2]] },
+      { id: 'lamp1c', spr: SPR.lamp, x: 4.8, z: -0.4, sway: 0.1, delay: 0.64, glows: [[4.8, 3.0, 2.2]] },
+      { id: 'bench1', spr: SPR.bench, x: -2.1, z: -0.1, sway: 0.04, delay: 0.70 },
+      { id: 'bistro1', spr: SPR.bistro, x: 3.0, z: 0.1, sway: 0.06, delay: 0.76, glows: [[3.0, 1.35, 1.2]] },
+      { id: 'bol1a', spr: SPR.bollard, x: -3.6, z: 1.5, sway: 0.05, delay: 0.80, glows: [[-3.6, 1.05, 1.0]] },
+      { id: 'bol1b', spr: SPR.bollard, x: 3.8, z: 1.5, sway: 0.05, delay: 0.84, glows: [[3.8, 1.05, 1.0]] },
+      { id: 'flw1a', spr: SPR.flowersA, x: -4.9, z: 1.9, sway: 0.2, delay: 0.88 },
+      { id: 'flw1b', spr: SPR.flowersB, x: 5.0, z: 1.9, sway: 0.2, delay: 0.92 },
+      { id: 'flw1c', spr: SPR.flowersB, x: -2.5, z: 3.1, sway: 0.2, delay: 0.96 },
+      { id: 'flw1d', spr: SPR.flowersA, x: 2.5, z: 3.1, sway: 0.2, delay: 0.99 },
+      { id: 'bol1c', spr: SPR.bollard, x: -1.6, z: 3.4, sway: 0.04, delay: 1.02, glows: [[-1.6, 1.05, 1.1]] },
+      { id: 'bol1d', spr: SPR.bollard, x: 1.6, z: 3.4, sway: 0.04, delay: 1.04, glows: [[1.6, 1.05, 1.1]] },
+      { id: 'bush1a', spr: SPR.bushA, x: -5.4, z: 0.6, sway: 0.45, delay: 0.62 },
+      { id: 'bush1b', spr: SPR.bushB, x: 5.4, z: 0.7, sway: 0.45, delay: 0.66 },
+      { id: 'milasha1', spr: SPR.milasha, x: 0.35, z: 1.55, sway: 0.15, delay: 1.08, role: 'milasha_hop' },
     ],
   },
   {
-    id: 2, title: 'Сторінка 2 / 4', caption: 'Назустріч вечором: Саша та Леся крокують вуличкою, Мілаша поруч',
+    id: 2,
+    garlands: [[-5.1, 3.4, 0.0, 3.0], [0.0, 3.0, 5.1, 3.4]],
     items: [
-      { id: 'tree2a', spr: SPR.treeA, x: -10.5, z: -4.5, sway: 0.7, delay: 0.2 },
-      { id: 'tree2b', spr: SPR.treeB, x: 10.6, z: -4.2, sway: 0.7, delay: 0.28 },
-      { id: 'cafe2', spr: SPR.houseCafe, x: -4.2, z: -3.2, sway: 0.05, delay: 0.38, smoke: [-5.5, 5.5, -3.2] },
-      { id: 'house2', spr: SPR.houseSlate, x: 4.8, z: -3.2, sway: 0.05, delay: 0.46, smoke: [3.6, 5.3, -3.2] },
-      { id: 'lamp2a', spr: SPR.lamp, x: -6.8, z: -0.8, sway: 0.1, delay: 0.54 },
-      { id: 'lamp2b', spr: SPR.lamp, x: 6.8, z: -0.8, sway: 0.1, delay: 0.62 },
-      { id: 'bench2', spr: SPR.bench, x: 0.0, z: -1.4, sway: 0.05, delay: 0.70 },
-      { id: 'bush2a', spr: SPR.bushA, x: -9.2, z: 1.2, sway: 0.5, delay: 0.78 },
-      { id: 'bush2b', spr: SPR.bushB, x: 9.0, z: 1.4, sway: 0.5, delay: 0.84 },
-      { id: 'sasha2', spr: SPR.sasha, x: -7.5, z: 1.8, sway: 0.15, delay: 1.15, role: 'sasha_walk' },
-      { id: 'lesya2', spr: SPR.lesya, x: 7.5, z: 1.8, sway: 0.15, delay: 1.25, role: 'lesya_walk' },
-      { id: 'milasha2', spr: SPR.milasha, x: -4.2, z: 2.3, sway: 0.15, delay: 1.0, role: 'milasha_trot' },
+      { id: 'tree2a', spr: SPR.treeA, x: -5.5, z: -4.2, sway: 0.7, delay: 0.18 },
+      { id: 'tree2b', spr: SPR.treeB, x: 5.5, z: -4.1, sway: 0.7, delay: 0.24 },
+      { id: 'cafe2', spr: SPR.houseCafe, x: -2.8, z: -3.1, sway: 0.05, delay: 0.32, smoke: [-3.9, 5.0, -3.1], glows: [[-2.3, 1.4, 1.5], [-3.4, 2.3, 1.2]] },
+      { id: 'house2', spr: SPR.houseSlate, x: 2.9, z: -3.1, sway: 0.05, delay: 0.38, smoke: [1.9, 4.9, -3.1], glows: [[3.3, 1.3, 1.4], [2.2, 2.2, 1.2], [3.3, 2.2, 1.2]] },
+      { id: 'lamp2m', spr: SPR.lampDouble, x: 0.0, z: -2.1, sway: 0.08, delay: 0.44, glows: [[-0.55, 2.9, 2.3], [0.55, 2.9, 2.3]] },
+      { id: 'lamp2a', spr: SPR.lamp, x: -4.7, z: -0.7, sway: 0.1, delay: 0.50, glows: [[-4.7, 3.0, 2.2]] },
+      { id: 'lamp2b', spr: SPR.lamp, x: 4.7, z: -0.7, sway: 0.1, delay: 0.56, glows: [[4.7, 3.0, 2.2]] },
+      { id: 'fence2', spr: SPR.fence, x: 5.2, z: -1.4, sway: 0.04, delay: 0.52 },
+      { id: 'bench2', spr: SPR.bench, x: -2.2, z: -0.8, sway: 0.04, delay: 0.62 },
+      { id: 'bistro2', spr: SPR.bistro, x: 2.4, z: -0.7, sway: 0.05, delay: 0.68, glows: [[2.4, 1.35, 1.2]] },
+      { id: 'bol2a', spr: SPR.bollard, x: -4.2, z: 1.9, sway: 0.05, delay: 0.72, glows: [[-4.2, 1.05, 1.0]] },
+      { id: 'bol2b', spr: SPR.bollard, x: 4.2, z: 1.9, sway: 0.05, delay: 0.76, glows: [[4.2, 1.05, 1.0]] },
+      { id: 'flw2a', spr: SPR.flowersB, x: -5.1, z: 1.2, sway: 0.2, delay: 0.78 },
+      { id: 'flw2b', spr: SPR.flowersA, x: 5.1, z: 1.2, sway: 0.2, delay: 0.82 },
+      { id: 'flw2c', spr: SPR.flowersA, x: -2.6, z: 3.1, sway: 0.2, delay: 0.86 },
+      { id: 'flw2d', spr: SPR.flowersB, x: 2.6, z: 3.1, sway: 0.2, delay: 0.90 },
+      { id: 'bol2c', spr: SPR.bollard, x: -1.6, z: 3.4, sway: 0.04, delay: 0.92, glows: [[-1.6, 1.05, 1.1]] },
+      { id: 'bol2d', spr: SPR.bollard, x: 1.6, z: 3.4, sway: 0.04, delay: 0.94, glows: [[1.6, 1.05, 1.1]] },
+      { id: 'bush2a', spr: SPR.bushA, x: -5.5, z: 0.4, sway: 0.45, delay: 0.64 },
+      { id: 'bush2b', spr: SPR.bushB, x: 5.5, z: 0.5, sway: 0.45, delay: 0.68 },
+      { id: 'sasha2', spr: SPR.sasha, x: -4.3, z: 1.45, sway: 0.14, delay: 1.05, role: 'sasha_walk' },
+      { id: 'lesya2', spr: SPR.lesya, x: 4.3, z: 1.45, sway: 0.14, delay: 1.15, role: 'lesya_walk' },
+      { id: 'milasha2', spr: SPR.milasha, x: -2.2, z: 2.1, sway: 0.15, delay: 0.95, role: 'milasha_trot' },
     ],
   },
   {
-    id: 3, title: 'Сторінка 3 / 4', caption: 'Зустріч під вечірнім ліхтарем — розкривається велике паперове серце',
+    id: 3,
+    garlands: [[-5.0, 3.2, -1.8, 3.5], [1.8, 3.5, 5.0, 3.2]],
     items: [
-      { id: 'tree3a', spr: SPR.treeB, x: -10.4, z: -4.2, sway: 0.7, delay: 0.2 },
-      { id: 'tree3b', spr: SPR.treeA, x: 10.4, z: -4.0, sway: 0.7, delay: 0.25 },
-      { id: 'house3a', spr: SPR.houseA, x: -6.8, z: -3.2, sway: 0.05, delay: 0.32, smoke: [-7.9, 5.2, -3.2] },
-      { id: 'house3b', spr: SPR.houseCafe, x: 6.8, z: -3.1, sway: 0.05, delay: 0.38, smoke: [5.5, 5.5, -3.1] },
-      { id: 'heart0', spr: SPR.heart[0], x: 0.0, z: -2.5, sway: 0.08, delay: 1.75 },
-      { id: 'heart1', spr: SPR.heart[1], x: 0.0, z: -2.2, sway: 0.1, delay: 1.92 },
-      { id: 'heart2', spr: SPR.heart[2], x: 0.0, z: -1.9, sway: 0.12, delay: 2.08 },
-      { id: 'heart3', spr: SPR.heart[3], x: 0.0, z: -1.6, sway: 0.14, delay: 2.25 },
-      { id: 'lamp3', spr: SPR.lamp, x: 2.8, z: -0.9, sway: 0.1, delay: 0.45 },
-      { id: 'bench3', spr: SPR.bench, x: -2.6, z: -0.7, sway: 0.05, delay: 0.52 },
-      { id: 'bush3a', spr: SPR.bushB, x: -9.0, z: 1.4, sway: 0.5, delay: 0.6 },
-      { id: 'bush3b', spr: SPR.bushA, x: 8.8, z: 1.5, sway: 0.5, delay: 0.66 },
-      { id: 'sasha3', spr: SPR.sasha, x: -0.85, z: 1.5, sway: 0.12, delay: 0.95 },
-      { id: 'lesya3', spr: SPR.lesya, x: 0.85, z: 1.5, sway: 0.12, delay: 1.05, flip: -1 },
-      { id: 'milasha3', spr: SPR.milasha, x: 2.45, z: 2.1, sway: 0.12, delay: 1.2, role: 'milasha_hop' },
+      { id: 'tree3a', spr: SPR.treeB, x: -5.5, z: -4.3, sway: 0.7, delay: 0.18 },
+      { id: 'tree3b', spr: SPR.treeA, x: 5.5, z: -4.2, sway: 0.7, delay: 0.22 },
+      { id: 'house3a', spr: SPR.houseA, x: -4.4, z: -3.2, sway: 0.05, delay: 0.30, smoke: [-5.2, 4.7, -3.2], glows: [[-3.9, 1.4, 1.4], [-4.9, 2.2, 1.2]] },
+      { id: 'house3b', spr: SPR.houseCafe, x: 4.4, z: -3.1, sway: 0.05, delay: 0.35, smoke: [3.3, 5.0, -3.1], glows: [[4.8, 1.4, 1.4], [3.8, 2.3, 1.2]] },
+      { id: 'arch3', spr: SPR.arch, x: 0.0, z: -2.9, sway: 0.05, delay: 0.42, glows: [[-2.0, 4.9, 1.4], [0, 5.9, 1.6], [2.0, 4.9, 1.4]] },
+      { id: 'heart0', spr: SPR.heart[0], x: 0.0, z: -2.35, sway: 0.08, delay: 1.65 },
+      { id: 'heart1', spr: SPR.heart[1], x: 0.0, z: -2.05, sway: 0.10, delay: 1.82 },
+      { id: 'heart2', spr: SPR.heart[2], x: 0.0, z: -1.75, sway: 0.12, delay: 1.98 },
+      { id: 'heart3', spr: SPR.heart[3], x: 0.0, z: -1.45, sway: 0.14, delay: 2.15, glows: [[0, 2.4, 3.8]] },
+      { id: 'lamp3a', spr: SPR.lamp, x: -3.7, z: -0.7, sway: 0.1, delay: 0.48, glows: [[-3.7, 3.0, 2.4]] },
+      { id: 'lamp3b', spr: SPR.lamp, x: 3.7, z: -0.7, sway: 0.1, delay: 0.52, glows: [[3.7, 3.0, 2.4]] },
+      { id: 'bench3', spr: SPR.bench, x: -3.5, z: 0.35, sway: 0.04, delay: 0.58 },
+      { id: 'bistro3', spr: SPR.bistro, x: 3.7, z: 0.45, sway: 0.05, delay: 0.62, glows: [[3.7, 1.35, 1.2]] },
+      { id: 'bol3a', spr: SPR.bollard, x: -2.6, z: 2.0, sway: 0.04, delay: 0.68, glows: [[-2.6, 1.05, 1.0]] },
+      { id: 'bol3b', spr: SPR.bollard, x: 2.6, z: 2.0, sway: 0.04, delay: 0.72, glows: [[2.6, 1.05, 1.0]] },
+      { id: 'flw3a', spr: SPR.flowersA, x: -4.8, z: 1.7, sway: 0.2, delay: 0.74 },
+      { id: 'flw3b', spr: SPR.flowersB, x: 4.8, z: 1.7, sway: 0.2, delay: 0.78 },
+      { id: 'flw3c', spr: SPR.flowersB, x: -2.5, z: 3.1, sway: 0.2, delay: 0.82 },
+      { id: 'flw3d', spr: SPR.flowersA, x: 2.5, z: 3.1, sway: 0.2, delay: 0.86 },
+      { id: 'bol3c', spr: SPR.bollard, x: -1.6, z: 3.4, sway: 0.04, delay: 0.88, glows: [[-1.6, 1.05, 1.1]] },
+      { id: 'bol3d', spr: SPR.bollard, x: 1.6, z: 3.4, sway: 0.04, delay: 0.90, glows: [[1.6, 1.05, 1.1]] },
+      { id: 'bush3a', spr: SPR.bushB, x: -5.4, z: 0.5, sway: 0.45, delay: 0.64 },
+      { id: 'bush3b', spr: SPR.bushA, x: 5.4, z: 0.6, sway: 0.45, delay: 0.68 },
+      { id: 'sasha3', spr: SPR.sasha, x: -0.72, z: 1.4, sway: 0.12, delay: 0.92 },
+      { id: 'lesya3', spr: SPR.lesya, x: 0.72, z: 1.4, sway: 0.12, delay: 1.02, flip: -1 },
+      { id: 'milasha3', spr: SPR.milasha, x: 1.95, z: 1.95, sway: 0.12, delay: 1.18, role: 'milasha_hop' },
     ],
   },
   {
-    id: 4, title: 'Сторінка 4 / 4', caption: 'Щасливе продовження: у Саші та Лесі з’явилися двоє синів',
+    id: 4,
+    garlands: [[-5.0, 3.2, -1.7, 3.5], [1.7, 3.5, 5.0, 3.2]],
     items: [
-      { id: 'tree4a', spr: SPR.treeA, x: -10.4, z: -4.2, sway: 0.7, delay: 0.2 },
-      { id: 'tree4b', spr: SPR.treeB, x: 10.4, z: -4.0, sway: 0.7, delay: 0.26 },
-      { id: 'house4a', spr: SPR.houseCafe, x: -6.8, z: -3.2, sway: 0.05, delay: 0.34, smoke: [-8.1, 5.5, -3.2] },
-      { id: 'house4b', spr: SPR.houseSlate, x: 6.8, z: -3.2, sway: 0.05, delay: 0.4, smoke: [5.6, 5.3, -3.2] },
-      { id: 'heart4', spr: SPR.heart[2], x: 0.0, z: -2.6, sway: 0.1, delay: 0.52 },
-      { id: 'heart4b', spr: SPR.heart[3], x: 0.0, z: -2.25, sway: 0.12, delay: 0.65 },
-      { id: 'bench4', spr: SPR.bench, x: -3.4, z: -0.9, sway: 0.05, delay: 0.48 },
-      { id: 'lamp4', spr: SPR.lamp, x: 3.6, z: -1.0, sway: 0.1, delay: 0.56 },
-      { id: 'bush4a', spr: SPR.bushA, x: -9.0, z: 1.4, sway: 0.5, delay: 0.62 },
-      { id: 'bush4b', spr: SPR.bushB, x: 8.8, z: 1.4, sway: 0.5, delay: 0.68 },
-      { id: 'sasha4', spr: SPR.sasha, x: -2.15, z: 1.4, sway: 0.12, delay: 0.9 },
-      { id: 'son1', spr: SPR.son1, x: -0.75, z: 1.85, sway: 0.15, delay: 1.35, role: 'kid_hop1' },
-      { id: 'son2', spr: SPR.son2, x: 0.65, z: 1.9, sway: 0.15, delay: 1.5, role: 'kid_hop2' },
-      { id: 'lesya4', spr: SPR.lesya, x: 2.05, z: 1.4, sway: 0.12, delay: 0.98, flip: -1 },
-      { id: 'milasha4', spr: SPR.milasha, x: 3.45, z: 2.0, sway: 0.12, delay: 1.15, role: 'milasha_hop' },
+      { id: 'tree4a', spr: SPR.treeA, x: -5.5, z: -4.3, sway: 0.7, delay: 0.18 },
+      { id: 'tree4b', spr: SPR.treeB, x: 5.5, z: -4.2, sway: 0.7, delay: 0.24 },
+      { id: 'house4a', spr: SPR.houseCafe, x: -4.4, z: -3.2, sway: 0.05, delay: 0.32, smoke: [-5.4, 5.0, -3.2], glows: [[-3.9, 1.4, 1.4], [-4.9, 2.3, 1.2]] },
+      { id: 'house4b', spr: SPR.houseSlate, x: 4.4, z: -3.2, sway: 0.05, delay: 0.36, smoke: [3.4, 4.9, -3.2], glows: [[4.8, 1.4, 1.4], [3.7, 2.2, 1.2]] },
+      { id: 'arch4', spr: SPR.arch, x: 0.0, z: -2.9, sway: 0.05, delay: 0.42, glows: [[-2.0, 4.9, 1.4], [0, 5.9, 1.6], [2.0, 4.9, 1.4]] },
+      { id: 'heart4a', spr: SPR.heart[1], x: 0.0, z: -2.35, sway: 0.08, delay: 0.48 },
+      { id: 'heart4b', spr: SPR.heart[2], x: 0.0, z: -2.05, sway: 0.10, delay: 0.58 },
+      { id: 'heart4c', spr: SPR.heart[3], x: 0.0, z: -1.75, sway: 0.12, delay: 0.68, glows: [[0, 2.4, 3.6]] },
+      { id: 'lamp4a', spr: SPR.lamp, x: -3.7, z: -0.7, sway: 0.1, delay: 0.50, glows: [[-3.7, 3.0, 2.4]] },
+      { id: 'lamp4b', spr: SPR.lamp, x: 3.7, z: -0.7, sway: 0.1, delay: 0.56, glows: [[3.7, 3.0, 2.4]] },
+      { id: 'bench4', spr: SPR.bench, x: -3.6, z: 0.35, sway: 0.04, delay: 0.60 },
+      { id: 'bistro4', spr: SPR.bistro, x: 3.7, z: 0.45, sway: 0.05, delay: 0.64, glows: [[3.7, 1.35, 1.2]] },
+      { id: 'flw4a', spr: SPR.flowersB, x: -4.8, z: 1.75, sway: 0.2, delay: 0.72 },
+      { id: 'flw4b', spr: SPR.flowersA, x: 4.8, z: 1.75, sway: 0.2, delay: 0.76 },
+      { id: 'flw4c', spr: SPR.flowersA, x: -2.5, z: 3.1, sway: 0.2, delay: 0.80 },
+      { id: 'flw4d', spr: SPR.flowersB, x: 2.5, z: 3.1, sway: 0.2, delay: 0.84 },
+      { id: 'bol4c', spr: SPR.bollard, x: -1.6, z: 3.4, sway: 0.04, delay: 0.86, glows: [[-1.6, 1.05, 1.1]] },
+      { id: 'bol4d', spr: SPR.bollard, x: 1.6, z: 3.4, sway: 0.04, delay: 0.88, glows: [[1.6, 1.05, 1.1]] },
+      { id: 'bush4a', spr: SPR.bushA, x: -5.4, z: 0.5, sway: 0.45, delay: 0.66 },
+      { id: 'bush4b', spr: SPR.bushB, x: 5.4, z: 0.6, sway: 0.45, delay: 0.70 },
+      { id: 'sasha4', spr: SPR.sasha, x: -2.05, z: 1.35, sway: 0.12, delay: 0.88 },
+      { id: 'son1', spr: SPR.son1, x: -0.72, z: 1.80, sway: 0.15, delay: 1.28, role: 'kid_hop1' },
+      { id: 'son2', spr: SPR.son2, x: 0.62, z: 1.85, sway: 0.15, delay: 1.42, role: 'kid_hop2', flip: -1 },
+      { id: 'lesya4', spr: SPR.lesya, x: 2.00, z: 1.35, sway: 0.12, delay: 0.96, flip: -1 },
+      { id: 'milasha4', spr: SPR.milasha, x: 3.25, z: 1.95, sway: 0.12, delay: 1.12, role: 'milasha_hop' },
     ],
   },
 ];
 
-// ---- Runtime State & Page-Turn Sound / Animation -----------------------------------------------------------------
+// ---- Runtime State & Navigation Controls -------------------------------------------------------------------------
 const sound = new PaperSound({ volume: 0.95 });
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => sound.unlock());
 
 let currentPage = Math.max(0, Math.min(4, Number(Q_.get('page')) || 0));
 let targetPage = currentPage;
-let turnPhase = 0; // 0 idle, >0 turning leaf sweep across book
+let turnPhase = 0;
 let openState = true;
 let pageTime = 0;
 let globalTime = 0;
@@ -555,14 +979,26 @@ function buildActivePieces(pageIdx) {
 }
 buildActivePieces(currentPage);
 
-const pageLabel = document.getElementById('pageLabel');
+const dotBtns = Array.from(document.querySelectorAll('#dots .dot'));
 const autoBtn = document.getElementById('autoBtn');
 const foldBtn = document.getElementById('foldBtn');
 
 function updateHud() {
-  if (pageLabel) pageLabel.textContent = PAGES[currentPage].title;
-  if (autoBtn) autoBtn.classList.toggle('active', autoPlay);
-  if (foldBtn) foldBtn.textContent = openState ? 'Скласти' : 'Розкласти';
+  for (const d of dotBtns) {
+    const p = Number(d.dataset.page);
+    const active = p === currentPage;
+    d.classList.toggle('active', active);
+    if (active) d.setAttribute('aria-current', 'page');
+    else d.removeAttribute('aria-current');
+  }
+  if (autoBtn) {
+    autoBtn.classList.toggle('active', autoPlay);
+    autoBtn.setAttribute('aria-pressed', String(autoPlay));
+  }
+  if (foldBtn) {
+    foldBtn.classList.toggle('folded', !openState);
+    foldBtn.setAttribute('aria-pressed', String(!openState));
+  }
 }
 
 function goToPage(idx, instant = false) {
@@ -595,6 +1031,7 @@ function toggleFold() {
 
 document.getElementById('prevBtn')?.addEventListener('click', () => { autoPlay = false; goToPage(currentPage - 1); updateHud(); });
 document.getElementById('nextBtn')?.addEventListener('click', () => { autoPlay = false; goToPage(currentPage + 1); updateHud(); });
+for (const d of dotBtns) d.addEventListener('click', () => { autoPlay = false; goToPage(Number(d.dataset.page)); updateHud(); });
 autoBtn?.addEventListener('click', () => { autoPlay = !autoPlay; updateHud(); });
 foldBtn?.addEventListener('click', () => { autoPlay = false; toggleFold(); });
 
@@ -603,10 +1040,21 @@ addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft') { autoPlay = false; goToPage(currentPage - 1); updateHud(); }
   else if (e.key === ' ') { e.preventDefault(); autoPlay = false; toggleFold(); }
 });
+
+let swipeStartX = null;
+cv.addEventListener('pointerdown', (e) => { swipeStartX = e.clientX; });
 cv.addEventListener('pointerup', (e) => {
+  const dx = swipeStartX == null ? 0 : e.clientX - swipeStartX;
+  swipeStartX = null;
+  if (Math.abs(dx) > 42) {
+    autoPlay = false;
+    goToPage(dx < 0 ? currentPage + 1 : currentPage - 1);
+    updateHud();
+    return;
+  }
   if (currentPage === 0) { autoPlay = false; goToPage(1); updateHud(); return; }
-  if (e.clientX > innerWidth * 0.72) { autoPlay = false; goToPage(currentPage + 1); }
-  else if (e.clientX < innerWidth * 0.28) { autoPlay = false; goToPage(currentPage - 1); }
+  if (e.clientX > innerWidth * 0.70) { autoPlay = false; goToPage(currentPage + 1); }
+  else if (e.clientX < innerWidth * 0.30) { autoPlay = false; goToPage(currentPage - 1); }
   else { autoPlay = false; toggleFold(); }
   updateHud();
 });
@@ -629,10 +1077,8 @@ function step(dt) {
   }
 
   if (autoPlay && turnPhase === 0) {
-    const waitLimit = currentPage === 0 ? 4.2 : currentPage === 3 ? 8.0 : 7.0;
-    if (pageTime >= waitLimit && currentPage < PAGES.length - 1) {
-      goToPage(currentPage + 1);
-    }
+    const waitLimit = currentPage === 0 ? 4.0 : currentPage === 3 ? 8.0 : 7.0;
+    if (pageTime >= waitLimit && currentPage < PAGES.length - 1) goToPage(currentPage + 1);
   }
 
   for (const p of activePieces) {
@@ -646,21 +1092,20 @@ function step(dt) {
     }
     p.spring.step(dt);
 
-    // Character animation inside pages
     const moveT = Math.max(0, pageTime - (p.delay ?? 0.5) - 0.5);
     if (p.role === 'sasha_walk') {
-      const k = Math.min(1, moveT / 4.2);
-      p.x = -7.5 + k * 6.2;
+      const k = Math.min(1, moveT / 4.0);
+      p.x = -4.3 + k * 3.4;
       p.y = Math.abs(Math.sin(moveT * 6.5)) * 0.14 * (k < 0.99 ? 1 : 0);
       p.flip = 1;
     } else if (p.role === 'lesya_walk') {
-      const k = Math.min(1, moveT / 4.2);
-      p.x = 7.5 - k * 6.2;
+      const k = Math.min(1, moveT / 4.0);
+      p.x = 4.3 - k * 3.4;
       p.y = Math.abs(Math.sin(moveT * 6.5 + 1.2)) * 0.14 * (k < 0.99 ? 1 : 0);
       p.flip = -1;
     } else if (p.role === 'milasha_trot') {
-      const k = Math.min(1, moveT / 4.2);
-      p.x = -4.2 + k * 4.2 + Math.sin(moveT * 2.5) * 0.45;
+      const k = Math.min(1, moveT / 4.0);
+      p.x = -2.2 + k * 2.2 + Math.sin(moveT * 2.6) * 0.42;
       p.y = Math.abs(Math.sin(moveT * 10)) * 0.18 * (k < 0.99 ? 1 : 0.35);
       p.flip = 1;
     } else if (p.role === 'milasha_hop') {
@@ -673,77 +1118,183 @@ function step(dt) {
   }
 }
 
-// ---- Render Physical Storybook, Pitched 2D Pop-Up Cards, Smoke, Fireflies & Balloons -----------------------------
+// ---- Render Purely-Visual Portrait Collector's Cover ------------------------------------------------------------
 function drawCover(W, H) {
-  const bw = Math.min(W * 0.48, H * 0.66), bh = bw * 1.26;
-  const bx = (W - bw) / 2, by = (H - bh) / 2 - H * 0.02;
+  const aspect = 0.72;
+  const hudReserve = Q_.has('capture') ? 24 : 88;
+  const availH = Math.max(220, H - hudReserve);
+  const bh = Math.min(availH * 0.90, (W * 0.88) / aspect);
+  const bw = bh * aspect;
+  const bx = (W - bw) / 2, by = Math.max(16, (H - hudReserve * 0.7 - bh) * 0.5);
 
-  // Book cast shadow on dusk desk
+  // Soft cast shadow on dusk tabletop + stacked cream pages
   g.save();
-  g.fillStyle = 'rgba(8, 4, 14, 0.55)';
-  g.beginPath(); g.roundRect(bx + 18, by + 22, bw, bh, 14); g.fill();
-
-  // Stacked cream page edges sticking out on right & bottom
-  g.fillStyle = '#e6d6bc';
-  g.beginPath(); g.roundRect(bx + 10, by + 8, bw - 2, bh - 4, 10); g.fill();
+  g.fillStyle = 'rgba(6, 3, 14, 0.58)';
+  g.beginPath(); g.roundRect(bx + bw * 0.03, by + bh * 0.025, bw, bh, 14); g.fill();
+  g.fillStyle = '#e7d7bc';
+  g.beginPath(); g.roundRect(bx + bw * 0.02, by + bh * 0.012, bw - 2, bh - 2, 10); g.fill();
   g.strokeStyle = '#baa386'; g.lineWidth = 1.5;
   for (let i = 1; i <= 3; i++) {
-    g.beginPath(); g.moveTo(bx + bw + 2 + i * 2, by + 12); g.lineTo(bx + bw + 2 + i * 2, by + bh - 4); g.stroke();
+    g.beginPath(); g.moveTo(bx + bw + i * 2.5, by + 12); g.lineTo(bx + bw + i * 2.5, by + bh - 6); g.stroke();
   }
 
-  // Hardcover burgundy cloth binding
+  // Hardcover burgundy cloth binding + spine groove + gold foil double border
   const gr = g.createLinearGradient(bx, by, bx + bw, by + bh);
-  gr.addColorStop(0, '#6e3144'); gr.addColorStop(0.6, C.cover); gr.addColorStop(1, C.coverRim);
+  gr.addColorStop(0, '#723246'); gr.addColorStop(0.55, C.cover); gr.addColorStop(1, C.coverRim);
   g.fillStyle = gr;
-  g.beginPath(); g.roundRect(bx, by, bw, bh, 12); g.fill();
+  g.beginPath(); g.roundRect(bx, by, bw, bh, 14); g.fill();
 
-  // Spine rib shadow on left
-  g.fillStyle = 'rgba(20, 8, 16, 0.35)';
-  g.fillRect(bx + 18, by + 4, 12, bh - 8);
-  g.strokeStyle = C.coverGold; g.lineWidth = 2.5;
-  g.beginPath(); g.roundRect(bx + 36, by + 22, bw - 58, bh - 44, 8); g.stroke();
+  g.fillStyle = 'rgba(18, 6, 14, 0.38)';
+  g.fillRect(bx + bw * 0.045, by + 4, bw * 0.028, bh - 8);
+  g.strokeStyle = C.coverGold; g.lineWidth = Math.max(2, bw * 0.0045);
+  g.beginPath(); g.roundRect(bx + bw * 0.09, by + bh * 0.036, bw * 0.85, bh * 0.928, 10); g.stroke();
+  g.strokeStyle = 'rgba(233, 200, 124, 0.48)'; g.lineWidth = 1.2;
+  g.beginPath(); g.roundRect(bx + bw * 0.115, by + bh * 0.056, bw * 0.80, bh * 0.888, 7); g.stroke();
 
-  // Cream-gold cardstock title plaque: "Саша + Леся"
-  const pw = bw * 0.72, ph = bh * 0.36, px = bx + (bw - pw) / 2 + 10, py = by + bh * 0.23;
-  g.fillStyle = 'rgba(18, 6, 14, 0.32)';
-  g.beginPath(); g.roundRect(px + 5, py + 6, pw, ph, 12); g.fill();
-  g.fillStyle = '#f8eedc';
-  g.beginPath(); g.roundRect(px, py, pw, ph, 12); g.fill();
-  g.strokeStyle = '#b48a4e'; g.lineWidth = 2.5;
-  g.beginPath(); g.roundRect(px + 8, py + 8, pw - 16, ph - 16, 8); g.stroke();
+  // Four ornamental gold corner flourishes
+  for (const [cx, cy] of [
+    [bx + bw * 0.15, by + bh * 0.09], [bx + bw * 0.88, by + bh * 0.09],
+    [bx + bw * 0.15, by + bh * 0.91], [bx + bw * 0.88, by + bh * 0.91],
+  ]) {
+    g.fillStyle = C.coverGold;
+    g.beginPath(); g.arc(cx, cy, bw * 0.015, 0, Math.PI * 2); g.fill();
+  }
 
-  g.fillStyle = '#3b1f27';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `bold ${Math.round(bw * 0.086)}px Georgia, serif`;
-  g.fillText('Саша + Леся', px + pw / 2, py + ph * 0.44);
-  g.fillStyle = '#8b414d';
-  g.font = `italic ${Math.round(bw * 0.044)}px Georgia, serif`;
-  g.fillText('Вечірній паперовий сторібук', px + pw / 2, py + ph * 0.73);
+  // Central Oval Twilight Cameo Medallion featuring visual miniature scene (Heart + Moon + Sasha + Lesya + Milasha)
+  const ox = bx + bw * 0.525, oy = by + bh * 0.45;
+  const rx = bw * 0.34, ry = bh * 0.31;
 
-  // Small embossed heart + Milasha silhouette emblem on cover
-  const ex = bx + bw * 0.52, ey = by + bh * 0.73;
-  g.fillStyle = '#c44959';
-  g.beginPath();
-  g.arc(ex - 14, ey - 6, 14, 0, Math.PI * 2);
-  g.arc(ex + 14, ey - 6, 14, 0, Math.PI * 2);
-  g.moveTo(ex - 27, ey - 1); g.lineTo(ex, ey + 27); g.lineTo(ex + 27, ey - 1);
-  g.fill();
+  g.fillStyle = 'rgba(14, 5, 12, 0.38)';
+  g.beginPath(); g.ellipse(ox + 5, oy + 6, rx + 8, ry + 8, 0, 0, Math.PI * 2); g.fill();
 
-  g.fillStyle = 'rgba(248, 236, 212, 0.85)';
-  g.font = `italic ${Math.round(bw * 0.036)}px Georgia, serif`;
-  g.fillText('Натисніть, щоб відкрити книгу →', bx + bw * 0.52, by + bh - 44);
+  g.fillStyle = C.pageCream;
+  g.beginPath(); g.ellipse(ox, oy, rx + 8, ry + 8, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = C.coverGold; g.lineWidth = 3;
+  g.beginPath(); g.ellipse(ox, oy, rx + 3, ry + 3, 0, 0, Math.PI * 2); g.stroke();
+
+  g.save();
+  g.beginPath(); g.ellipse(ox, oy, rx - 3, ry - 3, 0, 0, Math.PI * 2); g.clip();
+
+  // Twilight gradient + glowing moon inside cameo
+  const cameoBg = g.createLinearGradient(0, oy - ry, 0, oy + ry);
+  cameoBg.addColorStop(0, '#221c3c'); cameoBg.addColorStop(0.55, '#593e5d');
+  cameoBg.addColorStop(0.68, '#a8726a'); cameoBg.addColorStop(1, '#5d4f63');
+  g.fillStyle = cameoBg; g.fillRect(ox - rx, oy - ry, rx * 2, ry * 2);
+
+  // Warm glow behind couple + cameo crescent moon + stars
+  const glow = g.createRadialGradient(ox, oy + ry * 0.1, 4, ox, oy + ry * 0.1, rx * 0.88);
+  glow.addColorStop(0, 'rgba(255, 224, 152, 0.55)'); glow.addColorStop(1, 'rgba(255, 224, 152, 0)');
+  g.fillStyle = glow; g.fillRect(ox - rx, oy - ry, rx * 2, ry * 2);
+
+  drawCrescentMoon(g, ox - rx * 0.48, oy - ry * 0.52, rx * 0.14);
+
+  // Miniature cut-paper layered heart behind couple inside medallion
+  const hs = rx * 0.0085;
+  const drawMiniHeart = (spr, dx, dy, sc) => {
+    const { box, q, pad, img } = spr;
+    const u = hs * sc;
+    g.drawImage(img, dx + u * box.x0 - pad * u / q, dy - u * box.y1 - pad * u / q, img.width * u / q, img.height * u / q);
+  };
+  drawMiniHeart(SPR.heart[0], ox, oy + ry * 0.30, 12.2);
+  drawMiniHeart(SPR.heart[1], ox, oy + ry * 0.30, 12.2);
+  drawMiniHeart(SPR.heart[2], ox, oy + ry * 0.30, 12.2);
+  drawMiniHeart(SPR.heart[3], ox, oy + ry * 0.30, 12.2);
+
+  // Miniature Sasha, Lesya in her flared dress, and Milasha inside cameo!
+  const charScale = bw * 0.072;
+  const drawCut = (spr, cx, cy, flip = 1) => {
+    const { box, q, pad, img } = spr;
+    g.save();
+    g.translate(cx, cy);
+    g.scale(flip * charScale / q, charScale / q);
+    g.drawImage(img, box.x0 * q - pad, -box.y1 * q - pad);
+    g.restore();
+  };
+  drawCut(SPR.sasha, ox - rx * 0.28, oy + ry * 0.62, 1);
+  drawCut(SPR.lesya, ox + rx * 0.25, oy + ry * 0.62, -1);
+  drawCut(SPR.milasha, ox + rx * 0.56, oy + ry * 0.72, -1);
+
+  // Soft cobble oval ground band at cameo bottom
+  g.fillStyle = 'rgba(227, 213, 194, 0.28)';
+  g.fillRect(ox - rx, oy + ry * 0.62, rx * 2, ry * 0.4);
   g.restore();
 
-  drawBalloons(globalTime, { x: bx - bw * 0.25, y: by - bh * 0.05, w: bw * 1.5, h: bh * 1.1 }, 8);
+  // Embossed ribbon & crisp sculpted heart seal beneath medallion (100% pure graphic, zero text)
+  const sy = by + bh * 0.84;
+  g.fillStyle = '#f3e3c6';
+  g.beginPath(); g.roundRect(ox - bw * 0.14, sy - bw * 0.036, bw * 0.28, bw * 0.072, 999); g.fill();
+  g.strokeStyle = C.coverGold; g.lineWidth = 2; g.stroke();
+  g.fillStyle = '#c44658';
+  fillSmoothHeart(g, ox, sy + bw * 0.002, bw * 0.024);
+  g.restore();
+
+  drawBalloons(globalTime, { x: Math.max(0, bx - bw * 0.22), y: Math.max(0, by - bh * 0.05), w: Math.min(W, bw * 1.44), h: bh * 1.08 }, 8, bw / 520);
 }
 
+// ---- Render Additive Warm Lighting Halos + String Fairy Garlands -------------------------------------------------
+function renderLightingAndGarlands(bookX, bookY, bookW, bookH, S, proj) {
+  const spec = PAGES[currentPage];
+  if (!spec) return;
+
+  // Festive hanging fairy-light string garlands between houses/lamps
+  if (spec.garlands && openState) {
+    for (const [x0, y0, x1, y1] of spec.garlands) {
+      const [sx0, sy0] = proj(x0, y0, -2.1);
+      const [sx1, sy1] = proj(x1, y1, -2.1);
+      const mx = (sx0 + sx1) / 2;
+      const my = (sy0 + sy1) / 2 + S * 0.65 + Math.sin(globalTime * 1.5 + x0) * 3;
+      g.save();
+      g.beginPath(); g.roundRect(bookX, bookY, bookW, bookH, 6); g.clip();
+      g.strokeStyle = 'rgba(40, 26, 36, 0.75)';
+      g.lineWidth = Math.max(1.2, S * 0.045);
+      g.beginPath(); g.moveTo(sx0, sy0); g.quadraticCurveTo(mx, my, sx1, sy1); g.stroke();
+      for (let i = 1; i < 8; i++) {
+        const t = i / 8, omt = 1 - t;
+        const px = omt * omt * sx0 + 2 * omt * t * mx + t * t * sx1;
+        const py = omt * omt * sy0 + 2 * omt * t * my + t * t * sy1;
+        const pulse = 0.75 + 0.25 * Math.sin(globalTime * 2.6 + i * 0.9);
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        const gr = g.createRadialGradient(px, py, 1, px, py, S * 0.55 * pulse);
+        gr.addColorStop(0, 'rgba(255, 232, 152, 0.72)');
+        gr.addColorStop(1, 'rgba(255, 200, 100, 0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(px, py, S * 0.55, 0, Math.PI * 2); g.fill();
+        g.restore();
+        g.fillStyle = '#fff3bf';
+        g.beginPath(); g.arc(px, py + 2, Math.max(2, S * 0.09), 0, Math.PI * 2); g.fill();
+      }
+      g.restore();
+    }
+  }
+
+  // Additive golden glow halos around every popped-up lamp lantern, cottage window, bistro candle, and heart center
+  g.save();
+  g.beginPath(); g.roundRect(bookX, bookY, bookW, bookH, 6); g.clip();
+  g.globalCompositeOperation = 'lighter';
+  for (const p of activePieces) {
+    if (!p.glows || p.spring.p < 0.72) continue;
+    const strength = Math.min(1, (p.spring.p - 0.72) / 0.28);
+    for (const [gx, gy, grUnit] of p.glows) {
+      const [px, py, k] = proj(gx, gy, p.z);
+      const R = grUnit * S * k * (0.94 + 0.06 * Math.sin(globalTime * 2.2 + gx));
+      const gr = g.createRadialGradient(px, py, 1, px, py, R);
+      gr.addColorStop(0, `rgba(255, 218, 126, ${(0.34 * strength).toFixed(3)})`);
+      gr.addColorStop(0.45, `rgba(255, 184, 86, ${(0.14 * strength).toFixed(3)})`);
+      gr.addColorStop(1, 'rgba(255, 184, 86, 0)');
+      g.fillStyle = gr;
+      g.fillRect(px - R, py - R, R * 2, R * 2);
+    }
+  }
+  g.restore();
+}
+
+// ---- Main Canvas Frame Renderer (Portrait Folio Open View) -------------------------------------------------------
 function render() {
   const W = cv.width, H = cv.height;
   g.setTransform(1, 0, 0, 1, 0, 0);
 
-  // Warm dark evening tabletop background
-  const bg = g.createRadialGradient(W * 0.5, H * 0.45, W * 0.05, W * 0.5, H * 0.5, W * 0.75);
-  bg.addColorStop(0, '#32263c'); bg.addColorStop(1, C.desk);
+  const bg = g.createRadialGradient(W * 0.5, H * 0.45, W * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+  bg.addColorStop(0, '#32253d'); bg.addColorStop(1, C.desk);
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
 
   if (currentPage === 0 && turnPhase === 0) {
@@ -751,55 +1302,50 @@ function render() {
     return;
   }
 
-  // Open Double-Spread Book Frame
-  const bookW = Math.min(W * 0.88, H * 1.48), bookH = bookW * 0.56;
-  const bookX = (W - bookW) / 2, bookY = (H - bookH) / 2 + H * 0.02;
+  // Portrait Pop-Up Book Frame (vertical folio ratio ~ 0.74 so upper sky page + lower street stage both breathe)
+  const aspect = 0.74;
+  const hudReserve = Q_.has('capture') ? 22 : 82;
+  const availH = Math.max(240, H - hudReserve);
+  const bookH = Math.min(availH * 0.91, (W * 0.90) / aspect);
+  const bookW = bookH * aspect;
+  const bookX = (W - bookW) / 2;
+  const bookY = Math.max(14, (H - hudReserve * 0.7 - bookH) * 0.52);
 
-  // Book outer cover shadow & binding rim
+  // Outer Burgundy Cloth Hardcover Rim & Stacked Cream Page Edges
   g.fillStyle = 'rgba(6, 3, 12, 0.58)';
-  g.beginPath(); g.roundRect(bookX + 12, bookY + 18, bookW, bookH, 16); g.fill();
+  g.beginPath(); g.roundRect(bookX + 10, bookY + 14, bookW, bookH, 16); g.fill();
   g.fillStyle = C.cover;
-  g.beginPath(); g.roundRect(bookX - 16, bookY - 12, bookW + 32, bookH + 24, 16); g.fill();
+  g.beginPath(); g.roundRect(bookX - 13, bookY - 10, bookW + 26, bookH + 20, 15); g.fill();
   g.strokeStyle = C.coverGold; g.lineWidth = 2;
-  g.beginPath(); g.roundRect(bookX - 10, bookY - 7, bookW + 20, bookH + 14, 13); g.stroke();
-
-  // Cream page stack border
+  g.beginPath(); g.roundRect(bookX - 8, bookY - 6, bookW + 16, bookH + 12, 12); g.stroke();
   g.fillStyle = '#e7d9c2';
-  g.beginPath(); g.roundRect(bookX - 4, bookY - 3, bookW + 8, bookH + 6, 8); g.fill();
+  g.beginPath(); g.roundRect(bookX - 3, bookY - 3, bookW + 6, bookH + 6, 8); g.fill();
 
-  // Evening spread ground inside book
+  // Spread Watercolor Twilight Ground & Night Sky Backdrop
   g.save();
   g.beginPath(); g.roundRect(bookX, bookY, bookW, bookH, 6); g.clip();
   const groundImg = SPREAD_GROUNDS[currentPage] || SPREAD_GROUNDS[1];
   g.drawImage(groundImg, bookX, bookY, bookW, bookH);
-
-  // Center book gutter shadow
-  const gut = g.createLinearGradient(bookX + bookW * 0.46, 0, bookX + bookW * 0.54, 0);
-  gut.addColorStop(0, 'rgba(20, 10, 28, 0)');
-  gut.addColorStop(0.5, 'rgba(20, 10, 28, 0.34)');
-  gut.addColorStop(1, 'rgba(20, 10, 28, 0)');
-  g.fillStyle = gut; g.fillRect(bookX + bookW * 0.46, bookY, bookW * 0.08, bookH);
   g.restore();
 
-  // Projection mapping world coords (x in [-13..13], z in [-5..4]) onto the open book spread
-  const S = bookW / 26.5;
+  // World-to-portrait projection (x in [-6.8 .. +6.8], z in [-4.5 .. +3.2])
+  const S = bookW / 14.2;
   const CX = bookX + bookW * 0.5;
-  const CY = bookY + bookH * 0.65;
+  const CY = bookY + bookH * 0.68;
   const DIST = 68;
   const proj = (wx, wy, wz) => {
     const k = DIST / (DIST - wz * cosP);
     return [CX + wx * S * k, CY + (wz * sinP - wy * cosP) * S * k, k];
   };
 
-  // Compute standing transforms & sort back-to-front
   const states = activePieces.map((p) => {
-    const sway = p.sway ? windSway(globalTime, p.baseX, p.baseZ, { amp: 1.4 * p.sway, heroHeight: 3.0 }) : 0;
+    const sway = p.sway ? windSway(globalTime, p.baseX, p.baseZ, { amp: 1.35 * p.sway, heroHeight: 3.0 }) : 0;
     const phi = (1 - p.spring.p) * Math.PI / 2 + sway * Math.min(1, p.spring.p);
     const [bx, by, k] = proj(p.x, p.y, p.z);
     return { p, phi, k: Math.cos(phi + (PITCH_DEG * Math.PI) / 180), bx, by, s: S * k };
   });
 
-  // Cast shadows on book spread
+  // Twilight cast shadows on portrait cobblestones
   for (const st of states) {
     const open01 = Math.min(1, Math.max(0, st.p.spring.p));
     if (open01 < 0.03) continue;
@@ -808,39 +1354,42 @@ function render() {
     const A = Sk * flip / qs, Cc = -Sk * a / qs, Dd = -Sk * sinP * bz / qs;
     g.save();
     g.beginPath(); g.roundRect(bookX, bookY, bookW, bookH, 6); g.clip();
-    g.globalAlpha = 0.44 * open01;
+    g.globalAlpha = 0.42 * open01;
     g.setTransform(A, 0, Cc, Dd, st.bx + Sk * flip * box.x0 + Sk * a * box.y1 - sp * A - sp * Cc, st.by + Sk * sinP * bz * box.y1 - sp * Dd);
     g.drawImage(spr.shadow, 0, 0);
     g.restore();
   }
 
-  // Draw cards sorted by depth (lying flat first, then standing back-to-front)
+  // Stand-up papercraft sprites sorted back-to-front
   const flat = states.filter((s) => s.k <= 0).sort((a, b) => b.p.z - a.p.z);
   const up = states.filter((s) => s.k > 0).sort((a, b) => a.p.z - b.p.z);
   g.save();
-  g.beginPath(); g.roundRect(bookX - 40, bookY - 140, bookW + 80, bookH + 160, 8); g.clip();
+  g.beginPath(); g.roundRect(bookX - 18, bookY - 24, bookW + 36, bookH + 30, 8); g.clip();
   for (const st of [...flat, ...up]) {
     if (Math.abs(st.k) < 0.004) continue;
     const { p, k, bx, by } = st, { spr, flip } = p, { box, q, pad } = spr, Sk = st.s;
-    const front = k > 0;
-    const sx = Sk * flip;
+    const front = k > 0, sx = Sk * flip;
     g.setTransform(sx / q, 0, 0, (k * Sk) / q, bx + sx * box.x0 - (pad * sx) / q, by - k * Sk * box.y1 - (k * pad * Sk) / q);
     g.drawImage(front ? spr.img : spr.back, 0, 0);
   }
   g.restore();
 
-  // Chimney spiral smoke puffs + warm glowing fireflies inside book
   g.setTransform(1, 0, 0, 1, 0, 0);
+
+  // Warm Additive Lighting Halos & Hanging Garlands
+  renderLightingAndGarlands(bookX, bookY, bookW, bookH, S, proj);
+
+  // Chimney Spiral Smoke Puffs
   for (const p of activePieces) {
     if (!p.smoke || p.spring.p < 0.85) continue;
     const [sx, sy] = proj(p.smoke[0], p.smoke[1], p.smoke[2]);
     for (let k = 0; k < 3; k++) {
       const age = (globalTime * 0.25 + k * 0.33) % 1;
-      const px = sx + age * 28 + Math.sin(age * 6 + k) * 6;
-      const py = sy - age * 72;
-      const r = (6 + age * 12) * (bookW / 1200);
+      const px = sx + age * 22 + Math.sin(age * 6 + k) * 5;
+      const py = sy - age * 58;
+      const r = (5 + age * 10) * (bookW / 800);
       g.save();
-      g.globalAlpha = (1 - age) * 0.55;
+      g.globalAlpha = (1 - age) * 0.52;
       g.fillStyle = '#efe5ec';
       g.beginPath(); g.arc(px, py, r, 0, Math.PI * 2); g.fill();
       g.strokeStyle = '#b9a8bc'; g.lineWidth = 1.2;
@@ -849,45 +1398,45 @@ function render() {
     }
   }
 
-  // Fireflies & warm sparkles (more festive on Page 3 & Page 4)
-  const fireflyCount = currentPage >= 3 ? 16 : 9;
+  // Softly Blurred Foreground Bush Silhouette Framing along Bottom Margin (tilt-shift macro lens effect)
+  g.save();
+  g.beginPath(); g.roundRect(bookX, bookY, bookW, bookH, 6); g.clip();
+  const fgW = bookW * 0.42, fgH = fgW * 0.52;
+  const swayF = Math.sin(globalTime * 1.2) * 3;
+  g.drawImage(FG_LEFT, bookX - fgW * 0.12 + swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
+  g.drawImage(FG_RIGHT, bookX + bookW - fgW * 0.88 - swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
+
+  // Fireflies & Warm Additive Bloom Sparkles
+  const fireflyCount = currentPage >= 3 ? 18 : 11;
+  g.globalCompositeOperation = 'lighter';
   for (let i = 0; i < fireflyCount; i++) {
-    const fx = bookX + bookW * (0.12 + ((i * 0.23 + 0.05) % 0.76)) + Math.sin(globalTime * 0.9 + i * 2.1) * 26;
-    const fy = bookY + bookH * (0.24 + ((i * 0.31 + 0.1) % 0.52)) + Math.cos(globalTime * 1.2 + i * 1.7) * 18;
+    const fx = bookX + bookW * (0.10 + ((i * 0.23 + 0.05) % 0.80)) + Math.sin(globalTime * 0.9 + i * 2.1) * 20;
+    const fy = bookY + bookH * (0.18 + ((i * 0.31 + 0.08) % 0.65)) + Math.cos(globalTime * 1.2 + i * 1.7) * 14;
     const pulse = 0.4 + 0.6 * Math.max(0, Math.sin(globalTime * 2.4 + i * 1.5));
-    g.fillStyle = `rgba(255, 232, 148, ${0.8 * pulse})`;
-    g.beginPath(); g.arc(fx, fy, 3.2 * (bookW / 1200) * (0.7 + 0.4 * pulse), 0, Math.PI * 2); g.fill();
+    const R = (11 * (bookW / 800)) * (0.7 + 0.4 * pulse);
+    const fr = g.createRadialGradient(fx, fy, 1, fx, fy, R);
+    fr.addColorStop(0, `rgba(255, 240, 170, ${(0.85 * pulse).toFixed(3)})`);
+    fr.addColorStop(1, 'rgba(255, 210, 110, 0)');
+    g.fillStyle = fr; g.beginPath(); g.arc(fx, fy, R, 0, Math.PI * 2); g.fill();
   }
+  g.restore();
 
-  // Flying Paper Balloons floating over the book
-  drawBalloons(globalTime, { x: bookX, y: bookY - bookH * 0.14, w: bookW, h: bookH * 1.05 }, currentPage >= 3 ? 10 : 7);
+  // Flying Paper Balloons drifting up over every page
+  drawBalloons(globalTime, { x: bookX, y: bookY - bookH * 0.06, w: bookW, h: bookH * 1.04 }, currentPage >= 3 ? 10 : 7, bookW / 600);
 
-  // Page turning cardstock leaf overlay during page-turn transition
+  // Vertical-fold turning leaf transition overlay
   if (turnPhase > 0) {
     const dir = targetPage > currentPage ? 1 : -1;
     const u = turnPhase;
-    const leafX = bookX + bookW * (dir > 0 ? (1 - u) : u);
-    const leafW = Math.max(12, Math.abs(Math.cos(u * Math.PI)) * bookW * 0.48);
+    const leafY = bookY + bookH * (dir > 0 ? (1 - u) : u);
+    const leafH = Math.max(12, Math.abs(Math.cos(u * Math.PI)) * bookH * 0.45);
     g.fillStyle = 'rgba(20, 10, 26, 0.28)';
-    g.fillRect(leafX - leafW * 0.5 + 12, bookY + 4, leafW, bookH - 8);
+    g.fillRect(bookX + 4, leafY - leafH * 0.5 + 10, bookW - 8, leafH);
     g.fillStyle = C.pageCream;
-    g.beginPath(); g.roundRect(leafX - leafW * 0.5, bookY, leafW, bookH, 4); g.fill();
+    g.beginPath(); g.roundRect(bookX, leafY - leafH * 0.5, bookW, leafH, 4); g.fill();
     g.strokeStyle = '#bfa88a'; g.lineWidth = 1.5;
-    g.strokeRect(leafX - leafW * 0.5, bookY, leafW, bookH);
+    g.strokeRect(bookX, leafY - leafH * 0.5, bookW, leafH);
   }
-
-  // Handwritten-style cream caption banner at bottom of book spread
-  const cap = PAGES[currentPage].caption;
-  const cw = Math.min(bookW * 0.78, 760), ch = 38 * (bookW / 1200);
-  const cx = bookX + (bookW - cw) / 2, cy = bookY + bookH - ch - 14;
-  g.fillStyle = 'rgba(248, 238, 220, 0.92)';
-  g.beginPath(); g.roundRect(cx, cy, cw, ch, 999); g.fill();
-  g.strokeStyle = '#9c7860'; g.lineWidth = 1.5;
-  g.beginPath(); g.roundRect(cx, cy, cw, ch, 999); g.stroke();
-  g.fillStyle = '#362127';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `italic 600 ${Math.round(17 * (bookW / 1200))}px Georgia, serif`;
-  g.fillText(cap, cx + cw / 2, cy + ch / 2);
 }
 
 // ---- Main Loop & __papercraft Capture Hook -----------------------------------------------------------------------
@@ -908,6 +1457,7 @@ window.__papercraft = {
   ready: true,
   buildMs: Math.round(performance.now() - T0),
   get page() { return currentPage; },
+  get pages() { return PAGES.length; },
   get pieces() { return activePieces.length; },
   setPage(idx) { autoPlay = false; goToPage(idx, true); updateHud(); render(); },
   restart() { globalTime = 0; pageTime = 0; autoPlay = false; goToPage(Number(Q_.get('page')) || 0, true); },
