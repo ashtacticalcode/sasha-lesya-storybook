@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Саша + Леся — Паперовий Сторібук</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1e1724; font-family: Georgia, 'Times New Roman', serif; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+  .hud {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; z-index: 10;
+    background: rgba(246, 236, 218, 0.94); color: #362229;
+    padding: 7px 14px; border-radius: 999px;
+    border: 2px solid #96725a; box-shadow: 0 6px 22px rgba(10, 5, 18, 0.45);
+    user-select: none;
+  }
+  .hud button {
+    appearance: none; border: 1.5px solid #8a644e; background: #fff7ea; color: #3a2228;
+    font: 600 14px/1 Georgia, serif; padding: 7px 13px; border-radius: 999px;
+    cursor: pointer; transition: transform .12s ease, background .15s ease;
+  }
+  .hud button:hover { background: #fdebd2; transform: translateY(-1px); }
+  .hud button:active { transform: translateY(0); }
+  .hud button.active { background: #9d3a4b; color: #fff6e8; border-color: #6b222e; }
+  .hud .label { font-size: 14px; font-weight: 700; min-width: 118px; text-align: center; letter-spacing: .02em; }
+</style>
+<script type="importmap">{ "imports": { "papercraft/": "./" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="hud">
+  <button id="prevBtn" title="Попередня сторінка (←)">← Назад</button>
+  <span class="label" id="pageLabel">Обкладинка</span>
+  <button id="nextBtn" title="Наступна сторінка (→)">Далі →</button>
+  <button id="autoBtn" title="Автоматичне гортання">▶ Авто</button>
+  <button id="foldBtn" title="Скласти / розкласти сторінку">Скласти</button>
+</div>
+<script type="module" src="./storybook.js"></script>
+</body>
+</html>
