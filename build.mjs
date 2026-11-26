@@ -18,7 +18,7 @@ function auditSize(dir) {
     const p = path.join(dir, entry);
     const st = fs.statSync(p);
     if (st.isDirectory()) auditSize(p);
-    else if (st.statSync(p).size >= MAX_BYTES) {
+    else if (st.size >= MAX_BYTES) {
       throw new Error(`Cloudflare 25 MiB limit exceeded: ${p}`);
     }
   }

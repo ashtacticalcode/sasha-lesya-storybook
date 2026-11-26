@@ -909,7 +909,7 @@ window.__papercraft = {
   buildMs: Math.round(performance.now() - T0),
   get page() { return currentPage; },
   get pieces() { return activePieces.length; },
-  setPage(idx) { goToPage(idx, true); render(); },
+  setPage(idx) { autoPlay = false; goToPage(idx, true); updateHud(); render(); },
   restart() { globalTime = 0; pageTime = 0; autoPlay = false; goToPage(Number(Q_.get('page')) || 0, true); },
   step(sec, fps = 60) {
     autoLoop = false;
