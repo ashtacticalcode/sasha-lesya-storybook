@@ -405,8 +405,8 @@ function artMilasha(seed = 60) {
   return makeSprite(pts, paint, { pxPerUnit: 58, seed });
 }
 
-// Builds both male characters (structured coat + trousers) and female characters (dress: true -> long cascading hair + flared A-line dress + waist sash + delicate boots)
-function artPerson({ coat, scarf, trousers, hair, hat = null, dress = false, trimCol = '#f3dfbe', seed = 70, scale = 1 } = {}) {
+// Builds male (coat + trousers), military (pixel camo uniform + tactical vest + cap + UA chevron), and female (flared dress + long hair) figures
+function artPerson({ coat, scarf, trousers, hair, hat = null, dress = false, military = false, trimCol = '#f3dfbe', seed = 70, scale = 1 } = {}) {
   const skin = '#f3dac0';
   const [pts, paint] = P2.drawnPiece((cx, ink) => {
     if (dress) {
@@ -476,6 +476,64 @@ function artPerson({ coat, scarf, trousers, hair, hat = null, dress = false, tri
         cx.fillStyle = ink(P2.shade(hat, -0.18)); D.rect(cx, -0.26 * scale, 2.43 * scale, 0.62 * scale, 0.09 * scale, 0.04 * scale);
         cx.fillStyle = ink('#d85d6b', 'print'); D.ell(cx, -0.22 * scale, 2.54 * scale, 0.065 * scale, 0.065 * scale);
       }
+    } else if (military) {
+      const camoBase = '#5b6847', camoDark = '#3c4731', camoTan = '#948d6b', vestCol = '#444f36';
+      // Combat trousers + sturdy tactical boots
+      cx.fillStyle = ink(camoBase);
+      D.rect(cx, -0.24 * scale, 0.20 * scale, 0.21 * scale, 0.72 * scale, 0.05 * scale);
+      D.rect(cx, 0.03 * scale, 0.20 * scale, 0.21 * scale, 0.72 * scale, 0.05 * scale);
+      cx.fillStyle = ink(camoDark, 'print');
+      D.rect(cx, -0.22 * scale, 0.42 * scale, 0.10 * scale, 0.14 * scale, 0.02 * scale);
+      D.rect(cx, 0.08 * scale, 0.56 * scale, 0.11 * scale, 0.14 * scale, 0.02 * scale);
+      cx.fillStyle = ink(camoTan, 'print');
+      D.rect(cx, -0.13 * scale, 0.62 * scale, 0.09 * scale, 0.12 * scale, 0.02 * scale);
+      D.rect(cx, 0.05 * scale, 0.34 * scale, 0.10 * scale, 0.12 * scale, 0.02 * scale);
+      cx.fillStyle = ink('#342a21');
+      D.rect(cx, -0.26 * scale, 0, 0.24 * scale, 0.24 * scale, 0.05 * scale);
+      D.rect(cx, 0.02 * scale, 0, 0.24 * scale, 0.24 * scale, 0.05 * scale);
+
+      // Military field jacket + pixel camo patches + sleeves + hands
+      cx.fillStyle = ink(camoBase);
+      D.rect(cx, -0.39 * scale, 0.80 * scale, 0.78 * scale, 1.14 * scale, 0.16 * scale);
+      D.rect(cx, -0.54 * scale, 1.08 * scale, 0.19 * scale, 0.74 * scale, 0.07 * scale);
+      D.rect(cx, 0.35 * scale, 1.08 * scale, 0.19 * scale, 0.74 * scale, 0.07 * scale);
+      cx.fillStyle = ink(camoDark, 'print');
+      D.rect(cx, -0.51 * scale, 1.46 * scale, 0.12 * scale, 0.18 * scale, 0.02 * scale);
+      D.rect(cx, 0.38 * scale, 1.22 * scale, 0.12 * scale, 0.16 * scale, 0.02 * scale);
+      D.rect(cx, -0.34 * scale, 0.86 * scale, 0.18 * scale, 0.16 * scale, 0.02 * scale);
+      cx.fillStyle = ink(camoTan, 'print');
+      D.rect(cx, -0.50 * scale, 1.18 * scale, 0.11 * scale, 0.14 * scale, 0.02 * scale);
+      D.rect(cx, 0.39 * scale, 1.50 * scale, 0.11 * scale, 0.14 * scale, 0.02 * scale);
+      D.rect(cx, 0.16 * scale, 0.86 * scale, 0.16 * scale, 0.15 * scale, 0.02 * scale);
+      cx.fillStyle = ink(skin);
+      D.ell(cx, -0.44 * scale, 1.04 * scale, 0.08 * scale, 0.08 * scale);
+      D.ell(cx, 0.44 * scale, 1.04 * scale, 0.08 * scale, 0.08 * scale);
+
+      // Tactical plate carrier vest + utility pouches + belt
+      cx.fillStyle = ink(vestCol, 'print');
+      D.rect(cx, -0.29 * scale, 1.04 * scale, 0.58 * scale, 0.80 * scale, 0.08 * scale);
+      cx.fillStyle = ink('#323a29', 'print');
+      D.rect(cx, -0.38 * scale, 0.94 * scale, 0.76 * scale, 0.10 * scale, 0.02 * scale);
+      cx.fillStyle = ink('#535f42', 'print');
+      D.rect(cx, -0.24 * scale, 1.10 * scale, 0.20 * scale, 0.22 * scale, 0.03 * scale);
+      D.rect(cx, 0.04 * scale, 1.10 * scale, 0.20 * scale, 0.22 * scale, 0.03 * scale);
+      D.rect(cx, -0.22 * scale, 1.44 * scale, 0.44 * scale, 0.18 * scale, 0.03 * scale);
+      // Small Ukrainian flag chevron patch on left shoulder sleeve & chest
+      cx.fillStyle = ink('#2b6cb8', 'print'); D.rect(cx, -0.50 * scale, 1.66 * scale, 0.12 * scale, 0.06 * scale, 0.01 * scale);
+      cx.fillStyle = ink('#f0c846', 'print'); D.rect(cx, -0.50 * scale, 1.60 * scale, 0.12 * scale, 0.06 * scale, 0.01 * scale);
+      cx.fillStyle = ink('#2b6cb8', 'print'); D.rect(cx, 0.05 * scale, 1.54 * scale, 0.14 * scale, 0.045 * scale, 0.01 * scale);
+      cx.fillStyle = ink('#f0c846', 'print'); D.rect(cx, 0.05 * scale, 1.495 * scale, 0.14 * scale, 0.045 * scale, 0.01 * scale);
+
+      // Head, warm expression & military kepi field cap with visor brim
+      cx.fillStyle = ink(skin); D.ell(cx, 0, 2.24 * scale, 0.33 * scale, 0.34 * scale);
+      cx.fillStyle = ink(hair, 'print'); D.rect(cx, -0.28 * scale, 2.34 * scale, 0.56 * scale, 0.11 * scale, 0.04 * scale);
+      cx.fillStyle = ink('#261510', 'print'); D.ell(cx, -0.11 * scale, 2.22 * scale, 0.038 * scale, 0.046 * scale); D.ell(cx, 0.11 * scale, 2.22 * scale, 0.038 * scale, 0.046 * scale);
+      cx.fillStyle = ink('#d89378', 'print'); D.ell(cx, -0.17 * scale, 2.13 * scale, 0.048 * scale, 0.028 * scale); D.ell(cx, 0.17 * scale, 2.13 * scale, 0.048 * scale, 0.028 * scale);
+      cx.fillStyle = ink('#8d4133', 'print'); D.rect(cx, -0.06 * scale, 2.05 * scale, 0.12 * scale, 0.028 * scale, 0.014 * scale);
+      // Military kepi cap + visor + gold emblem dot
+      cx.fillStyle = ink(camoBase); D.rect(cx, -0.33 * scale, 2.43 * scale, 0.66 * scale, 0.25 * scale, 0.07 * scale);
+      cx.fillStyle = ink(camoDark); D.rect(cx, -0.38 * scale, 2.38 * scale, 0.76 * scale, 0.09 * scale, 0.04 * scale);
+      cx.fillStyle = ink('#e8c35a', 'print'); D.ell(cx, 0, 2.56 * scale, 0.042 * scale, 0.052 * scale);
     } else {
       cx.fillStyle = ink(trousers); D.rect(cx, -0.22 * scale, 0, 0.18 * scale, 0.78 * scale, 0.05 * scale); D.rect(cx, 0.04 * scale, 0, 0.18 * scale, 0.78 * scale, 0.05 * scale);
       cx.fillStyle = ink('#3a251d'); D.rect(cx, -0.24 * scale, 0, 0.22 * scale, 0.18 * scale, 0.05 * scale); D.rect(cx, 0.02 * scale, 0, 0.22 * scale, 0.18 * scale, 0.05 * scale);
@@ -495,8 +553,67 @@ function artPerson({ coat, scarf, trousers, hair, hat = null, dress = false, tri
         cx.fillStyle = ink(hat); D.ell(cx, 0, 2.75 * scale, 0.06 * scale, 0.05 * scale);
       }
     }
-  }, { w: 1.5 * scale, h: 3.1 * scale, name: dress ? 'lesya' : 'person' });
+  }, { w: 1.55 * scale, h: 3.1 * scale, name: dress ? 'lesya' : military ? 'sasha' : 'person' });
   return makeSprite(pts, paint, { pxPerUnit: 54, seed });
+}
+
+// Hand-cut papercraft KIA Sorento SUV parked near the houses (sculpted roofline, silver C-pillar shark-fin, tiger-nose grille, LED lights)
+function artKiaSorento(seed = 65) {
+  const body = '#465466', bodyLight = '#66778c', cladding = '#272c34', glass = '#243042', glassShine = '#8ca6bf';
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    // Lower SUV body & muscular bumper sill (facing right: nose at +x, rear at -x)
+    cx.fillStyle = ink(cladding);
+    D.rect(cx, -1.78, 0.24, 3.56, 0.26, 0.08);
+    cx.fillStyle = ink(body);
+    D.poly(cx, [
+      [-1.76, 0.42], [-1.72, 1.06], [-1.52, 1.56], [-0.95, 1.66], [0.22, 1.66],
+      [0.86, 1.14], [1.62, 1.06], [1.78, 0.86], [1.78, 0.40],
+    ]);
+    // Sleek metallic roof rails
+    cx.fillStyle = ink('#bfc8d4');
+    D.rect(cx, -1.36, 1.63, 1.52, 0.10, 0.03);
+    // Sunlit upper shoulder crease highlight
+    cx.fillStyle = ink(bodyLight, 'print');
+    D.poly(cx, [[-1.66, 0.96], [1.56, 0.96], [1.64, 1.05], [-1.62, 1.07]]);
+    // Cabin greenhouse windows + signature KIA Sorento silver C-pillar shark-fin accent
+    cx.fillStyle = ink(glass, 'print');
+    D.poly(cx, [[-1.44, 1.12], [-1.30, 1.54], [0.16, 1.54], [0.70, 1.12]]);
+    cx.fillStyle = ink(glassShine, 'print');
+    D.poly(cx, [[-0.45, 1.16], [-0.25, 1.50], [-0.08, 1.50], [-0.28, 1.16]]);
+    D.poly(cx, [[0.10, 1.16], [0.30, 1.50], [0.46, 1.50], [0.26, 1.16]]);
+    cx.fillStyle = ink('#262d38', 'print');
+    D.rect(cx, -0.34, 1.11, 0.09, 0.44);
+    cx.fillStyle = ink('#cfd8e3', 'print');
+    D.poly(cx, [[-1.02, 1.11], [-0.88, 1.11], [-0.80, 1.28], [-0.96, 1.28]]);
+    // Door seams & silver door handles + side mirror
+    cx.fillStyle = ink('#2e3846', 'print');
+    D.rect(cx, -0.31, 0.44, 0.03, 0.66);
+    D.rect(cx, 0.56, 0.44, 0.03, 0.64);
+    cx.fillStyle = ink('#d8e0ea', 'print');
+    D.rect(cx, -0.58, 0.92, 0.16, 0.045, 0.02);
+    D.rect(cx, 0.14, 0.92, 0.16, 0.045, 0.02);
+    cx.fillStyle = ink(bodyLight, 'print');
+    D.ell(cx, 0.64, 1.11, 0.11, 0.075);
+
+    // Front tiger-nose grille, LED DRL headlight & vertical twin rear LED taillights
+    cx.fillStyle = ink('#1d222b', 'print');
+    D.rect(cx, 1.62, 0.50, 0.16, 0.36, 0.04);
+    cx.fillStyle = ink('#fff0b3', 'print');
+    D.rect(cx, 1.48, 0.82, 0.28, 0.13, 0.04);
+    cx.fillStyle = ink('#ffffff', 'print');
+    D.rect(cx, 1.58, 0.85, 0.14, 0.07, 0.02);
+    cx.fillStyle = ink('#e64b50', 'print');
+    D.rect(cx, -1.75, 0.78, 0.11, 0.32, 0.03);
+    D.rect(cx, -1.61, 0.80, 0.07, 0.26, 0.02);
+
+    // Bold SUV wheel arches, rubber tires & machined silver alloy rims (overlapping cladding cleanly)
+    for (const wx of [-1.06, 1.06]) {
+      cx.fillStyle = ink('#1d1c22'); D.ell(cx, wx, 0.36, 0.40, 0.36);
+      cx.fillStyle = ink('#c8d2de', 'print'); D.ell(cx, wx, 0.36, 0.23, 0.21);
+      cx.fillStyle = ink('#3b4350', 'print'); D.ell(cx, wx, 0.36, 0.09, 0.09);
+    }
+  }, { w: 3.8, h: 1.82, name: 'kia_sorento' });
+  return makeSprite(pts, paint, { pxPerUnit: 52, seed, glow: true });
 }
 
 function artHeartLayer(w, h, baseH, col, accent, glowCenter, seed) {
@@ -549,7 +666,8 @@ const SPR = {
   flowersB: artFlowerBed(54),
   bench: artBench(51),
   milasha: artMilasha(61),
-  sasha: artPerson({ coat: '#a66246', scarf: '#ecd8b6', trousers: '#363342', hair: '#3b2421', seed: 71, scale: 1.04 }),
+  kia: artKiaSorento(65),
+  sasha: artPerson({ hair: '#3b2421', military: true, seed: 71, scale: 1.05 }),
   lesya: artPerson({ coat: '#a84558', scarf: '#f0ca78', hair: '#693424', hat: '#f0dec0', dress: true, trimCol: '#f6e7cf', seed: 72, scale: 0.98 }),
   son1: artPerson({ coat: '#4c768d', scarf: '#f0cf7b', trousers: '#2e3445', hair: '#4a2b20', hat: '#d6784f', seed: 73, scale: 0.69 }),
   son2: artPerson({ coat: '#5e825a', scarf: '#e99d8b', trousers: '#2d333d', hair: '#6b3b27', hat: '#ebd59b', seed: 74, scale: 0.62 }),
@@ -837,7 +955,8 @@ const PAGES = [
       { id: 'tree1b', spr: SPR.treeA, x: 5.5, z: -4.0, sway: 0.7, delay: 0.24 },
       { id: 'house1', spr: SPR.houseA, x: -2.5, z: -2.9, sway: 0.05, delay: 0.34, smoke: [-3.5, 4.8, -2.9], glows: [[-2.0, 1.3, 1.4], [-3.1, 2.2, 1.2], [-2.0, 2.2, 1.2]] },
       { id: 'house1b', spr: SPR.houseCafe, x: 3.1, z: -3.2, sway: 0.05, delay: 0.42, smoke: [2.0, 5.0, -3.2], glows: [[3.6, 1.4, 1.4], [2.4, 2.3, 1.2], [3.6, 2.3, 1.2]] },
-      { id: 'fence1a', spr: SPR.fence, x: -5.0, z: -1.3, sway: 0.05, delay: 0.48 },
+      { id: 'kia1', spr: SPR.kia, x: -3.9, z: -1.45, sway: 0.03, delay: 0.46, glows: [[-2.35, 0.85, 1.75]] },
+      { id: 'fence1a', spr: SPR.fence, x: 4.9, z: -1.35, sway: 0.05, delay: 0.48 },
       { id: 'lamp1a', spr: SPR.lampDouble, x: 0.3, z: -1.7, sway: 0.1, delay: 0.52, glows: [[-0.25, 2.9, 2.4], [0.85, 2.9, 2.4]] },
       { id: 'lamp1b', spr: SPR.lamp, x: -4.6, z: -0.4, sway: 0.1, delay: 0.58, glows: [[-4.6, 3.0, 2.2]] },
       { id: 'lamp1c', spr: SPR.lamp, x: 4.8, z: -0.4, sway: 0.1, delay: 0.64, glows: [[4.8, 3.0, 2.2]] },
@@ -864,10 +983,11 @@ const PAGES = [
       { id: 'tree2b', spr: SPR.treeB, x: 5.5, z: -4.1, sway: 0.7, delay: 0.24 },
       { id: 'cafe2', spr: SPR.houseCafe, x: -2.8, z: -3.1, sway: 0.05, delay: 0.32, smoke: [-3.9, 5.0, -3.1], glows: [[-2.3, 1.4, 1.5], [-3.4, 2.3, 1.2]] },
       { id: 'house2', spr: SPR.houseSlate, x: 2.9, z: -3.1, sway: 0.05, delay: 0.38, smoke: [1.9, 4.9, -3.1], glows: [[3.3, 1.3, 1.4], [2.2, 2.2, 1.2], [3.3, 2.2, 1.2]] },
+      { id: 'kia2', spr: SPR.kia, x: 3.95, z: -1.55, flip: -1, sway: 0.03, delay: 0.42, glows: [[2.4, 0.85, 1.75]] },
       { id: 'lamp2m', spr: SPR.lampDouble, x: 0.0, z: -2.1, sway: 0.08, delay: 0.44, glows: [[-0.55, 2.9, 2.3], [0.55, 2.9, 2.3]] },
       { id: 'lamp2a', spr: SPR.lamp, x: -4.7, z: -0.7, sway: 0.1, delay: 0.50, glows: [[-4.7, 3.0, 2.2]] },
       { id: 'lamp2b', spr: SPR.lamp, x: 4.7, z: -0.7, sway: 0.1, delay: 0.56, glows: [[4.7, 3.0, 2.2]] },
-      { id: 'fence2', spr: SPR.fence, x: 5.2, z: -1.4, sway: 0.04, delay: 0.52 },
+      { id: 'fence2', spr: SPR.fence, x: -5.1, z: -1.4, sway: 0.04, delay: 0.52 },
       { id: 'bench2', spr: SPR.bench, x: -2.2, z: -0.8, sway: 0.04, delay: 0.62 },
       { id: 'bistro2', spr: SPR.bistro, x: 2.4, z: -0.7, sway: 0.05, delay: 0.68, glows: [[2.4, 1.35, 1.2]] },
       { id: 'bol2a', spr: SPR.bollard, x: -4.2, z: 1.9, sway: 0.05, delay: 0.72, glows: [[-4.2, 1.05, 1.0]] },
@@ -893,6 +1013,7 @@ const PAGES = [
       { id: 'tree3b', spr: SPR.treeA, x: 5.5, z: -4.2, sway: 0.7, delay: 0.22 },
       { id: 'house3a', spr: SPR.houseA, x: -4.4, z: -3.2, sway: 0.05, delay: 0.30, smoke: [-5.2, 4.7, -3.2], glows: [[-3.9, 1.4, 1.4], [-4.9, 2.2, 1.2]] },
       { id: 'house3b', spr: SPR.houseCafe, x: 4.4, z: -3.1, sway: 0.05, delay: 0.35, smoke: [3.3, 5.0, -3.1], glows: [[4.8, 1.4, 1.4], [3.8, 2.3, 1.2]] },
+      { id: 'kia3', spr: SPR.kia, x: -4.3, z: -1.55, sway: 0.03, delay: 0.39, glows: [[-2.75, 0.85, 1.65]] },
       { id: 'arch3', spr: SPR.arch, x: 0.0, z: -2.9, sway: 0.05, delay: 0.42, glows: [[-2.0, 4.9, 1.4], [0, 5.9, 1.6], [2.0, 4.9, 1.4]] },
       { id: 'heart0', spr: SPR.heart[0], x: 0.0, z: -2.35, sway: 0.08, delay: 1.65 },
       { id: 'heart1', spr: SPR.heart[1], x: 0.0, z: -2.05, sway: 0.10, delay: 1.82 },
@@ -925,6 +1046,7 @@ const PAGES = [
       { id: 'tree4b', spr: SPR.treeB, x: 5.5, z: -4.2, sway: 0.7, delay: 0.24 },
       { id: 'house4a', spr: SPR.houseCafe, x: -4.4, z: -3.2, sway: 0.05, delay: 0.32, smoke: [-5.4, 5.0, -3.2], glows: [[-3.9, 1.4, 1.4], [-4.9, 2.3, 1.2]] },
       { id: 'house4b', spr: SPR.houseSlate, x: 4.4, z: -3.2, sway: 0.05, delay: 0.36, smoke: [3.4, 4.9, -3.2], glows: [[4.8, 1.4, 1.4], [3.7, 2.2, 1.2]] },
+      { id: 'kia4', spr: SPR.kia, x: -4.3, z: -1.55, sway: 0.03, delay: 0.40, glows: [[-2.75, 0.85, 1.65]] },
       { id: 'arch4', spr: SPR.arch, x: 0.0, z: -2.9, sway: 0.05, delay: 0.42, glows: [[-2.0, 4.9, 1.4], [0, 5.9, 1.6], [2.0, 4.9, 1.4]] },
       { id: 'heart4a', spr: SPR.heart[1], x: 0.0, z: -2.35, sway: 0.08, delay: 0.48 },
       { id: 'heart4b', spr: SPR.heart[2], x: 0.0, z: -2.05, sway: 0.10, delay: 0.58 },
