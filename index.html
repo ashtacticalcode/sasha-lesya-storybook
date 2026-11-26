@@ -50,6 +50,7 @@
 
   .hud button {
     appearance: none;
+    flex-shrink: 0;
     min-width: var(--target-size);
     min-height: var(--target-size);
     padding: 4px;
@@ -82,7 +83,11 @@
     align-items: center;
     gap: 2px;
     padding: 0 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
   }
+  .dots::-webkit-scrollbar { display: none; }
   .hud button.dot {
     border-color: transparent;
     background: transparent;
@@ -141,6 +146,8 @@
     <button class="dot" type="button" data-page="5" aria-label="П'ята сторінка"><span class="pip" aria-hidden="true"></span></button>
     <button class="dot" type="button" data-page="6" aria-label="Шоста сторінка"><span class="pip" aria-hidden="true"></span></button>
     <button class="dot" type="button" data-page="7" aria-label="Сьома сторінка"><span class="pip" aria-hidden="true"></span></button>
+    <button class="dot" type="button" data-page="8" aria-label="Восьма сторінка"><span class="pip" aria-hidden="true"></span></button>
+    <button class="dot" type="button" data-page="9" aria-label="Дев'ята сторінка"><span class="pip" aria-hidden="true"></span></button>
   </div>
 
   <button id="nextBtn" type="button" aria-label="Наступна сторінка">

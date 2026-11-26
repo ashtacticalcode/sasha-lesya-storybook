@@ -1054,6 +1054,162 @@ function artKettlebells(seed = 98) {
   return makeSprite(pts, paint, { pxPerUnit: 48, seed });
 }
 
+// Warm grandmother / Mom figure in floral headscarf (khustka), plum cardigan & embroidered folk apron
+function artMama(seed = 99, scale = 0.94) {
+  const skin = '#f2d7bc', skirt = '#4c6375', cardigan = '#8c4a5e', shawl = '#72394b', apron = '#f4e7d2', scarf = '#c44d56';
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink(skin);
+    D.rect(cx, -0.17 * scale, 0.18 * scale, 0.12 * scale, 0.42 * scale, 0.04 * scale);
+    D.rect(cx, 0.05 * scale, 0.18 * scale, 0.12 * scale, 0.42 * scale, 0.04 * scale);
+    cx.fillStyle = ink('#4c332c');
+    D.rect(cx, -0.20 * scale, 0, 0.17 * scale, 0.22 * scale, 0.05 * scale);
+    D.rect(cx, 0.03 * scale, 0, 0.17 * scale, 0.22 * scale, 0.05 * scale);
+
+    // Graceful midi skirt & crisp cream folk apron with red-gold border
+    cx.fillStyle = ink(skirt);
+    D.poly(cx, [[-0.25 * scale, 1.44 * scale], [0.25 * scale, 1.44 * scale], [0.56 * scale, 0.48 * scale], [-0.56 * scale, 0.48 * scale]]);
+    cx.fillStyle = ink(apron);
+    D.poly(cx, [[-0.22 * scale, 1.42 * scale], [0.22 * scale, 1.42 * scale], [0.36 * scale, 0.52 * scale], [-0.36 * scale, 0.52 * scale]]);
+    cx.fillStyle = ink('#c64658', 'print');
+    D.rect(cx, -0.32 * scale, 0.56 * scale, 0.64 * scale, 0.05 * scale, 0.01 * scale);
+    cx.fillStyle = ink('#e6ba64', 'print');
+    D.rect(cx, -0.30 * scale, 0.63 * scale, 0.60 * scale, 0.035 * scale, 0.01 * scale);
+
+    // Warm cardigan, shoulder shawl & welcoming outstretched arms
+    cx.fillStyle = ink(cardigan);
+    D.poly(cx, [[-0.31 * scale, 1.94 * scale], [0.31 * scale, 1.94 * scale], [0.25 * scale, 1.40 * scale], [-0.25 * scale, 1.40 * scale]]);
+    D.rect(cx, -0.50 * scale, 1.24 * scale, 0.22 * scale, 0.62 * scale, 0.09 * scale);
+    D.rect(cx, 0.28 * scale, 1.24 * scale, 0.22 * scale, 0.62 * scale, 0.09 * scale);
+    cx.fillStyle = ink(skin);
+    D.ell(cx, -0.42 * scale, 1.21 * scale, 0.08 * scale, 0.08 * scale);
+    D.ell(cx, 0.42 * scale, 1.21 * scale, 0.08 * scale, 0.08 * scale);
+    cx.fillStyle = ink(shawl, 'print');
+    D.poly(cx, [[-0.34 * scale, 1.96 * scale], [0.34 * scale, 1.96 * scale], [0.22 * scale, 1.56 * scale], [-0.22 * scale, 1.56 * scale]]);
+
+    // Floral Ukrainian headscarf framing silver hair + kind smiling spectacled face
+    cx.fillStyle = ink(scarf);
+    D.ell(cx, 0, 2.24 * scale, 0.42 * scale, 0.40 * scale);
+    D.poly(cx, [[-0.30 * scale, 2.02 * scale], [0.30 * scale, 2.02 * scale], [0.06 * scale, 1.78 * scale], [-0.06 * scale, 1.78 * scale]]);
+    cx.fillStyle = ink(skin); D.ell(cx, 0, 2.21 * scale, 0.29 * scale, 0.30 * scale);
+    cx.fillStyle = ink('#d4d0ce', 'print');
+    D.ell(cx, -0.14 * scale, 2.43 * scale, 0.16 * scale, 0.09 * scale, -0.2);
+    D.ell(cx, 0.14 * scale, 2.43 * scale, 0.16 * scale, 0.09 * scale, 0.2);
+    // Warm spectacles, eyes, rosy cheeks & kind smile
+    cx.fillStyle = ink('#261510', 'print');
+    D.ell(cx, -0.10 * scale, 2.21 * scale, 0.032 * scale, 0.038 * scale);
+    D.ell(cx, 0.10 * scale, 2.21 * scale, 0.032 * scale, 0.038 * scale);
+    cx.fillStyle = ink('#6e503d', 'print');
+    D.rect(cx, -0.19 * scale, 2.26 * scale, 0.38 * scale, 0.02 * scale, 0.01 * scale);
+    cx.fillStyle = ink('#e59488', 'print');
+    D.ell(cx, -0.16 * scale, 2.13 * scale, 0.05 * scale, 0.03 * scale);
+    D.ell(cx, 0.16 * scale, 2.13 * scale, 0.05 * scale, 0.03 * scale);
+    cx.fillStyle = ink('#b8525d', 'print');
+    D.ell(cx, 0, 2.04 * scale, 0.065 * scale, 0.025 * scale);
+    // Tiny folk floral dots on headscarf
+    for (const [fx, fy, fc] of [[-0.32, 2.28, '#f5d98a'], [0.32, 2.28, '#f5e6cf'], [-0.26, 2.06, '#f5e6cf'], [0.26, 2.06, '#f5d98a']]) {
+      cx.fillStyle = ink(fc, 'print'); D.ell(cx, fx * scale, fy * scale, 0.045 * scale, 0.045 * scale);
+    }
+  }, { w: 1.55 * scale, h: 3.0 * scale, name: 'mama' });
+  return makeSprite(pts, paint, { pxPerUnit: 54, seed });
+}
+
+// Long abundant festive feast table (embroidered tablecloth, korovai, platters, jugs, toast glasses & glowing candles)
+function artFeastTable(seed = 100) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    // Timber legs anchored to y=0 + cream folk-embroidered tablecloth
+    cx.fillStyle = ink('#5c3a28');
+    D.rect(cx, -3.90, 0, 0.24, 0.96, 0.04);
+    D.rect(cx, 3.66, 0, 0.24, 0.96, 0.04);
+    D.rect(cx, -0.16, 0, 0.32, 0.56, 0.04);
+    cx.fillStyle = ink('#f6ead5');
+    D.rect(cx, -4.08, 0.34, 8.16, 0.76, 0.08);
+    // Embroidered Ukrainian crimson & gold trim skirt along tablecloth bottom
+    cx.fillStyle = ink('#c64658', 'print'); D.rect(cx, -4.02, 0.40, 8.04, 0.075, 0.02);
+    cx.fillStyle = ink('#e6ba64', 'print'); D.rect(cx, -4.02, 0.50, 8.04, 0.045, 0.01);
+    cx.fillStyle = ink('#e8d5b8', 'print'); D.rect(cx, -4.12, 1.00, 8.24, 0.11, 0.04);
+
+    // Platters, bowls, braided central korovai bread & ceramic jugs anchored on tabletop (y=1.04)
+    for (const [px, prx, pry, pcol] of [
+      [-3.15, 0.42, 0.14, '#e69b7b'], [-1.85, 0.46, 0.15, '#6d915c'],
+      [1.85, 0.46, 0.15, '#b8434a'], [3.15, 0.42, 0.14, '#f0ca78'],
+    ]) {
+      cx.fillStyle = ink('#dfd2be'); D.rect(cx, px - prx, 1.05, prx * 2, 0.09, 0.03);
+      cx.fillStyle = ink(pcol); D.ell(cx, px, 1.15, prx * 0.82, pry);
+    }
+    // Central golden braided korovai pie
+    cx.fillStyle = ink('#dfd2be'); D.rect(cx, -0.62, 1.05, 1.24, 0.10, 0.03);
+    cx.fillStyle = ink('#d99c4e'); D.ell(cx, 0, 1.23, 0.54, 0.25);
+    cx.fillStyle = ink('#f2ca78', 'print'); D.ell(cx, 0, 1.29, 0.36, 0.12);
+
+    // Ceramic jugs & golden toast glasses
+    for (const jx of [-1.05, 1.05]) {
+      cx.fillStyle = ink('#52758a'); D.rect(cx, jx - 0.14, 1.05, 0.28, 0.40, 0.08);
+    }
+    for (const gx of [-3.65, -2.55, -1.42, 1.42, 2.55, 3.65]) {
+      cx.fillStyle = ink('#f5df96'); D.rect(cx, gx - 0.06, 1.05, 0.12, 0.22, 0.03);
+    }
+
+    // Three warm glowing brass celebration candles
+    for (const cxPos of [-2.40, 0.0, 2.40]) {
+      cx.fillStyle = ink('#d49a42'); D.rect(cx, cxPos - 0.09, 1.05, 0.18, 0.14, 0.03);
+      cx.fillStyle = ink('#fff4dc'); D.rect(cx, cxPos - 0.05, 1.16, 0.10, 0.30, 0.02);
+      cx.fillStyle = ink('#fff1b0', 'print'); D.ell(cx, cxPos, 1.54, 0.08, 0.13);
+    }
+  }, { w: 8.6, h: 1.95, name: 'feast_table' });
+  return makeSprite(pts, paint, { pxPerUnit: 46, seed, glow: true });
+}
+
+// Celebratory family/friend guest raising a golden toast glass
+function artGuest({ coat, scarf, hair, dress = false, seed = 101, scale = 0.98 } = {}) {
+  const skin = '#f2d7bc';
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    if (dress) {
+      cx.fillStyle = ink(P2.shade(hair, -0.08));
+      D.ell(cx, -0.24 * scale, 1.98 * scale, 0.18 * scale, 0.40 * scale, -0.14);
+      D.ell(cx, 0.24 * scale, 1.98 * scale, 0.18 * scale, 0.40 * scale, 0.14);
+      cx.fillStyle = ink(skin);
+      D.rect(cx, -0.16 * scale, 0.18 * scale, 0.11 * scale, 0.52 * scale, 0.04 * scale);
+      D.rect(cx, 0.05 * scale, 0.18 * scale, 0.11 * scale, 0.52 * scale, 0.04 * scale);
+      cx.fillStyle = ink('#4c2630');
+      D.rect(cx, -0.19 * scale, 0, 0.15 * scale, 0.21 * scale, 0.05 * scale);
+      D.rect(cx, 0.04 * scale, 0, 0.15 * scale, 0.21 * scale, 0.05 * scale);
+      cx.fillStyle = ink(coat);
+      D.poly(cx, [[-0.22 * scale, 1.46 * scale], [0.22 * scale, 1.46 * scale], [0.58 * scale, 0.54 * scale], [-0.58 * scale, 0.54 * scale]]);
+      D.poly(cx, [[-0.27 * scale, 1.92 * scale], [0.27 * scale, 1.92 * scale], [0.22 * scale, 1.42 * scale], [-0.22 * scale, 1.42 * scale]]);
+      cx.fillStyle = ink(scarf, 'print'); D.rect(cx, -0.23 * scale, 1.40 * scale, 0.46 * scale, 0.10 * scale, 0.03 * scale);
+    } else {
+      cx.fillStyle = ink('#2d313d');
+      D.rect(cx, -0.22 * scale, 0.16 * scale, 0.18 * scale, 0.68 * scale, 0.05 * scale);
+      D.rect(cx, 0.04 * scale, 0.16 * scale, 0.18 * scale, 0.68 * scale, 0.05 * scale);
+      cx.fillStyle = ink('#3a251d');
+      D.rect(cx, -0.24 * scale, 0, 0.22 * scale, 0.18 * scale, 0.05 * scale);
+      D.rect(cx, 0.02 * scale, 0, 0.22 * scale, 0.18 * scale, 0.05 * scale);
+      cx.fillStyle = ink(coat); D.rect(cx, -0.37 * scale, 0.72 * scale, 0.74 * scale, 1.20 * scale, 0.18 * scale);
+      cx.fillStyle = ink(scarf, 'print'); D.poly(cx, [[-0.24 * scale, 1.92 * scale], [0.24 * scale, 1.92 * scale], [0.16 * scale, 1.66 * scale], [-0.16 * scale, 1.66 * scale]]);
+    }
+    // Left arm down, right arm raised in festive toast holding golden glass
+    cx.fillStyle = ink(coat);
+    D.rect(cx, -0.50 * scale, 1.12 * scale, 0.18 * scale, 0.64 * scale, 0.07 * scale);
+    D.poly(cx, [[0.24 * scale, 1.90 * scale], [0.36 * scale, 1.72 * scale], [0.64 * scale, 2.02 * scale], [0.50 * scale, 2.18 * scale]]);
+    cx.fillStyle = ink(skin);
+    D.ell(cx, -0.42 * scale, 1.08 * scale, 0.08 * scale, 0.08 * scale);
+    D.ell(cx, 0.56 * scale, 2.08 * scale, 0.08 * scale, 0.08 * scale);
+    cx.fillStyle = ink('#f5df96');
+    D.rect(cx, 0.49 * scale, 2.06 * scale, 0.15 * scale, 0.26 * scale, 0.04 * scale);
+
+    cx.fillStyle = ink(skin); D.ell(cx, 0, 2.24 * scale, 0.31 * scale, 0.32 * scale);
+    cx.fillStyle = ink(hair, 'print'); D.rect(cx, -0.27 * scale, 2.36 * scale, 0.54 * scale, 0.13 * scale, 0.05 * scale);
+    cx.fillStyle = ink('#261510', 'print');
+    D.ell(cx, -0.10 * scale, 2.22 * scale, 0.036 * scale, 0.044 * scale);
+    D.ell(cx, 0.10 * scale, 2.22 * scale, 0.036 * scale, 0.044 * scale);
+    cx.fillStyle = ink('#d89378', 'print');
+    D.ell(cx, -0.17 * scale, 2.13 * scale, 0.048 * scale, 0.028 * scale);
+    D.ell(cx, 0.17 * scale, 2.13 * scale, 0.048 * scale, 0.028 * scale);
+    cx.fillStyle = ink('#8d4133', 'print'); D.rect(cx, -0.06 * scale, 2.05 * scale, 0.12 * scale, 0.026 * scale, 0.012 * scale);
+  }, { w: 1.65 * scale, h: 3.05 * scale, name: 'guest' });
+  return makeSprite(pts, paint, { pxPerUnit: 52, seed });
+}
+
 function artHeartLayer(w, h, baseH, col, accent, glowCenter, seed) {
   // Sweep smoothly from bottom-left flank (-0.84*PI) up left lobe, over top cleft, down right lobe to bottom-right flank (+0.84*PI), anchored flat to y=0
   const pts = [[-w * 0.08, 0]];
@@ -1130,6 +1286,13 @@ const SPR = {
   lesya: artPerson({ coat: '#a84558', scarf: '#f0ca78', hair: '#693424', hat: '#f0dec0', dress: true, trimCol: '#f6e7cf', seed: 72, scale: 0.98 }),
   son1: artPerson({ coat: '#466c82', scarf: '#e9cc84', trousers: '#2c3242', hair: '#4a2b20', seed: 73, scale: 1.01 }),
   son2: artPerson({ coat: '#547353', scarf: '#e6b89c', trousers: '#2b313b', hair: '#5d3524', seed: 74, scale: 0.97 }),
+  mama: artMama(99, 0.94),
+  feastTable: artFeastTable(100),
+  guestA: artGuest({ coat: '#c4834b', scarf: '#f2e0be', hair: '#452b21', dress: false, seed: 101, scale: 1.01 }),
+  guestB: artGuest({ coat: '#4c7b7e', scarf: '#f3d284', hair: '#5a3222', dress: true, seed: 102, scale: 0.96 }),
+  guestC: artGuest({ coat: '#8a3e4d', scarf: '#eed8b6', hair: '#382520', dress: false, seed: 103, scale: 1.00 }),
+  guestD: artGuest({ coat: '#8c628a', scarf: '#f4d992', hair: '#6b3e28', dress: true, seed: 104, scale: 0.95 }),
+  guestE: artGuest({ coat: '#546b84', scarf: '#e6b88e', hair: '#4d3626', dress: false, seed: 105, scale: 0.99 }),
   heart: [
     artHeartLayer(5.6, 5.2, 0.35, C.heartDeep, '#b64a5b', false, 81),
     artHeartLayer(4.6, 4.3, 0.52, C.heartMid, '#eba1a1', false, 82),
@@ -1841,9 +2004,11 @@ const SPREAD_GROUNDS = {
   5: makePortraitSpread(2, 202),
   6: makePortraitSpread(3, 203),
   7: makePortraitSpread(3, 204),
+  8: makePortraitSpread(1, 205),
+  9: makePortraitSpread(3, 206),
 };
 
-// ---- Storyboard Pages Definition (Purely Visual Cover + 7 Rich Pop-Up Pages) -----------------------------------
+// ---- Storyboard Pages Definition (Purely Visual Cover + 9 Rich Pop-Up Pages) -----------------------------------
 const PAGES = [
   { id: 0, kind: 'cover', items: [], garlands: [] },
   {
@@ -2037,6 +2202,64 @@ const PAGES = [
       { id: 'milasha4', spr: SPR.milasha, x: 3.90, z: 1.95, sway: 0.12, delay: 1.12, role: 'milasha_hop' },
     ],
   },
+  {
+    id: 8,
+    garlands: [[-4.4, 3.2, 4.6, 3.2]],
+    items: [
+      { id: 'tree8a', spr: SPR.treeA, x: -5.1, z: -4.1, sway: 0.7, delay: 0.18 },
+      { id: 'tree8b', spr: SPR.treeB, x: 5.2, z: -4.0, sway: 0.7, delay: 0.24 },
+      { id: 'house8', spr: SPR.houseA, x: 0.2, z: -2.9, sway: 0.05, delay: 0.32, smoke: [-0.8, 4.8, -2.9], glows: [[0.7, 1.3, 1.6], [-0.4, 2.2, 1.3], [0.7, 2.2, 1.3]] },
+      { id: 'kia8', spr: SPR.kia, x: -4.1, z: -1.35, sway: 0.03, delay: 0.40, glows: [[-2.55, 0.85, 1.65]] },
+      { id: 'fence8a', spr: SPR.fence, x: -4.8, z: -2.4, sway: 0.04, delay: 0.44 },
+      { id: 'fence8b', spr: SPR.fence, x: 4.5, z: -1.8, sway: 0.04, delay: 0.46 },
+      { id: 'lamp8a', spr: SPR.lamp, x: -2.6, z: -1.1, sway: 0.08, delay: 0.50, glows: [[-2.6, 3.0, 2.3]] },
+      { id: 'lamp8b', spr: SPR.lamp, x: 3.1, z: -1.1, sway: 0.08, delay: 0.54, glows: [[3.1, 3.0, 2.3]] },
+      { id: 'bench8', spr: SPR.bench, x: 3.7, z: 0.15, sway: 0.04, delay: 0.60 },
+      { id: 'wheat8a', spr: SPR.wheatA, x: -5.0, z: 0.55, sway: 0.45, delay: 0.64 },
+      { id: 'bush8b', spr: SPR.bushB, x: 5.2, z: 0.75, sway: 0.45, delay: 0.68 },
+      { id: 'sasha8', spr: SPR.sasha, x: -2.6, z: 1.42, sway: 0.10, delay: 0.85, role: 'sasha_greet_mama' },
+      { id: 'mama8', spr: SPR.mama, x: 0.85, z: 1.42, flip: -1, sway: 0.10, delay: 0.92, role: 'mama_greet' },
+      { id: 'milasha8', spr: SPR.milasha, x: 2.35, z: 1.95, sway: 0.12, delay: 1.05, role: 'milasha_hop' },
+      { id: 'flw8a', spr: SPR.flowersA, x: -4.5, z: 2.15, sway: 0.2, delay: 0.74 },
+      { id: 'flw8b', spr: SPR.flowersB, x: 4.6, z: 2.15, sway: 0.2, delay: 0.78 },
+      { id: 'flw8c', spr: SPR.flowersB, x: -2.5, z: 3.1, sway: 0.2, delay: 0.82 },
+      { id: 'flw8d', spr: SPR.flowersA, x: 2.5, z: 3.1, sway: 0.2, delay: 0.86 },
+      { id: 'bol8a', spr: SPR.bollard, x: -1.6, z: 3.4, sway: 0.04, delay: 0.88, glows: [[-1.6, 1.05, 1.1]] },
+      { id: 'bol8b', spr: SPR.bollard, x: 1.6, z: 3.4, sway: 0.04, delay: 0.90, glows: [[1.6, 1.05, 1.1]] },
+    ],
+  },
+  {
+    id: 9,
+    garlands: [[-5.2, 3.6, 5.2, 3.4], [-4.8, 3.0, 4.8, 3.7]],
+    items: [
+      { id: 'tree9a', spr: SPR.treeA, x: -5.5, z: -4.3, sway: 0.7, delay: 0.16 },
+      { id: 'tree9b', spr: SPR.treeB, x: 5.5, z: -4.2, sway: 0.7, delay: 0.20 },
+      { id: 'house9a', spr: SPR.houseCafe, x: -4.4, z: -3.2, sway: 0.05, delay: 0.26, smoke: [-5.4, 5.0, -3.2], glows: [[-3.9, 1.4, 1.4], [-4.9, 2.3, 1.2]] },
+      { id: 'house9b', spr: SPR.houseSlate, x: 4.4, z: -3.2, sway: 0.05, delay: 0.30, smoke: [3.4, 4.9, -3.2], glows: [[4.8, 1.4, 1.4], [3.7, 2.2, 1.2]] },
+      { id: 'arch9', spr: SPR.arch, x: 0.0, z: -2.9, sway: 0.05, delay: 0.34, glows: [[-2.0, 4.9, 1.5], [0, 5.9, 1.8], [2.0, 4.9, 1.5]] },
+      { id: 'kia9', spr: SPR.kia, x: -4.3, z: -1.65, sway: 0.03, delay: 0.38, glows: [[-2.75, 0.85, 1.6]] },
+      { id: 'lamp9a', spr: SPR.lamp, x: -3.6, z: -0.9, sway: 0.08, delay: 0.42, glows: [[-3.6, 3.0, 2.4]] },
+      { id: 'lamp9b', spr: SPR.lamp, x: 3.6, z: -0.9, sway: 0.08, delay: 0.46, glows: [[3.6, 3.0, 2.4]] },
+      { id: 'bush9a', spr: SPR.bushA, x: -5.5, z: 0.2, sway: 0.45, delay: 0.50 },
+      { id: 'bush9b', spr: SPR.bushB, x: 5.5, z: 0.2, sway: 0.45, delay: 0.52 },
+      { id: 'guest9b', spr: SPR.guestB, x: -3.55, z: 0.96, sway: 0.12, delay: 0.64, role: 'toast_bob' },
+      { id: 'son9a', spr: SPR.son1, x: -2.25, z: 0.92, sway: 0.12, delay: 0.68, role: 'toast_bob' },
+      { id: 'sasha9', spr: SPR.sasha, x: -0.95, z: 0.90, sway: 0.12, delay: 0.72, role: 'toast_bob' },
+      { id: 'lesya9', spr: SPR.lesya, x: 0.35, z: 0.90, flip: -1, sway: 0.12, delay: 0.76, role: 'toast_bob' },
+      { id: 'mama9', spr: SPR.mama, x: 1.65, z: 0.92, flip: -1, sway: 0.12, delay: 0.80, role: 'mama_greet' },
+      { id: 'son9b', spr: SPR.son2, x: 2.95, z: 0.96, flip: -1, sway: 0.12, delay: 0.84, role: 'toast_bob' },
+      { id: 'feastTable9', spr: SPR.feastTable, x: 0.0, z: 1.48, sway: 0.02, delay: 0.88, glows: [[-2.4, 1.55, 1.5], [0.0, 1.62, 1.7], [2.4, 1.55, 1.5]] },
+      { id: 'guest9a', spr: SPR.guestA, x: -4.55, z: 1.68, sway: 0.12, delay: 0.94, role: 'toast_bob' },
+      { id: 'guest9c', spr: SPR.guestC, x: 4.55, z: 1.68, flip: -1, sway: 0.12, delay: 0.98, role: 'toast_bob' },
+      { id: 'guest9d', spr: SPR.guestD, x: -2.45, z: 2.35, sway: 0.12, delay: 1.02, role: 'toast_bob' },
+      { id: 'guest9e', spr: SPR.guestE, x: 2.25, z: 2.35, flip: -1, sway: 0.12, delay: 1.06, role: 'toast_bob' },
+      { id: 'milasha9', spr: SPR.milasha, x: 0.0, z: 2.45, sway: 0.12, delay: 1.12, role: 'milasha_hop' },
+      { id: 'flw9a', spr: SPR.flowersA, x: -4.6, z: 2.75, sway: 0.2, delay: 0.90 },
+      { id: 'flw9b', spr: SPR.flowersB, x: 4.6, z: 2.75, sway: 0.2, delay: 0.92 },
+      { id: 'bol9a', spr: SPR.bollard, x: -1.6, z: 3.45, sway: 0.04, delay: 1.14, glows: [[-1.6, 1.05, 1.1]] },
+      { id: 'bol9b', spr: SPR.bollard, x: 1.6, z: 3.45, sway: 0.04, delay: 1.16, glows: [[1.6, 1.05, 1.1]] },
+    ],
+  },
 ];
 
 // ---- Runtime State & Navigation Controls -------------------------------------------------------------------------
@@ -2194,6 +2417,16 @@ function step(dt) {
       p.y = Math.abs(Math.sin(pageTime * 3.2 + p.idNum)) * 0.08;
     } else if (p.role === 'boom_pulse') {
       p.y = Math.max(0, Math.sin(pageTime * 5.5 + p.baseX)) * 0.12;
+    } else if (p.role === 'sasha_greet_mama') {
+      const k = Math.min(1, moveT / 2.6);
+      p.x = -2.6 + k * 1.82;
+      p.y = Math.abs(Math.sin(moveT * 6.0)) * 0.11 * (k < 0.99 ? 1 : 0);
+      p.flip = 1;
+    } else if (p.role === 'mama_greet') {
+      p.y = Math.max(0, Math.sin(pageTime * 2.8)) * 0.06;
+      p.flip = -1;
+    } else if (p.role === 'toast_bob') {
+      p.y = Math.max(0, Math.sin(pageTime * 3.4 + p.idNum)) * 0.09;
     } else if (p.role === 'kia_drive') {
       const k = Math.min(1, moveT / 4.8);
       const ease = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
