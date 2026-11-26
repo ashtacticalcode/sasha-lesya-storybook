@@ -714,7 +714,7 @@ function drawCover(W, H) {
 
   g.fillStyle = '#3b1f27';
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `bold ${Math.round(bw * 0.11)}px Georgia, serif`;
+  g.font = `bold ${Math.round(bw * 0.086)}px Georgia, serif`;
   g.fillText('Саша + Леся', px + pw / 2, py + ph * 0.44);
   g.fillStyle = '#8b414d';
   g.font = `italic ${Math.round(bw * 0.044)}px Georgia, serif`;
