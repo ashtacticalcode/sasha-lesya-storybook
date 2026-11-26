@@ -877,6 +877,183 @@ function artExplosion(seed = 86) {
   return makeSprite(pts, paint, { pxPerUnit: 46, seed, glow: true });
 }
 
+// Athletic gym figure pressing a heavy barbell or flexing dumbbells
+function artGymLifter({ shirtCol, shortsCol, hairCol, barbell = false, dumbbells = false, accentUa = false, seed = 92, scale = 1.05 } = {}) {
+  const skin = '#f2d7bc';
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    // Sneakers + muscular legs + gym shorts
+    cx.fillStyle = ink('#262932');
+    D.rect(cx, -0.26 * scale, 0, 0.22 * scale, 0.22 * scale, 0.06 * scale);
+    D.rect(cx, 0.04 * scale, 0, 0.22 * scale, 0.22 * scale, 0.06 * scale);
+    cx.fillStyle = ink('#ebe3d5', 'print');
+    D.rect(cx, -0.26 * scale, 0, 0.22 * scale, 0.06 * scale, 0.02 * scale);
+    D.rect(cx, 0.04 * scale, 0, 0.22 * scale, 0.06 * scale, 0.02 * scale);
+    cx.fillStyle = ink(skin);
+    D.rect(cx, -0.24 * scale, 0.20 * scale, 0.19 * scale, 0.68 * scale, 0.05 * scale);
+    D.rect(cx, 0.05 * scale, 0.20 * scale, 0.19 * scale, 0.68 * scale, 0.05 * scale);
+    cx.fillStyle = ink(shortsCol);
+    D.rect(cx, -0.34 * scale, 0.72 * scale, 0.32 * scale, 0.50 * scale, 0.07 * scale);
+    D.rect(cx, 0.02 * scale, 0.72 * scale, 0.32 * scale, 0.50 * scale, 0.07 * scale);
+
+    // Athletic torso & fitted t-shirt
+    cx.fillStyle = ink(shirtCol);
+    D.poly(cx, [
+      [-0.36 * scale, 1.14 * scale], [0.36 * scale, 1.14 * scale],
+      [0.44 * scale, 1.98 * scale], [-0.44 * scale, 1.98 * scale],
+    ]);
+    if (accentUa) {
+      cx.fillStyle = ink('#2b6cb8', 'print'); D.rect(cx, 0.07 * scale, 1.72 * scale, 0.17 * scale, 0.055 * scale, 0.01 * scale);
+      cx.fillStyle = ink('#f0c846', 'print'); D.rect(cx, 0.07 * scale, 1.665 * scale, 0.17 * scale, 0.055 * scale, 0.01 * scale);
+    }
+
+    if (barbell) {
+      // Raised muscular arms gripping overhead Olympic barbell + crimson/iron weight plates
+      cx.fillStyle = ink(shirtCol);
+      D.poly(cx, [[-0.44 * scale, 1.98 * scale], [-0.30 * scale, 1.80 * scale], [-0.62 * scale, 2.02 * scale], [-0.52 * scale, 2.22 * scale]]);
+      D.poly(cx, [[0.44 * scale, 1.98 * scale], [0.30 * scale, 1.80 * scale], [0.62 * scale, 2.02 * scale], [0.52 * scale, 2.22 * scale]]);
+      cx.fillStyle = ink(skin);
+      D.rect(cx, -0.60 * scale, 2.04 * scale, 0.16 * scale, 0.70 * scale, 0.07 * scale);
+      D.rect(cx, 0.44 * scale, 2.04 * scale, 0.16 * scale, 0.70 * scale, 0.07 * scale);
+      cx.fillStyle = ink('#cfd8e3');
+      D.rect(cx, -1.24 * scale, 2.66 * scale, 2.48 * scale, 0.08 * scale, 0.03 * scale);
+      cx.fillStyle = ink(skin);
+      D.ell(cx, -0.52 * scale, 2.70 * scale, 0.095 * scale, 0.095 * scale);
+      D.ell(cx, 0.52 * scale, 2.70 * scale, 0.095 * scale, 0.095 * scale);
+      for (const side of [-1, 1]) {
+        cx.fillStyle = ink('#282c34');
+        D.rect(cx, side * 0.90 * scale - 0.09 * scale, 2.34 * scale, 0.18 * scale, 0.72 * scale, 0.05 * scale);
+        cx.fillStyle = ink('#b8434a');
+        D.rect(cx, side * 1.07 * scale - 0.07 * scale, 2.42 * scale, 0.14 * scale, 0.56 * scale, 0.04 * scale);
+      }
+    } else if (dumbbells) {
+      // Flexed bicep curl stance holding heavy iron dumbbells
+      cx.fillStyle = ink(shirtCol);
+      D.rect(cx, -0.58 * scale, 1.56 * scale, 0.22 * scale, 0.42 * scale, 0.08 * scale);
+      D.rect(cx, 0.36 * scale, 1.56 * scale, 0.22 * scale, 0.42 * scale, 0.08 * scale);
+      cx.fillStyle = ink(skin);
+      D.rect(cx, -0.66 * scale, 1.48 * scale, 0.26 * scale, 0.18 * scale, 0.07 * scale);
+      D.rect(cx, 0.40 * scale, 1.48 * scale, 0.26 * scale, 0.18 * scale, 0.07 * scale);
+      D.rect(cx, -0.68 * scale, 1.52 * scale, 0.17 * scale, 0.52 * scale, 0.07 * scale);
+      D.rect(cx, 0.51 * scale, 1.52 * scale, 0.17 * scale, 0.52 * scale, 0.07 * scale);
+      for (const sx of [-0.60, 0.60]) {
+        cx.fillStyle = ink('#cfd8e3');
+        D.rect(cx, (sx - 0.14) * scale, 2.00 * scale, 0.28 * scale, 0.07 * scale, 0.02 * scale);
+        cx.fillStyle = ink('#282c34');
+        D.rect(cx, (sx - 0.22) * scale, 1.84 * scale, 0.12 * scale, 0.38 * scale, 0.04 * scale);
+        D.rect(cx, (sx + 0.10) * scale, 1.84 * scale, 0.12 * scale, 0.38 * scale, 0.04 * scale);
+        cx.fillStyle = ink(skin);
+        D.ell(cx, sx * scale, 2.03 * scale, 0.085 * scale, 0.085 * scale);
+      }
+    }
+
+    // Athletic face & hair
+    cx.fillStyle = ink(skin); D.ell(cx, 0, 2.24 * scale, 0.32 * scale, 0.33 * scale);
+    cx.fillStyle = ink(hairCol, 'print'); D.rect(cx, -0.28 * scale, 2.36 * scale, 0.56 * scale, 0.15 * scale, 0.06 * scale);
+    cx.fillStyle = ink('#261510', 'print');
+    D.ell(cx, -0.10 * scale, 2.22 * scale, 0.038 * scale, 0.046 * scale);
+    D.ell(cx, 0.10 * scale, 2.22 * scale, 0.038 * scale, 0.046 * scale);
+    cx.fillStyle = ink('#d88c74', 'print');
+    D.ell(cx, -0.17 * scale, 2.13 * scale, 0.05 * scale, 0.03 * scale);
+    D.ell(cx, 0.17 * scale, 2.13 * scale, 0.05 * scale, 0.03 * scale);
+    cx.fillStyle = ink('#8d4133', 'print'); D.rect(cx, -0.06 * scale, 2.05 * scale, 0.12 * scale, 0.028 * scale, 0.014 * scale);
+  }, { w: (barbell ? 2.68 : dumbbells ? 1.98 : 1.55) * scale, h: (barbell ? 3.35 : 3.05) * scale, name: barbell ? 'sasha_gym' : 'friend_gym' });
+  return makeSprite(pts, paint, { pxPerUnit: 52, seed });
+}
+
+// Industrial power squat rack with pull-up bar & racked barbell
+function artSquatRack(seed = 94) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#2b2f38');
+    D.rect(cx, -1.38, 0, 2.76, 0.16, 0.04);
+    D.rect(cx, -1.16, 0.12, 0.18, 3.04, 0.03);
+    D.rect(cx, 0.98, 0.12, 0.18, 3.04, 0.03);
+    D.rect(cx, -1.24, 2.98, 2.48, 0.18, 0.04);
+    cx.fillStyle = ink('#444a58', 'print');
+    D.rect(cx, -1.04, 1.24, 2.08, 0.11, 0.02);
+    cx.fillStyle = ink('#cfd8e3');
+    D.rect(cx, -1.56, 2.12, 3.12, 0.09, 0.03);
+    for (const sx of [-1.42, 1.28]) {
+      cx.fillStyle = ink('#252930'); D.rect(cx, sx, 1.72, 0.15, 0.88, 0.04);
+      cx.fillStyle = ink('#b8434a'); D.rect(cx, sx < 0 ? sx - 0.11 : sx + 0.11, 1.80, 0.11, 0.72, 0.03);
+    }
+  }, { w: 3.5, h: 3.4, name: 'squat_rack' });
+  return makeSprite(pts, paint, { pxPerUnit: 42, seed });
+}
+
+// Bench press station with burgundy leather pad & loaded barbell
+function artWeightBench(seed = 95) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#2d313b');
+    D.rect(cx, -1.24, 0, 2.48, 0.15, 0.04);
+    D.rect(cx, -0.84, 0.12, 0.16, 1.38, 0.03);
+    D.rect(cx, 0.68, 0.12, 0.16, 1.38, 0.03);
+    D.rect(cx, -0.30, 0.12, 0.16, 0.58, 0.03);
+    D.rect(cx, 0.20, 0.12, 0.16, 0.58, 0.03);
+    cx.fillStyle = ink('#7c3940');
+    D.rect(cx, -1.06, 0.62, 2.12, 0.24, 0.07);
+    cx.fillStyle = ink('#cfd8e3');
+    D.rect(cx, -1.36, 1.36, 2.72, 0.08, 0.03);
+    for (const sx of [-1.24, 1.12]) {
+      cx.fillStyle = ink('#252930'); D.rect(cx, sx, 1.04, 0.14, 0.72, 0.04);
+      cx.fillStyle = ink('#d89b46'); D.rect(cx, sx < 0 ? sx - 0.09 : sx + 0.09, 1.12, 0.10, 0.56, 0.03);
+    }
+  }, { w: 3.1, h: 2.0, name: 'weight_bench' });
+  return makeSprite(pts, paint, { pxPerUnit: 46, seed });
+}
+
+// Two-tier steel dumbbell rack loaded with iron dumbbells
+function artDumbbellRack(seed = 96) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#303440');
+    D.rect(cx, -1.12, 0, 2.24, 0.14, 0.04);
+    D.rect(cx, -1.04, 0.12, 0.16, 0.94, 0.03);
+    D.rect(cx, 0.88, 0.12, 0.16, 0.94, 0.03);
+    D.rect(cx, -1.14, 0.44, 2.28, 0.12, 0.03);
+    D.rect(cx, -1.14, 0.88, 2.28, 0.12, 0.03);
+    for (const ry of [0.64, 1.08]) {
+      for (const rx of [-0.72, 0.0, 0.72]) {
+        cx.fillStyle = ink('#242730');
+        D.ell(cx, rx - 0.16, ry, 0.11, 0.14);
+        D.ell(cx, rx + 0.16, ry, 0.11, 0.14);
+        cx.fillStyle = ink('#cfd8e3', 'print');
+        D.rect(cx, rx - 0.14, ry - 0.04, 0.28, 0.08, 0.02);
+      }
+    }
+  }, { w: 2.6, h: 1.4, name: 'dumbbell_rack' });
+  return makeSprite(pts, paint, { pxPerUnit: 48, seed });
+}
+
+// Standing heavy boxing punching bag frame
+function artPunchBag(seed = 97) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#2c303a');
+    D.rect(cx, -0.74, 0, 1.48, 0.16, 0.04);
+    D.rect(cx, -0.66, 0.14, 0.16, 3.04, 0.03);
+    D.rect(cx, -0.66, 3.04, 0.96, 0.16, 0.04);
+    D.rect(cx, 0.08, 2.66, 0.10, 0.42, 0.02);
+    cx.fillStyle = ink('#8a3640');
+    D.rect(cx, -0.24, 0.92, 0.74, 1.82, 0.22);
+    cx.fillStyle = ink('#2b2226', 'print');
+    D.rect(cx, -0.24, 2.48, 0.74, 0.14, 0.03);
+    D.rect(cx, -0.24, 1.12, 0.74, 0.12, 0.03);
+  }, { w: 1.75, h: 3.35, name: 'punch_bag' });
+  return makeSprite(pts, paint, { pxPerUnit: 44, seed });
+}
+
+// Cluster of cast-iron kettlebells resting on a dark rubber mat
+function artKettlebells(seed = 98) {
+  const [pts, paint] = P2.drawnPiece((cx, ink) => {
+    cx.fillStyle = ink('#2b2f38'); D.rect(cx, -0.86, 0, 1.72, 0.16, 0.05);
+    for (const [kx, r, col] of [[-0.50, 0.24, '#2d313a'], [0.02, 0.28, '#b8434a'], [0.54, 0.22, '#d89b46']]) {
+      cx.fillStyle = ink('#22262e');
+      D.ell(cx, kx, 0.14 + r + 0.14, r * 0.65, r * 0.58);
+      cx.fillStyle = ink(col);
+      D.ell(cx, kx, 0.12 + r * 0.85, r, r * 0.92);
+    }
+  }, { w: 1.9, h: 0.96, name: 'kettlebells' });
+  return makeSprite(pts, paint, { pxPerUnit: 48, seed });
+}
+
 function artHeartLayer(w, h, baseH, col, accent, glowCenter, seed) {
   // Sweep smoothly from bottom-left flank (-0.84*PI) up left lobe, over top cleft, down right lobe to bottom-right flank (+0.84*PI), anchored flat to y=0
   const pts = [[-w * 0.08, 0]];
@@ -942,6 +1119,13 @@ const SPR = {
   target: artTargetStand(89),
   boomA: artExplosion(90),
   boomB: artExplosion(91),
+  sashaGym: artGymLifter({ shirtCol: '#5b6847', shortsCol: '#2e323c', hairCol: '#3b2421', barbell: true, accentUa: true, seed: 92, scale: 1.05 }),
+  friendGym: artGymLifter({ shirtCol: '#415c78', shortsCol: '#2b2e38', hairCol: '#4e2f22', dumbbells: true, seed: 93, scale: 1.04 }),
+  squatRack: artSquatRack(94),
+  weightBench: artWeightBench(95),
+  dumbbellRack: artDumbbellRack(96),
+  punchBag: artPunchBag(97),
+  kettlebells: artKettlebells(98),
   sasha: artPerson({ hair: '#3b2421', military: true, seed: 71, scale: 1.05 }),
   lesya: artPerson({ coat: '#a84558', scarf: '#f0ca78', hair: '#693424', hat: '#f0dec0', dress: true, trimCol: '#f6e7cf', seed: 72, scale: 0.98 }),
   son1: artPerson({ coat: '#466c82', scarf: '#e9cc84', trousers: '#2c3242', hair: '#4a2b20', seed: 73, scale: 1.01 }),
@@ -1526,20 +1710,160 @@ function makeTrainingSpread(seed) {
   return c;
 }
 
+// Loft Brick Gym spread backdrop for Page 1: brick wall, wall mirror, arched evening windows, pendant lamps & oak platform
+function makeGymSpread(seed) {
+  const W = 880, H = 1200;
+  const c = mk(W, H), x = c.getContext('2d'), r = P2.rng(seed);
+  const creaseY = H * 0.46;
+
+  // 1. Upper Wall Half: Industrial Loft Brick Wall + Arched Dusk Windows + Center Mirror + Pendant Lamps
+  const wall = x.createLinearGradient(0, 0, 0, creaseY + 12);
+  wall.addColorStop(0, '#322b38');
+  wall.addColorStop(0.65, '#463b4b');
+  wall.addColorStop(1, '#584858');
+  x.fillStyle = wall; x.fillRect(0, 0, W, creaseY + 12);
+
+  // Subtle staggered brick courses
+  x.strokeStyle = 'rgba(28, 20, 32, 0.24)'; x.lineWidth = 2;
+  for (let row = 0; row < 18; row++) {
+    const y = row * 30;
+    x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke();
+    const off = (row % 2) * 42;
+    for (let bx = off; bx < W; bx += 84) {
+      x.beginPath(); x.moveTo(bx, y); x.lineTo(bx, y + 30); x.stroke();
+    }
+  }
+
+  // Two arched loft windows looking out into starry dusk sky (left & right)
+  for (const [wx, hasMoon] of [[110, true], [770, false]]) {
+    x.save();
+    x.fillStyle = '#251e2c';
+    x.beginPath(); x.roundRect(wx - 74, 118, 148, 252, [74, 74, 8, 8]); x.fill();
+    x.beginPath(); x.roundRect(wx - 64, 128, 128, 232, [64, 64, 6, 6]); x.clip();
+    const wSky = x.createLinearGradient(0, 128, 0, 360);
+    wSky.addColorStop(0, '#1c1934'); wSky.addColorStop(1, '#5d4360');
+    x.fillStyle = wSky; x.fillRect(wx - 64, 128, 128, 232);
+    for (let i = 0; i < 14; i++) {
+      x.fillStyle = 'rgba(255, 240, 198, 0.72)';
+      x.beginPath(); x.arc(wx - 50 + r() * 100, 145 + r() * 140, 1.3 + r() * 1.6, 0, Math.PI * 2); x.fill();
+    }
+    if (hasMoon) drawCrescentMoon(x, wx - 16, 194, 20);
+    x.strokeStyle = '#251e2c'; x.lineWidth = 4;
+    x.beginPath(); x.moveTo(wx, 128); x.lineTo(wx, 360); x.moveTo(wx - 64, 245); x.lineTo(wx + 64, 245); x.stroke();
+    x.restore();
+  }
+
+  // Large central framed studio gym mirror with crisp paper shine
+  x.fillStyle = '#292430';
+  x.beginPath(); x.roundRect(235, 130, 410, 340, 10); x.fill();
+  x.save();
+  x.beginPath(); x.roundRect(247, 142, 386, 316, 6); x.clip();
+  const mir = x.createLinearGradient(247, 142, 633, 458);
+  mir.addColorStop(0, '#5a6679'); mir.addColorStop(0.5, '#768499'); mir.addColorStop(1, '#4f5a6b');
+  x.fillStyle = mir; x.fillRect(247, 142, 386, 316);
+  x.fillStyle = 'rgba(235, 244, 255, 0.20)';
+  x.beginPath(); x.moveTo(285, 142); x.lineTo(355, 142); x.lineTo(270, 458); x.lineTo(247, 458); x.fill();
+  x.beginPath(); x.moveTo(465, 142); x.lineTo(505, 142); x.lineTo(420, 458); x.lineTo(380, 458); x.fill();
+  x.restore();
+
+  // Warm industrial ceiling pendant lamps + soft downward spotlight cones
+  for (const lx of [200, 440, 680]) {
+    x.strokeStyle = '#1f1a24'; x.lineWidth = 4;
+    x.beginPath(); x.moveTo(lx, 0); x.lineTo(lx, 74); x.stroke();
+    const cone = x.createRadialGradient(lx, 108, 6, lx, 220, 220);
+    cone.addColorStop(0, 'rgba(255, 228, 152, 0.42)');
+    cone.addColorStop(0.6, 'rgba(255, 200, 118, 0.12)');
+    cone.addColorStop(1, 'rgba(255, 200, 118, 0)');
+    x.fillStyle = cone; x.fillRect(lx - 220, 74, 440, 380);
+    x.fillStyle = '#29222e';
+    x.beginPath(); x.moveTo(lx - 32, 98); x.lineTo(lx + 32, 98); x.lineTo(lx + 14, 72); x.lineTo(lx - 14, 72); x.closePath(); x.fill();
+    x.fillStyle = '#ffea9e';
+    x.beginPath(); x.arc(lx, 100, 10, 0, Math.PI); x.fill();
+  }
+
+  // Baseboard trim separating wall & rubber floor
+  x.fillStyle = '#29242f'; x.fillRect(0, creaseY - 12, W, 16);
+
+  // 2. Lower Half: Dark Rubber Gym Floor Tiles + Centered Oak Lifting Platform + Warm Floor Glow Pools
+  x.save();
+  x.beginPath(); x.rect(0, creaseY, W, H - creaseY); x.clip();
+  const flr = x.createLinearGradient(0, creaseY, 0, H);
+  flr.addColorStop(0, '#413e4a'); flr.addColorStop(1, '#312d39');
+  x.fillStyle = flr; x.fillRect(0, creaseY, W, H - creaseY);
+
+  x.strokeStyle = 'rgba(24, 20, 30, 0.34)'; x.lineWidth = 2;
+  for (let gx = 40; gx < W; gx += 110) {
+    x.beginPath(); x.moveTo(gx, creaseY); x.lineTo(gx + (gx - W / 2) * 0.22, H); x.stroke();
+  }
+  for (let gy = creaseY + 55; gy < H; gy += 85) {
+    x.beginPath(); x.moveTo(0, gy); x.lineTo(W, gy); x.stroke();
+  }
+
+  // Oak Olympic Lifting Platform in center foreground
+  x.fillStyle = '#26232d';
+  x.beginPath(); x.roundRect(140, creaseY + 195, 600, 290, 14); x.fill();
+  x.fillStyle = '#b68d62';
+  x.beginPath(); x.roundRect(225, creaseY + 210, 430, 260, 8); x.fill();
+  x.strokeStyle = 'rgba(116, 78, 46, 0.36)'; x.lineWidth = 3;
+  for (let px = 260; px < 640; px += 44) {
+    x.beginPath(); x.moveTo(px, creaseY + 212); x.lineTo(px, creaseY + 468); x.stroke();
+  }
+
+  for (const [px, py] of [[210, creaseY + 170], [440, creaseY + 320], [670, creaseY + 170]]) {
+    const gr = x.createRadialGradient(px, py, 12, px, py, 210);
+    gr.addColorStop(0, 'rgba(255, 224, 150, 0.30)');
+    gr.addColorStop(1, 'rgba(255, 224, 150, 0)');
+    x.fillStyle = gr; x.fillRect(px - 220, py - 220, 440, 440);
+  }
+  x.restore();
+
+  const crease = x.createLinearGradient(0, creaseY - 26, 0, creaseY + 26);
+  crease.addColorStop(0, 'rgba(22, 12, 30, 0)');
+  crease.addColorStop(0.5, 'rgba(16, 8, 24, 0.42)');
+  crease.addColorStop(1, 'rgba(22, 12, 30, 0)');
+  x.fillStyle = crease; x.fillRect(0, creaseY - 26, W, 52);
+
+  x.strokeStyle = 'rgba(233, 200, 124, 0.36)';
+  x.lineWidth = 2;
+  x.strokeRect(18, 18, W - 36, H - 36);
+
+  x.globalCompositeOperation = 'multiply';
+  x.fillStyle = x.createPattern(sheet, 'repeat');
+  x.fillRect(0, 0, W, H);
+  return c;
+}
+
 const SPREAD_GROUNDS = {
-  1: makeTrainingSpread(199),
-  2: makeJourneySpread(200),
-  3: makePortraitSpread(1, 201),
-  4: makePortraitSpread(2, 202),
-  5: makePortraitSpread(3, 203),
-  6: makePortraitSpread(3, 204),
+  1: makeGymSpread(198),
+  2: makeTrainingSpread(199),
+  3: makeJourneySpread(200),
+  4: makePortraitSpread(1, 201),
+  5: makePortraitSpread(2, 202),
+  6: makePortraitSpread(3, 203),
+  7: makePortraitSpread(3, 204),
 };
 
-// ---- Storyboard Pages Definition (Purely Visual Cover + 6 Rich Evening Pop-Up Pages) ----------------------------
+// ---- Storyboard Pages Definition (Purely Visual Cover + 7 Rich Pop-Up Pages) -----------------------------------
 const PAGES = [
   { id: 0, kind: 'cover', items: [], garlands: [] },
   {
     id: 1,
+    kind: 'gym',
+    garlands: [],
+    items: [
+      { id: 'rack1', spr: SPR.squatRack, x: -3.85, z: -2.85, sway: 0.02, delay: 0.18, glows: [[-3.85, 4.3, 2.3]] },
+      { id: 'benchGym', spr: SPR.weightBench, x: 0.05, z: -2.65, sway: 0.02, delay: 0.26, glows: [[0.05, 4.4, 2.6]] },
+      { id: 'punch1', spr: SPR.punchBag, x: 4.35, z: -2.75, sway: 0.16, delay: 0.34, glows: [[4.1, 4.3, 2.2]] },
+      { id: 'dbRackL', spr: SPR.dumbbellRack, x: -4.45, z: -0.65, sway: 0.02, delay: 0.42 },
+      { id: 'dbRackR', spr: SPR.dumbbellRack, x: 4.45, z: -0.65, flip: -1, sway: 0.02, delay: 0.48 },
+      { id: 'sashaGym', spr: SPR.sashaGym, x: -1.55, z: 1.32, sway: 0.06, delay: 0.62, role: 'gym_press' },
+      { id: 'friendGym', spr: SPR.friendGym, x: 1.55, z: 1.36, flip: -1, sway: 0.06, delay: 0.72, role: 'gym_curl' },
+      { id: 'kbL', spr: SPR.kettlebells, x: -3.7, z: 2.85, sway: 0.02, delay: 0.80 },
+      { id: 'kbR', spr: SPR.kettlebells, x: 3.7, z: 2.85, flip: -1, sway: 0.02, delay: 0.84 },
+    ],
+  },
+  {
+    id: 2,
     kind: 'training',
     garlands: [],
     items: [
@@ -1566,7 +1890,7 @@ const PAGES = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     garlands: [[1.9, 3.0, 5.2, 3.2]],
     items: [
       { id: 'tree0a', spr: SPR.treeB, x: -5.6, z: -4.2, sway: 0.7, delay: 0.16 },
@@ -1591,7 +1915,7 @@ const PAGES = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     garlands: [[-4.8, 3.3, 4.9, 3.0]],
     items: [
       { id: 'tree1a', spr: SPR.treeB, x: -5.4, z: -4.2, sway: 0.7, delay: 0.18 },
@@ -1619,7 +1943,7 @@ const PAGES = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     garlands: [[-5.1, 3.4, 0.0, 3.0], [0.0, 3.0, 5.1, 3.4]],
     items: [
       { id: 'tree2a', spr: SPR.treeA, x: -5.5, z: -4.2, sway: 0.7, delay: 0.18 },
@@ -1649,7 +1973,7 @@ const PAGES = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     garlands: [[-5.0, 3.2, -1.8, 3.5], [1.8, 3.5, 5.0, 3.2]],
     items: [
       { id: 'tree3a', spr: SPR.treeB, x: -5.5, z: -4.3, sway: 0.7, delay: 0.18 },
@@ -1682,7 +2006,7 @@ const PAGES = [
     ],
   },
   {
-    id: 6,
+    id: 7,
     garlands: [[-5.0, 3.2, -1.7, 3.5], [1.7, 3.5, 5.0, 3.2]],
     items: [
       { id: 'tree4a', spr: SPR.treeA, x: -5.5, z: -4.3, sway: 0.7, delay: 0.18 },
@@ -1842,7 +2166,7 @@ function step(dt) {
   }
 
   if (autoPlay && turnPhase === 0) {
-    const waitLimit = currentPage === 0 ? 4.0 : currentPage === 5 ? 8.0 : 7.0;
+    const waitLimit = currentPage === 0 ? 4.0 : currentPage === 6 ? 8.0 : 7.0;
     if (pageTime >= waitLimit && currentPage < PAGES.length - 1) goToPage(currentPage + 1);
   }
 
@@ -1858,7 +2182,12 @@ function step(dt) {
     p.spring.step(dt);
 
     const moveT = Math.max(0, pageTime - (p.delay ?? 0.5) - 0.5);
-    if (p.role === 'sasha_instruct') {
+    if (p.role === 'gym_press') {
+      p.y = Math.max(0, Math.sin(pageTime * 2.8)) * 0.14;
+      p.flip = 1;
+    } else if (p.role === 'gym_curl') {
+      p.y = Math.max(0, Math.sin(pageTime * 3.1 + 1.1)) * 0.11;
+    } else if (p.role === 'sasha_instruct') {
       p.y = Math.max(0, Math.sin(pageTime * 3.0)) * 0.05;
       p.flip = 1;
     } else if (p.role === 'soldier_drill') {
@@ -2191,17 +2520,33 @@ function render() {
     }
   }
 
-  // Softly Blurred Foreground Bush Silhouette Framing along Bottom Margin (tilt-shift macro lens effect)
+  const pageKind = PAGES[currentPage]?.kind;
+
+  // Softly Blurred Foreground Bush Silhouette Framing along Bottom Margin (outdoor spreads only)
   g.save();
   g.beginPath(); g.roundRect(bookX, bookY, bookW, bookH, 6); g.clip();
-  const fgW = bookW * 0.42, fgH = fgW * 0.52;
-  const swayF = Math.sin(globalTime * 1.2) * 3;
-  g.drawImage(FG_LEFT, bookX - fgW * 0.12 + swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
-  g.drawImage(FG_RIGHT, bookX + bookW - fgW * 0.88 - swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
+  if (pageKind !== 'gym') {
+    const fgW = bookW * 0.42, fgH = fgW * 0.52;
+    const swayF = Math.sin(globalTime * 1.2) * 3;
+    g.drawImage(FG_LEFT, bookX - fgW * 0.12 + swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
+    g.drawImage(FG_RIGHT, bookX + bookW - fgW * 0.88 - swayF, bookY + bookH - fgH * 0.72, fgW, fgH);
+  }
 
-  // Training embers & Drones on Page 1 vs Fireflies & Paper Balloons on Pages 2..6
+  // Indoor Gym dust motes, Training embers & Drones, or Evening Fireflies & Paper Balloons
   g.globalCompositeOperation = 'lighter';
-  if (currentPage === 1) {
+  if (pageKind === 'gym') {
+    for (let i = 0; i < 12; i++) {
+      const mx = bookX + bookW * (0.16 + ((i * 0.21 + 0.05) % 0.68)) + Math.sin(globalTime * 0.7 + i) * 10;
+      const my = bookY + bookH * (0.18 + ((i * 0.27 + 0.08) % 0.58)) + Math.cos(globalTime * 0.9 + i * 1.3) * 8;
+      const pulse = 0.35 + 0.45 * Math.max(0, Math.sin(globalTime * 1.8 + i * 1.4));
+      const R = 7 * (bookW / 800);
+      const fr = g.createRadialGradient(mx, my, 1, mx, my, R);
+      fr.addColorStop(0, `rgba(255, 232, 185, ${(0.52 * pulse).toFixed(3)})`);
+      fr.addColorStop(1, 'rgba(255, 220, 155, 0)');
+      g.fillStyle = fr; g.beginPath(); g.arc(mx, my, R, 0, Math.PI * 2); g.fill();
+    }
+    g.restore();
+  } else if (pageKind === 'training') {
     for (let i = 0; i < 16; i++) {
       const ex = bookX + bookW * (0.14 + ((i * 0.19 + 0.06) % 0.72)) + Math.sin(globalTime * 1.4 + i) * 14;
       const ey = bookY + bookH * (0.52 - ((globalTime * 0.10 + i * 0.17) % 0.42));
@@ -2215,7 +2560,7 @@ function render() {
     g.restore();
     drawDrones(globalTime, { x: bookX, y: bookY, w: bookW, h: bookH * 0.56 }, 5, bookW / 600);
   } else {
-    const fireflyCount = currentPage >= 5 ? 18 : 11;
+    const fireflyCount = currentPage >= 6 ? 18 : 11;
     for (let i = 0; i < fireflyCount; i++) {
       const fx = bookX + bookW * (0.10 + ((i * 0.23 + 0.05) % 0.80)) + Math.sin(globalTime * 0.9 + i * 2.1) * 20;
       const fy = bookY + bookH * (0.18 + ((i * 0.31 + 0.08) % 0.65)) + Math.cos(globalTime * 1.2 + i * 1.7) * 14;
@@ -2227,7 +2572,7 @@ function render() {
       g.fillStyle = fr; g.beginPath(); g.arc(fx, fy, R, 0, Math.PI * 2); g.fill();
     }
     g.restore();
-    drawBalloons(globalTime, { x: bookX, y: bookY - bookH * 0.06, w: bookW, h: bookH * 1.04 }, currentPage >= 5 ? 10 : 7, bookW / 600);
+    drawBalloons(globalTime, { x: bookX, y: bookY - bookH * 0.06, w: bookW, h: bookH * 1.04 }, currentPage >= 6 ? 10 : 7, bookW / 600);
   }
 
   // Vertical-fold turning leaf transition overlay
